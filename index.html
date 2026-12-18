@@ -3,1195 +3,552 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>AUTOLINK | Drive Your Great Deal — Japanese Reconditioned Vehicles BD</title>
+  <title>AUTOLINK | Drive Your Great Deal — JDM Showroom BD</title>
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Hind+Siliguri:wght@400;500;600;700&family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet">
   <style>
     :root {
-      --bg-primary: #0a0b0e;
-      --bg-secondary: #12141a;
-      --bg-card: #171a22;
-      --bg-card-hover: #1e222d;
-      --border: #272c38;
-      --text-primary: #f3f5f8;
-      --text-silver: #b4bcc8;
-      --text-muted: #7c8594;
-      --crimson: #dc1e2e;
-      --crimson-hover: #b81523;
-      --crimson-glow: rgba(220, 30, 46, 0.25);
+      --bg: #090a0d;
+      --surface: #111319;
+      --card: #161922;
+      --border: #272d3b;
+      --text: #f5f7fa;
+      --silver: #b9c2d0;
+      --muted: #7d8796;
+      --crimson: #e11d2e;
+      --crimson-dark: #b51220;
       --emerald: #10b981;
       --amber: #f59e0b;
-      --radius: 12px;
-      --shadow: 0 12px 32px rgba(0, 0, 0, 0.45);
+      --radius: 14px;
     }
 
     * { box-sizing: border-box; margin: 0; padding: 0; }
     html { scroll-behavior: smooth; }
     body {
       font-family: 'Plus Jakarta Sans', 'Hind Siliguri', sans-serif;
-      background-color: var(--bg-primary);
-      color: var(--text-primary);
-      line-height: 1.6;
+      background: var(--bg);
+      color: var(--text);
+      line-height: 1.55;
       overflow-x: hidden;
     }
 
     a { color: inherit; text-decoration: none; }
-    button, input, select, textarea { font-family: inherit; }
+    button, input, select { font-family: inherit; }
 
-    .container {
-      width: 100%;
-      max-width: 1240px;
-      margin: 0 auto;
-      padding: 0 18px;
-    }
+    .container { max-width: 1220px; margin: 0 auto; padding: 0 18px; }
 
-    /* Header / Navbar */
+    /* Header */
     header {
-      position: sticky;
-      top: 0;
-      z-index: 100;
-      background: rgba(10, 11, 14, 0.92);
+      position: sticky; top: 0; z-index: 90;
+      background: rgba(9, 10, 13, 0.92);
       backdrop-filter: blur(12px);
       border-bottom: 1px solid var(--border);
     }
-
-    .nav-wrap {
-      display: flex;
-      align-items: center;
-      justify-content: space-between;
-      height: 72px;
-      gap: 12px;
-    }
-
-    .brand {
-      display: flex;
-      align-items: center;
-      gap: 12px;
-    }
-
+    .nav { display: flex; align-items: center; justify-content: space-between; height: 72px; gap: 12px; }
+    .brand { display: flex; align-items: center; gap: 12px; }
     .brand img {
-      width: 46px;
-      height: 46px;
-      object-fit: cover;
-      border-radius: 8px;
-      border: 1px solid var(--border);
-      background: #fff;
+      width: 48px; height: 48px; border-radius: 10px; object-fit: cover;
+      background: #fff; border: 1px solid var(--border);
     }
+    .brand strong { display: block; font-size: 1.2rem; letter-spacing: 0.06em; }
+    .brand span { font-size: 0.72rem; color: var(--silver); }
 
-    .brand-text h1 {
-      font-size: 1.25rem;
-      font-weight: 800;
-      letter-spacing: 0.06em;
-      color: var(--text-primary);
-      line-height: 1.1;
+    .nav-links { display: flex; gap: 20px; }
+    .nav-links a { font-size: 0.9rem; font-weight: 600; color: var(--silver); }
+    .nav-links a:hover { color: var(--text); }
+
+    .actions { display: flex; gap: 8px; align-items: center; }
+    .btn {
+      display: inline-flex; align-items: center; justify-content: center; gap: 7px;
+      padding: 10px 16px; border-radius: 10px; font-weight: 700; font-size: 0.86rem;
+      cursor: pointer; border: none; transition: 0.18s ease;
     }
+    .btn-crimson { background: var(--crimson); color: #fff; box-shadow: 0 6px 20px rgba(225, 29, 46, 0.3); }
+    .btn-crimson:hover { background: var(--crimson-dark); }
+    .btn-ghost { background: var(--card); color: var(--text); border: 1px solid var(--border); }
+    .btn-ghost:hover { border-color: var(--silver); }
 
-    .brand-text span {
-      font-size: 0.72rem;
-      color: var(--text-silver);
-      letter-spacing: 0.04em;
-    }
-
-    .nav-links {
-      display: flex;
-      align-items: center;
-      gap: 22px;
-    }
-
-    .nav-links a {
-      font-size: 0.9rem;
-      font-weight: 600;
-      color: var(--text-silver);
-      transition: color 0.2s;
-    }
-
-    .nav-links a:hover { color: var(--text-primary); }
-
-    .nav-actions {
-      display: flex;
-      align-items: center;
-      gap: 10px;
-    }
-
-    .lang-btn {
-      background: var(--bg-card);
-      border: 1px solid var(--border);
-      color: var(--text-primary);
-      padding: 7px 13px;
-      border-radius: 8px;
-      font-size: 0.82rem;
-      font-weight: 700;
-      cursor: pointer;
-      transition: all 0.2s;
-    }
-
-    .lang-btn:hover { border-color: var(--crimson); }
-
-    .btn-primary {
-      background: var(--crimson);
-      color: #fff;
-      border: none;
-      padding: 10px 18px;
-      border-radius: 8px;
-      font-weight: 700;
-      font-size: 0.88rem;
-      cursor: pointer;
-      display: inline-flex;
-      align-items: center;
-      justify-content: center;
-      gap: 8px;
-      transition: background 0.2s, transform 0.15s;
-      box-shadow: 0 4px 16px var(--crimson-glow);
-    }
-
-    .btn-primary:hover { background: var(--crimson-hover); transform: translateY(-1px); }
-
-    .btn-outline {
-      background: transparent;
-      color: var(--text-primary);
-      border: 1px solid var(--border);
-      padding: 10px 18px;
-      border-radius: 8px;
-      font-weight: 600;
-      font-size: 0.88rem;
-      cursor: pointer;
-      display: inline-flex;
-      align-items: center;
-      justify-content: center;
-      gap: 8px;
-      transition: all 0.2s;
-    }
-
-    .btn-outline:hover { border-color: var(--text-silver); background: var(--bg-card); }
-
-    /* Hero Section */
+    /* Hero Banner */
     .hero {
       position: relative;
-      padding: 64px 0 56px;
+      padding: 58px 0;
       border-bottom: 1px solid var(--border);
       background:
-        linear-gradient(to right, rgba(10, 11, 14, 0.94) 35%, rgba(10, 11, 14, 0.72) 100%),
+        linear-gradient(100deg, rgba(9,10,13,0.95) 36%, rgba(9,10,13,0.62) 100%),
         url('https://raw.githubusercontent.com/JESUNO8/autolink/main/Screenshot_20261215_192014_Facebook.jpg') center/cover no-repeat;
     }
-
-    .hero-grid {
-      display: grid;
-      grid-template-columns: 1.25fr 0.75fr;
-      gap: 32px;
-      align-items: center;
-    }
-
-    .hero-badge {
-      display: inline-flex;
-      align-items: center;
-      gap: 8px;
-      background: rgba(220, 30, 46, 0.14);
-      border: 1px solid rgba(220, 30, 46, 0.4);
-      color: #ff6b78;
-      padding: 6px 14px;
-      border-radius: 999px;
-      font-size: 0.78rem;
-      font-weight: 700;
-      letter-spacing: 0.04em;
-      margin-bottom: 16px;
-    }
-
-    .hero h2 {
-      font-size: clamp(1.9rem, 4vw, 3rem);
-      font-weight: 800;
-      line-height: 1.16;
+    .hero-grid { display: grid; grid-template-columns: 1.25fr 0.75fr; gap: 28px; align-items: center; }
+    .pill {
+      display: inline-block; padding: 6px 13px; border-radius: 999px;
+      background: rgba(225, 29, 46, 0.18); border: 1px solid rgba(225, 29, 46, 0.45);
+      color: #ff7a85; font-size: 0.75rem; font-weight: 800; letter-spacing: 0.05em;
       margin-bottom: 14px;
-      letter-spacing: -0.02em;
+    }
+    .hero h1 { font-size: clamp(2rem, 4.2vw, 3.1rem); font-weight: 800; line-height: 1.12; margin-bottom: 14px; }
+    .hero p { color: var(--silver); max-width: 590px; margin-bottom: 22px; }
+    .hero-btns { display: flex; flex-wrap: wrap; gap: 10px; margin-bottom: 24px; }
+    .stats { display: grid; grid-template-columns: repeat(3, 1fr); gap: 10px; max-width: 540px; }
+    .stat { background: rgba(17,19,25,0.88); border: 1px solid var(--border); border-radius: 10px; padding: 12px; }
+    .stat strong { display: block; font-size: 1.15rem; }
+    .stat span { font-size: 0.74rem; color: var(--muted); }
+
+    .hours-box {
+      background: rgba(17,19,25,0.94); border: 1px solid var(--border);
+      border-radius: var(--radius); padding: 20px;
+    }
+    .hours-top { display: flex; justify-content: space-between; align-items: center; margin-bottom: 12px; padding-bottom: 10px; border-bottom: 1px solid var(--border); }
+    .hours-list { list-style: none; display: grid; gap: 6px; font-size: 0.86rem; }
+    .hours-list li { display: flex; justify-content: space-between; color: var(--silver); }
+    .hours-list li span:first-child { color: var(--text); font-weight: 600; }
+
+    /* Sections */
+    section { padding: 54px 0; }
+    .sec-alt { background: var(--surface); border-top: 1px solid var(--border); border-bottom: 1px solid var(--border); }
+    .sec-head { display: flex; justify-content: space-between; align-items: flex-end; flex-wrap: wrap; gap: 12px; margin-bottom: 24px; }
+    .sec-head h2 { font-size: clamp(1.45rem, 2.8vw, 2.05rem); font-weight: 800; }
+    .sec-head p { color: var(--silver); font-size: 0.92rem; }
+
+    /* Filters */
+    .filters { display: flex; flex-wrap: wrap; gap: 8px; margin-bottom: 22px; }
+    .chip {
+      background: var(--card); border: 1px solid var(--border); color: var(--silver);
+      padding: 8px 14px; border-radius: 999px; font-size: 0.82rem; font-weight: 700; cursor: pointer;
+    }
+    .chip.active { background: var(--crimson); border-color: var(--crimson); color: #fff; }
+    .search {
+      margin-left: auto; min-width: 220px; background: var(--card);
+      border: 1px solid var(--border); color: var(--text); padding: 9px 14px; border-radius: 999px;
     }
 
-    .hero p {
-      color: var(--text-silver);
-      font-size: 1.02rem;
-      max-width: 600px;
-      margin-bottom: 24px;
-    }
-
-    .hero-cta {
-      display: flex;
-      flex-wrap: wrap;
-      gap: 12px;
-      margin-bottom: 28px;
-    }
-
-    .trust-strip {
-      display: grid;
-      grid-template-columns: repeat(3, 1fr);
-      gap: 12px;
-      max-width: 560px;
-    }
-
-    .trust-item {
-      background: rgba(23, 26, 34, 0.85);
-      border: 1px solid var(--border);
-      padding: 12px 14px;
-      border-radius: 10px;
-    }
-
-    .trust-item strong {
-      display: block;
-      font-size: 1.15rem;
-      color: var(--text-primary);
-    }
-
-    .trust-item span {
-      font-size: 0.75rem;
-      color: var(--text-muted);
-    }
-
-    /* Quick Hours Card in Hero */
-    .hours-card {
-      background: rgba(18, 20, 26, 0.92);
-      border: 1px solid var(--border);
-      border-radius: var(--radius);
-      padding: 22px;
-      box-shadow: var(--shadow);
-    }
-
-    .hours-header {
-      display: flex;
-      align-items: center;
-      justify-content: space-between;
-      margin-bottom: 14px;
-      padding-bottom: 12px;
-      border-bottom: 1px solid var(--border);
-    }
-
-    .hours-header h3 { font-size: 1rem; font-weight: 700; }
-
-    .status-pill {
-      font-size: 0.74rem;
-      font-weight: 700;
-      padding: 4px 10px;
-      border-radius: 999px;
-      background: rgba(16, 185, 129, 0.15);
-      color: var(--emerald);
-      border: 1px solid rgba(16, 185, 129, 0.35);
-    }
-
-    .hours-list { list-style: none; display: grid; gap: 7px; font-size: 0.85rem; }
-    .hours-list li {
-      display: flex;
-      justify-content: space-between;
-      color: var(--text-silver);
-      padding: 4px 0;
-      border-bottom: 1px dashed rgba(255, 255, 255, 0.06);
-    }
-    .hours-list li:last-child { border-bottom: none; }
-    .hours-list li span:first-child { font-weight: 600; color: var(--text-primary); }
-
-    /* Section Headings */
-    section { padding: 56px 0; }
-    .section-head {
-      display: flex;
-      flex-wrap: wrap;
-      align-items: flex-end;
-      justify-content: space-between;
-      gap: 16px;
-      margin-bottom: 28px;
-    }
-    .section-head h2 {
-      font-size: clamp(1.45rem, 2.8vw, 2rem);
-      font-weight: 800;
-    }
-    .section-head p { color: var(--text-silver); font-size: 0.94rem; }
-
-    /* Filter & Search Bar */
-    .filter-bar {
-      display: flex;
-      flex-wrap: wrap;
-      gap: 8px;
-      margin-bottom: 24px;
-      align-items: center;
-    }
-
-    .filter-chip {
-      background: var(--bg-card);
-      border: 1px solid var(--border);
-      color: var(--text-silver);
-      padding: 8px 15px;
-      border-radius: 999px;
-      font-size: 0.82rem;
-      font-weight: 600;
-      cursor: pointer;
-      transition: all 0.2s;
-    }
-
-    .filter-chip:hover { border-color: var(--text-silver); color: var(--text-primary); }
-    .filter-chip.active {
-      background: var(--crimson);
-      border-color: var(--crimson);
-      color: #fff;
-    }
-
-    .search-input {
-      margin-left: auto;
-      background: var(--bg-card);
-      border: 1px solid var(--border);
-      color: var(--text-primary);
-      padding: 9px 14px;
-      border-radius: 999px;
-      font-size: 0.85rem;
-      min-width: 230px;
-      outline: none;
-    }
-    .search-input:focus { border-color: var(--crimson); }
-
-    /* Inventory Grid */
-    .car-grid {
-      display: grid;
-      grid-template-columns: repeat(auto-fill, minmax(310px, 1fr));
-      gap: 22px;
-    }
-
+    /* Car Cards */
+    .grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(320px, 1fr)); gap: 20px; }
     .car-card {
-      background: var(--bg-card);
-      border: 1px solid var(--border);
-      border-radius: var(--radius);
-      overflow: hidden;
-      display: flex;
-      flex-direction: column;
-      transition: transform 0.2s, border-color 0.2s;
+      background: var(--card); border: 1px solid var(--border); border-radius: var(--radius);
+      overflow: hidden; display: flex; flex-direction: column;
+    }
+    .slider-wrap { position: relative; height: 225px; background: #0c0e14; overflow: hidden; }
+    .slider-wrap img { width: 100%; height: 100%; object-fit: cover; display: block; }
+    .slider-btn {
+      position: absolute; top: 50%; transform: translateY(-50%);
+      background: rgba(9,10,13,0.75); color: #fff; border: 1px solid var(--border);
+      width: 34px; height: 34px; border-radius: 50%; cursor: pointer; font-weight: 800;
+    }
+    .slider-btn.prev { left: 10px; }
+    .slider-btn.next { right: 10px; }
+    .photo-count {
+      position: absolute; bottom: 10px; right: 10px;
+      background: rgba(9,10,13,0.82); border: 1px solid var(--border);
+      padding: 3px 9px; border-radius: 999px; font-size: 0.72rem; font-weight: 700;
+    }
+    .badge {
+      position: absolute; top: 10px; left: 10px;
+      padding: 4px 10px; border-radius: 6px; font-size: 0.72rem; font-weight: 800;
+      background: rgba(16, 185, 129, 0.92); color: #052016;
+    }
+    .badge.port { background: rgba(245, 158, 11, 0.92); color: #241402; }
+    .grade-tag {
+      position: absolute; top: 10px; right: 10px;
+      padding: 4px 9px; border-radius: 6px; font-size: 0.72rem; font-weight: 800;
+      background: rgba(9,10,13,0.85); border: 1px solid var(--border);
+    }
+    .placeholder {
+      height: 100%; display: flex; flex-direction: column; align-items: center; justify-content: center;
+      color: var(--muted); font-size: 0.84rem; padding: 16px; text-align: center;
     }
 
-    .car-card:hover {
-      transform: translateY(-4px);
-      border-color: rgba(220, 30, 46, 0.55);
+    .car-body { padding: 18px; display: flex; flex-direction: column; flex: 1; }
+    .car-loc { font-size: 0.75rem; font-weight: 800; color: #ff6b78; text-transform: uppercase; margin-bottom: 4px; }
+    .car-title { font-size: 1.12rem; font-weight: 800; margin-bottom: 12px; }
+    .specs { display: grid; grid-template-columns: 1fr 1fr; gap: 8px; margin-bottom: 14px; font-size: 0.8rem; }
+    .spec { background: var(--surface); border: 1px solid var(--border); border-radius: 8px; padding: 7px 10px; color: var(--silver); }
+    .spec strong { color: var(--text); }
+    .car-foot {
+      margin-top: auto; padding-top: 12px; border-top: 1px solid var(--border);
+      display: flex; justify-content: space-between; align-items: center; gap: 8px;
+    }
+    .price small { display: block; font-size: 0.7rem; color: var(--muted); }
+    .price strong { font-size: 1rem; color: var(--text); }
+
+    /* Horizontal Sliding Gallery */
+    .carousel-shell { position: relative; }
+    .carousel-track {
+      display: flex; gap: 16px; overflow-x: auto; scroll-snap-type: x mandatory;
+      padding-bottom: 8px; scrollbar-width: thin;
+    }
+    .slide-card {
+      flex: 0 0 320px; scroll-snap-align: start;
+      background: var(--card); border: 1px solid var(--border); border-radius: var(--radius); overflow: hidden;
+    }
+    .slide-card img { width: 100%; height: 210px; object-fit: cover; display: block; }
+    .slide-cap { padding: 12px 14px; font-size: 0.85rem; color: var(--silver); }
+    .carousel-nav { display: flex; gap: 8px; }
+
+    /* Banner Strip */
+    .banner-strip {
+      border-radius: var(--radius); overflow: hidden; border: 1px solid var(--border);
+      position: relative; max-height: 290px;
+    }
+    .banner-strip img { width: 100%; height: 290px; object-fit: cover; display: block; }
+    .banner-overlay {
+      position: absolute; inset: 0;
+      background: linear-gradient(90deg, rgba(9,10,13,0.92), rgba(9,10,13,0.35));
+      display: flex; flex-direction: column; justify-content: center; padding: 28px;
     }
 
-    .car-thumb {
-      position: relative;
-      height: 205px;
-      background: #0f1117;
-      display: flex;
-      align-items: center;
-      justify-content: center;
-      overflow: hidden;
+    /* Split Form + Locations */
+    .split { display: grid; grid-template-columns: 1fr 1fr; gap: 24px; }
+    .panel { background: var(--card); border: 1px solid var(--border); border-radius: var(--radius); padding: 24px; }
+    .form-grid { display: grid; gap: 12px; }
+    .row-2 { display: grid; grid-template-columns: 1fr 1fr; gap: 12px; }
+    label { display: block; font-size: 0.78rem; color: var(--silver); margin-bottom: 4px; font-weight: 600; }
+    input, select {
+      width: 100%; background: var(--surface); border: 1px solid var(--border);
+      color: var(--text); padding: 10px 12px; border-radius: 8px;
     }
-
-    .car-thumb img {
-      width: 100%;
-      height: 100%;
-      object-fit: cover;
-    }
-
-    .car-placeholder {
-      text-align: center;
-      padding: 20px;
-      color: var(--text-muted);
-      font-size: 0.82rem;
-    }
-
-    .car-placeholder span {
-      display: block;
-      font-size: 1.8rem;
-      margin-bottom: 6px;
-      opacity: 0.6;
-    }
-
-    .badge-top-left {
-      position: absolute;
-      top: 12px;
-      left: 12px;
-      padding: 4px 10px;
-      border-radius: 6px;
-      font-size: 0.72rem;
-      font-weight: 700;
-      text-transform: uppercase;
-      letter-spacing: 0.04em;
-    }
-
-    .badge-ready { background: rgba(16, 185, 129, 0.92); color: #042117; }
-    .badge-port { background: rgba(245, 158, 11, 0.92); color: #241502; }
-    .badge-sold { background: rgba(107, 114, 128, 0.92); color: #fff; }
-
-    .badge-top-right {
-      position: absolute;
-      top: 12px;
-      right: 12px;
-      background: rgba(10, 11, 14, 0.85);
-      border: 1px solid var(--border);
-      color: var(--text-primary);
-      padding: 4px 10px;
-      border-radius: 6px;
-      font-size: 0.74rem;
-      font-weight: 700;
-    }
-
-    .car-body {
-      padding: 18px;
-      display: flex;
-      flex-direction: column;
-      flex: 1;
-    }
-
-    .car-meta-top {
-      display: flex;
-      justify-content: space-between;
-      align-items: center;
-      font-size: 0.76rem;
-      color: var(--crimson);
-      font-weight: 700;
-      margin-bottom: 4px;
-      text-transform: uppercase;
-    }
-
-    .car-title {
-      font-size: 1.1rem;
-      font-weight: 700;
-      margin-bottom: 12px;
-      color: var(--text-primary);
-    }
-
-    .spec-pills {
-      display: grid;
-      grid-template-columns: repeat(2, 1fr);
-      gap: 8px;
-      margin-bottom: 16px;
-      font-size: 0.8rem;
-    }
-
-    .spec-box {
-      background: var(--bg-secondary);
-      border: 1px solid var(--border);
-      padding: 7px 10px;
-      border-radius: 8px;
-      color: var(--text-silver);
-    }
-
-    .spec-box strong { color: var(--text-primary); font-weight: 600; }
-
-    .car-footer {
-      margin-top: auto;
-      padding-top: 14px;
-      border-top: 1px solid var(--border);
-      display: flex;
-      align-items: center;
-      justify-content: space-between;
-      gap: 10px;
-    }
-
-    .car-price small {
-      display: block;
-      font-size: 0.7rem;
-      color: var(--text-muted);
-    }
-
-    .car-price strong {
-      font-size: 1.05rem;
-      font-weight: 800;
-      color: var(--text-primary);
-    }
-
-    .card-btns { display: flex; gap: 8px; }
-
-    /* Services & Gallery */
-    .alt-bg { background: var(--bg-secondary); border-top: 1px solid var(--border); border-bottom: 1px solid var(--border); }
-
-    .services-grid {
-      display: grid;
-      grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
-      gap: 18px;
-    }
-
-    .service-card {
-      background: var(--bg-card);
-      border: 1px solid var(--border);
-      border-radius: var(--radius);
-      padding: 22px;
-    }
-
-    .service-icon {
-      width: 42px;
-      height: 42px;
-      border-radius: 10px;
-      background: rgba(220, 30, 46, 0.15);
-      border: 1px solid rgba(220, 30, 46, 0.35);
-      color: var(--crimson);
-      display: flex;
-      align-items: center;
-      justify-content: center;
-      font-weight: 800;
-      margin-bottom: 14px;
-    }
-
-    .service-card h3 { font-size: 1.02rem; margin-bottom: 8px; }
-    .service-card p { font-size: 0.88rem; color: var(--text-silver); }
-
-    .gallery-grid {
-      display: grid;
-      grid-template-columns: repeat(auto-fill, minmax(260px, 1fr));
-      gap: 16px;
-    }
-
-    .gallery-card {
-      background: var(--bg-card);
-      border: 1px solid var(--border);
-      border-radius: var(--radius);
-      overflow: hidden;
-    }
-
-    .gallery-card img { width: 100%; height: 190px; object-fit: cover; display: block; }
-    .gallery-caption { padding: 12px 14px; font-size: 0.85rem; color: var(--text-silver); }
-
-    /* Pre-Order & Locations Split */
-    .split-grid {
-      display: grid;
-      grid-template-columns: 1fr 1fr;
-      gap: 28px;
-    }
-
-    .panel {
-      background: var(--bg-card);
-      border: 1px solid var(--border);
-      border-radius: var(--radius);
-      padding: 26px;
-    }
-
-    .panel h3 { font-size: 1.25rem; margin-bottom: 8px; }
-    .panel p.sub { color: var(--text-silver); font-size: 0.88rem; margin-bottom: 18px; }
-
-    .form-grid { display: grid; gap: 13px; }
-    .form-row-2 { display: grid; grid-template-columns: 1fr 1fr; gap: 12px; }
-
-    label { display: block; font-size: 0.8rem; font-weight: 600; color: var(--text-silver); margin-bottom: 5px; }
-
-    input, select, textarea {
-      width: 100%;
-      background: var(--bg-secondary);
-      border: 1px solid var(--border);
-      color: var(--text-primary);
-      padding: 10px 12px;
-      border-radius: 8px;
-      font-size: 0.9rem;
-      outline: none;
-    }
-
-    input:focus, select:focus, textarea:focus { border-color: var(--crimson); }
-
-    .branch-box {
-      background: var(--bg-secondary);
-      border: 1px solid var(--border);
-      border-radius: 10px;
-      padding: 16px;
-      margin-bottom: 14px;
-    }
-
-    .branch-box h4 { color: var(--text-primary); font-size: 0.98rem; margin-bottom: 6px; }
-    .branch-box p { font-size: 0.86rem; color: var(--text-silver); margin-bottom: 10px; }
 
     /* Modal */
-    .modal-backdrop {
-      position: fixed;
-      inset: 0;
-      background: rgba(0, 0, 0, 0.82);
-      backdrop-filter: blur(6px);
-      display: none;
-      align-items: center;
-      justify-content: center;
-      padding: 16px;
-      z-index: 200;
+    .backdrop {
+      position: fixed; inset: 0; background: rgba(0,0,0,0.82); display: none;
+      align-items: center; justify-content: center; padding: 16px; z-index: 200;
     }
-
-    .modal-backdrop.open { display: flex; }
-
+    .backdrop.open { display: flex; }
     .modal {
-      background: var(--bg-card);
-      border: 1px solid var(--border);
-      border-radius: 16px;
-      width: 100%;
-      max-width: 680px;
-      max-height: 90vh;
-      overflow-y: auto;
-      padding: 24px;
-      position: relative;
+      background: var(--card); border: 1px solid var(--border); border-radius: 16px;
+      width: 100%; max-width: 680px; max-height: 90vh; overflow-y: auto; padding: 22px; position: relative;
     }
-
-    .modal-close {
-      position: absolute;
-      top: 16px;
-      right: 16px;
-      background: var(--bg-secondary);
-      border: 1px solid var(--border);
-      color: var(--text-primary);
-      width: 34px;
-      height: 34px;
-      border-radius: 8px;
-      cursor: pointer;
-      font-weight: 700;
+    .close-btn {
+      position: absolute; top: 14px; right: 14px; width: 34px; height: 34px;
+      border-radius: 8px; border: 1px solid var(--border); background: var(--surface); color: #fff; cursor: pointer;
     }
+    .emi-box { background: var(--surface); border: 1px solid var(--border); border-radius: 12px; padding: 16px; margin-top: 14px; }
 
-    .emi-box {
-      background: var(--bg-secondary);
-      border: 1px solid var(--border);
-      border-radius: 12px;
-      padding: 16px;
-      margin: 16px 0;
-    }
-
-    .emi-result {
-      margin-top: 12px;
-      padding-top: 12px;
-      border-top: 1px solid var(--border);
-      display: flex;
-      justify-content: space-between;
-      align-items: center;
-    }
-
-    .emi-result strong { font-size: 1.25rem; color: var(--crimson); }
-
-    footer {
-      border-top: 1px solid var(--border);
-      padding: 32px 0;
-      text-align: center;
-      color: var(--text-muted);
-      font-size: 0.84rem;
-    }
-
-    .empty-state {
-      grid-column: 1 / -1;
-      text-align: center;
-      padding: 44px 20px;
-      background: var(--bg-card);
-      border: 1px dashed var(--border);
-      border-radius: var(--radius);
-      color: var(--text-silver);
-    }
+    footer { text-align: center; padding: 30px 0; color: var(--muted); font-size: 0.84rem; border-top: 1px solid var(--border); }
 
     @media (max-width: 860px) {
-      .hero-grid, .split-grid { grid-template-columns: 1fr; }
+      .hero-grid, .split, .row-2 { grid-template-columns: 1fr; }
       .nav-links { display: none; }
-      .search-input { width: 100%; margin-left: 0; }
-      .form-row-2 { grid-template-columns: 1fr; }
+      .search { width: 100%; margin-left: 0; }
     }
   </style>
 </head>
 <body>
-
-  <!-- Header -->
   <header>
-    <div class="container nav-wrap">
+    <div class="container nav">
       <a href="#" class="brand">
-        <img src="https://raw.githubusercontent.com/JESUNO8/autolink/main/FB_IMG_1797340819577.jpg" alt="AUTOLINK Logo" onerror="this.style.display='none'">
-        <div class="brand-text">
-          <h1 id="brandTitle">AUTOLINK</h1>
-          <span id="brandTagline">Drive your great deal.</span>
+        <img id="logoImg" alt="AUTOLINK Logo">
+        <div>
+          <strong>AUTOLINK</strong>
+          <span data-i18n="tagline">Drive your great deal.</span>
         </div>
       </a>
-
       <nav class="nav-links">
-        <a href="#inventory" data-i18n="nav_stock">Live Stock</a>
-        <a href="#services" data-i18n="nav_services">Services</a>
-        <a href="#gallery" data-i18n="nav_gallery">Deliveries</a>
-        <a href="#preorder" data-i18n="nav_preorder">Auction Pre-Order</a>
-        <a href="#contact" data-i18n="nav_contact">Showrooms</a>
+        <a href="#stock" data-i18n="nav_stock">Live Stock</a>
+        <a href="#gallery" data-i18n="nav_gallery">Sliding Gallery</a>
+        <a href="#preorder" data-i18n="nav_preorder">Pre-Order</a>
+        <a href="#locations" data-i18n="nav_locations">Showrooms</a>
       </nav>
-
-      <div class="nav-actions">
-        <button class="lang-btn" id="langToggle" onclick="toggleLang()">বাংলা</button>
-        <a class="btn-primary" id="headerWaBtn" href="https://wa.me/8801711900468" target="_blank" rel="noopener">WhatsApp</a>
+      <div class="actions">
+        <button class="btn btn-ghost" id="langBtn" onclick="toggleLang()">বাংলা</button>
+        <a class="btn btn-crimson" id="waTop" target="_blank" rel="noopener">WhatsApp</a>
       </div>
     </div>
   </header>
 
-  <!-- Hero -->
   <section class="hero">
     <div class="container hero-grid">
       <div>
-        <div class="hero-badge" data-i18n="hero_badge">DIRECT JDM IMPORTER & WHOLESALER • BANGLADESH</div>
-        <h2 id="heroTitle" data-i18n="hero_title">Verified Japanese Reconditioned Vehicles With Authentic Auction Sheets</h2>
-        <p id="heroSubtitle" data-i18n="hero_sub">Browse live Ready Stock and Port Arrivals across Dhaka & Chattogram. True auction grades, verified mileage, and seamless bank loan support.</p>
-        <div class="hero-cta">
-          <a href="#inventory" class="btn-primary" data-i18n="cta_browse">Explore Live Stock</a>
-          <a href="#preorder" class="btn-outline" data-i18n="cta_preorder">Request Japan Auction Order</a>
+        <div class="pill" data-i18n="pill">JDM RECONDITIONED IMPORTER • DHAKA & CHATTOGRAM</div>
+        <h1 data-i18n="hero_h1">Japanese Reconditioned Vehicles With Verified Auction Sheets</h1>
+        <p data-i18n="hero_p">Direct GitHub-powered showroom portal with multi-angle car sliders, bank EMI estimates, and instant WhatsApp booking.</p>
+        <div class="hero-btns">
+          <a href="#stock" class="btn btn-crimson" data-i18n="cta_stock">Browse Inventory</a>
+          <a href="#gallery" class="btn btn-ghost" data-i18n="cta_gallery">View Sliding Gallery</a>
         </div>
-        <div class="trust-strip">
-          <div class="trust-item">
-            <strong>60,000+</strong>
-            <span data-i18n="stat_followers">Facebook Community</span>
-          </div>
-          <div class="trust-item">
-            <strong>100%</strong>
-            <span data-i18n="stat_auction">Verified Auction Sheet</span>
-          </div>
-          <div class="trust-item">
-            <strong>98%</strong>
-            <span data-i18n="stat_recommend">Buyer Recommendation</span>
-          </div>
+        <div class="stats">
+          <div class="stat"><strong>60K+</strong><span data-i18n="st_1">Followers</span></div>
+          <div class="stat"><strong>100%</strong><span data-i18n="st_2">Auction Verified</span></div>
+          <div class="stat"><strong>98%</strong><span data-i18n="st_3">Recommend</span></div>
         </div>
       </div>
 
-      <!-- Weekly Hours Card -->
-      <div class="hours-card">
-        <div class="hours-header">
-          <h3 data-i18n="hours_title">Showroom Opening Hours</h3>
-          <span class="status-pill" data-i18n="hours_badge">Weekly Schedule</span>
+      <div class="hours-box">
+        <div class="hours-top">
+          <strong data-i18n="hours_title">Opening & Closing Hours</strong>
+          <span style="font-size:0.75rem;color:var(--emerald);font-weight:700;">MON–SUN</span>
         </div>
-        <ul class="hours-list" id="hoursList">
-          <li><span>Monday</span><span>9 AM – 5 PM</span></li>
-          <li><span>Tuesday</span><span>9 AM – 5 PM</span></li>
-          <li><span>Wednesday</span><span>9 AM – 5 PM</span></li>
-          <li><span>Thursday</span><span>9 AM – 5 PM</span></li>
-          <li><span>Friday</span><span>9 AM – 5 PM</span></li>
-          <li><span>Saturday</span><span>9 AM – 5 PM</span></li>
-          <li><span>Sunday</span><span>9 AM – 5 PM</span></li>
-        </ul>
+        <ul class="hours-list" id="hoursList"></ul>
       </div>
     </div>
   </section>
 
-  <!-- Live Stock Section -->
-  <section id="inventory">
+  <section id="stock">
     <div class="container">
-      <div class="section-head">
+      <div class="sec-head">
         <div>
-          <h2 data-i18n="stock_heading">Live Vehicle Inventory</h2>
-          <p data-i18n="stock_sub">Filter by showroom branch, stock status, or body category. Click any vehicle for EMI calculation and auction details.</p>
+          <h2 data-i18n="stock_h2">Live Inventory</h2>
+          <p data-i18n="stock_p">Use the arrows on each car photo to slide through all uploaded angles.</p>
         </div>
       </div>
 
-      <div class="filter-bar">
-        <button class="filter-chip active" data-filter="ALL" onclick="setFilter('ALL', this)" data-i18n="f_all">All Stock</button>
-        <button class="filter-chip" data-filter="Dhaka" onclick="setFilter('Dhaka', this)" data-i18n="f_dhaka">Dhaka Showroom</button>
-        <button class="filter-chip" data-filter="Chattogram" onclick="setFilter('Chattogram', this)" data-i18n="f_ctg">Chattogram / CTG</button>
-        <button class="filter-chip" data-filter="Ready Stock" onclick="setFilter('Ready Stock', this)" data-i18n="f_ready">Ready Stock</button>
-        <button class="filter-chip" data-filter="In Port" onclick="setFilter('In Port', this)" data-i18n="f_port">In Port</button>
-        <button class="filter-chip" data-filter="Hybrid" onclick="setFilter('Hybrid', this)">Hybrid</button>
-        <button class="filter-chip" data-filter="SUV" onclick="setFilter('SUV', this)">SUV</button>
-        <input type="text" class="search-input" id="searchInput" placeholder="Search model, year, grade..." oninput="renderInventory()" />
+      <div class="filters">
+        <button class="chip active" onclick="setFilter('ALL', this)" data-i18n="f_all">All Stock</button>
+        <button class="chip" onclick="setFilter('CTG', this)">CTG Port / Showroom</button>
+        <button class="chip" onclick="setFilter('Dhaka', this)">Dhaka</button>
+        <button class="chip" onclick="setFilter('Hybrid', this)">Hybrid</button>
+        <input class="search" id="searchBox" placeholder="Search model, grade, color..." oninput="renderCars()" />
       </div>
 
-      <div class="car-grid" id="carGrid">
-        <div class="empty-state" data-i18n="loading_stock">Loading live inventory from showroom database...</div>
-      </div>
+      <div class="grid" id="carGrid"></div>
     </div>
   </section>
 
-  <!-- Services -->
-  <section id="services" class="alt-bg">
+  <section id="gallery" class="sec-alt">
     <div class="container">
-      <div class="section-head">
+      <div class="sec-head">
         <div>
-          <h2 data-i18n="srv_heading">Why Buy From AUTOLINK</h2>
-          <p data-i18n="srv_sub">End-to-end Japanese vehicle sourcing, transparent grading, and fast delivery across Bangladesh.</p>
+          <h2 data-i18n="gal_h2">Showroom & Vehicle Gallery (Sliding)</h2>
+          <p data-i18n="gal_p">Swipe or click arrows to slide horizontally through uploaded GitHub photos.</p>
+        </div>
+        <div class="carousel-nav">
+          <button class="btn btn-ghost" onclick="slideGallery(-1)">←</button>
+          <button class="btn btn-ghost" onclick="slideGallery(1)">→</button>
         </div>
       </div>
-      <div class="services-grid" id="servicesGrid"></div>
+
+      <div class="carousel-track" id="galleryTrack"></div>
+
+      <div class="banner-strip" style="margin-top:24px;">
+        <img id="bannerStripImg" alt="AUTOLINK Showroom Banner">
+        <div class="banner-overlay">
+          <strong style="font-size:1.35rem;margin-bottom:6px;">AUTOLINK — Drive Your Great Deal</strong>
+          <span style="color:var(--silver);font-size:0.92rem;">Nadda, Pragati Sarani, Dhaka & Chattogram Port Delivery</span>
+        </div>
+      </div>
     </div>
   </section>
 
-  <!-- Gallery -->
-  <section id="gallery">
-    <div class="container">
-      <div class="section-head">
-        <div>
-          <h2 data-i18n="gal_heading">Showroom & Recent Handovers</h2>
-          <p data-i18n="gal_sub">Snapshots from our Nadda Dhaka showroom, Chattogram port arrivals, and customer deliveries.</p>
-        </div>
-      </div>
-      <div class="gallery-grid" id="galleryGrid"></div>
-    </div>
-  </section>
-
-  <!-- Pre-Order & Showroom Contact -->
-  <section id="preorder" class="alt-bg">
-    <div class="container split-grid">
+  <section id="preorder">
+    <div class="container split">
       <div class="panel">
-        <h3 data-i18n="po_title">Custom Japan Auction Pre-Order</h3>
-        <p class="sub" data-i18n="po_sub">Looking for a specific model, package, or auction grade? Send your requirement directly to our import desk on WhatsApp.</p>
-        <form class="form-grid" onsubmit="submitPreOrder(event)">
-          <div class="form-row-2">
-            <div>
-              <label data-i18n="lbl_name">Your Name</label>
-              <input type="text" id="poName" required placeholder="e.g. Tanvir Ahmed" />
-            </div>
-            <div>
-              <label data-i18n="lbl_phone">Phone / WhatsApp</label>
-              <input type="tel" id="poPhone" required placeholder="017XXXXXXXX" />
-            </div>
+        <h3 style="margin-bottom:8px;" data-i18n="po_h3">Japan Auction Pre-Order</h3>
+        <p style="color:var(--silver);font-size:0.88rem;margin-bottom:14px;" data-i18n="po_p">Send your car model, year, grade, and budget to WhatsApp.</p>
+        <form class="form-grid" onsubmit="sendPreOrder(event)">
+          <div class="row-2">
+            <div><label>Name</label><input id="poName" required placeholder="Your name"></div>
+            <div><label>WhatsApp / Phone</label><input id="poPhone" required placeholder="017XXXXXXXX"></div>
           </div>
-          <div class="form-row-2">
-            <div>
-              <label data-i18n="lbl_model">Desired Car & Year</label>
-              <input type="text" id="poModel" required placeholder="e.g. Toyota Corolla Hybrid 2021" />
-            </div>
-            <div>
-              <label data-i18n="lbl_budget">Target Budget (BDT)</label>
-              <input type="text" id="poBudget" placeholder="e.g. 28–32 Lakh" />
-            </div>
+          <div class="row-2">
+            <div><label>Model & Year</label><input id="poModel" required placeholder="e.g. Corolla Cross 2022"></div>
+            <div><label>Budget (BDT)</label><input id="poBudget" placeholder="e.g. 35–42 Lakh"></div>
           </div>
-          <div>
-            <label data-i18n="lbl_color">Preferred Color & Package / Grade</label>
-            <input type="text" id="poColor" placeholder="e.g. Pearl White, Grade 4.5, EX / GX PKG" />
-          </div>
-          <button type="submit" class="btn-primary" data-i18n="btn_send_wa">Send Pre-Order Request via WhatsApp</button>
+          <div><label>Color / Grade / Package</label><input id="poGrade" placeholder="e.g. Grade 4.5, Z PKG"></div>
+          <button class="btn btn-crimson" type="submit" data-i18n="po_btn">Send Request on WhatsApp</button>
         </form>
       </div>
 
-      <div class="panel" id="contact">
-        <h3 data-i18n="loc_title">Showroom Locations & Direct Desk</h3>
-        <p class="sub" data-i18n="loc_sub">Visit our showroom in Dhaka or inspect ready port units in Chattogram.</p>
-
-        <div class="branch-box">
-          <h4 data-i18n="dhaka_title">Dhaka Flagship Showroom (AUTOLINK)</h4>
-          <p id="dhakaAddr">Ka-53/6 Pragati Sarani, Nadda Bus Stoppage, Baridhara, Dhaka 1212</p>
-          <a class="btn-outline" href="https://maps.app.goo.gl/kXFtsdvHfWS91bYx5?g_st=ac" target="_blank" rel="noopener" data-i18n="btn_map">Open Google Maps</a>
+      <div class="panel" id="locations">
+        <h3 style="margin-bottom:8px;" data-i18n="loc_h3">Showrooms & Direct Desk</h3>
+        <p style="color:var(--silver);font-size:0.88rem;margin-bottom:14px;">Text-only inquiries via WhatsApp or Facebook Page.</p>
+        <div style="background:var(--surface);border:1px solid var(--border);border-radius:10px;padding:14px;margin-bottom:12px;">
+          <strong>Dhaka Flagship Showroom</strong>
+          <p style="color:var(--silver);font-size:0.85rem;margin:6px 0 10px;">Ka-53/6 Pragati Sarani, Nadda Bus Stoppage, Dhaka 1212</p>
+          <a class="btn btn-ghost" href="https://maps.app.goo.gl/kXFtsdvHfWS91bYx5?g_st=ac" target="_blank" rel="noopener">Google Maps</a>
         </div>
-
-        <div class="branch-box">
-          <h4 data-i18n="ctg_title">Chattogram Branch & Port Yard</h4>
-          <p id="ctgAddr">Agrabad / CTG Port Yard, Chattogram (Immediate Port Delivery Available)</p>
-          <div style="display:flex; flex-wrap:wrap; gap:8px;">
-            <a class="btn-primary" href="https://wa.me/8801711900468" target="_blank" rel="noopener">WhatsApp: 01711-900468</a>
-            <a class="btn-outline" href="https://wa.me/8801711090345" target="_blank" rel="noopener">WhatsApp: 01711-090345</a>
-            <a class="btn-outline" href="https://www.facebook.com/share/1CqjiymQFd/" target="_blank" rel="noopener">Facebook Page</a>
-          </div>
+        <div style="display:flex;flex-wrap:wrap;gap:8px;">
+          <a class="btn btn-crimson" href="https://wa.me/8801711900468" target="_blank" rel="noopener">WA: 01711-900468</a>
+          <a class="btn btn-ghost" href="https://wa.me/8801711090345" target="_blank" rel="noopener">WA: 01711-090345</a>
+          <a class="btn btn-ghost" href="https://www.facebook.com/share/1CqjiymQFd/" target="_blank" rel="noopener">Facebook Page</a>
         </div>
       </div>
     </div>
   </section>
 
   <footer>
-    <div class="container">
-      <p>© <span id="yearNow">2026</span> AUTOLINK (Auto Station Limited) — All Rights Reserved.</p>
-    </div>
+    <div class="container">© <span id="yr">2026</span> AUTOLINK — Drive Your Great Deal.</div>
   </footer>
 
-  <!-- Car Details & Bank EMI Modal -->
-  <div class="modal-backdrop" id="carModal" onclick="if(event.target===this) closeModal()">
+  <div class="backdrop" id="modal" onclick="if(event.target===this) closeModal()">
     <div class="modal">
-      <button class="modal-close" onclick="closeModal()">✕</button>
-      <div id="modalBody"></div>
+      <button class="close-btn" onclick="closeModal()">✕</button>
+      <div id="modalContent"></div>
     </div>
   </div>
 
   <script>
-    const SHEET_ID = '1A1tTOHZyNXezi2MXFpVQd2Ddn68p4BcNZVC2tDzDLd0';
-    const GITHUB_RAW_BASE = 'https://raw.githubusercontent.com/JESUNO8/autolink/main/';
-    let currentLang = 'EN';
-    let activeFilter = 'ALL';
-    let primaryWhatsapp = '8801711900468';
+    const REPO_RAW = 'https://raw.githubusercontent.com/JESUNO8/autolink/main/';
+    const WHATSAPP = '8801711900468';
 
-    let state = {
-      settings: {},
-      hours: [],
-      inventory: [],
-      services: [],
-      gallery: []
+    // Direct GitHub-backed data (no spreadsheet fetch required yet)
+    const AUTOLINK_DATA = {
+      logo: 'FB_IMG_1797340819577.jpg',
+      banner: 'Screenshot_20261215_192014_Facebook.jpg',
+      hours: [
+        { day_en: 'Monday', day_bn: 'সোমবার', time: '9 AM – 5 PM' },
+        { day_en: 'Tuesday', day_bn: 'মঙ্গলবার', time: '9 AM – 5 PM' },
+        { day_en: 'Wednesday', day_bn: 'বুধবার', time: '9 AM – 5 PM' },
+        { day_en: 'Thursday', day_bn: 'বৃহস্পতিবার', time: '9 AM – 5 PM' },
+        { day_en: 'Friday', day_bn: 'শুক্রবার', time: '9 AM – 5 PM' },
+        { day_en: 'Saturday', day_bn: 'শনিবার', time: '9 AM – 5 PM' },
+        { day_en: 'Sunday', day_bn: 'রবিবার', time: '9 AM – 5 PM' }
+      ],
+      cars: [
+        {
+          id: 'car-1',
+          name_en: 'Toyota Fielder Hybrid',
+          name_bn: 'টয়োটা ফিল্ডার হাইব্রিড',
+          year: '2021',
+          grade: '4.5',
+          mileage: '45,000 KM',
+          pkg: 'EX PKG',
+          color: 'SILVER',
+          category: 'Hybrid',
+          location: 'CTG PORT',
+          status: 'Ready Stock - Immediate Delivery',
+          price_bdt: 0,
+          images: [
+            'FB_IMG_1797340875711.jpg',
+            'FB_IMG_1797340871296.jpg',
+            'FB_IMG_1797340900181.jpg',
+            'FB_IMG_1797340891448.jpg',
+            'FB_IMG_1797340887518.jpg',
+            'FB_IMG_1797340904661.jpg',
+            'FB_IMG_1797340866250.jpg',
+            'FB_IMG_1797340896050.jpg',
+            'FB_IMG_1797340883880.jpg'
+          ]
+        }
+        // Add Car 2–5 objects here when you upload their GitHub images
+      ],
+      gallery: [
+        { file: 'FB_IMG_1797340875711.jpg', cap_en: 'Fielder Hybrid 2021 — Rear Angle', cap_bn: 'ফিল্ডার হাইব্রিড ২০২১ — রিয়ার ভিউ' },
+        { file: 'FB_IMG_1797340891448.jpg', cap_en: 'Fielder Hybrid 2021 — Front View', cap_bn: 'ফিল্ডার হাইব্রিড ২০২১ — ফ্রন্ট ভিউ' },
+        { file: 'FB_IMG_1797340904661.jpg', cap_en: 'Cockpit & Steering Inspection', cap_bn: 'ককপিট ও স্টিয়ারিং ভিউ' },
+        { file: 'FB_IMG_1797340866250.jpg', cap_en: 'Interior Dashboard View', cap_bn: 'ইন্টেরিয়র ড্যাশবোর্ড' },
+        { file: 'Screenshot_20261215_192014_Facebook.jpg', cap_en: 'AUTOLINK Showroom Facade', cap_bn: 'অটোলিংক শোরুম' }
+      ]
     };
 
-    const i18n = {
+    const TEXT = {
       EN: {
-        nav_stock: 'Live Stock',
-        nav_services: 'Services',
-        nav_gallery: 'Deliveries',
-        nav_preorder: 'Auction Pre-Order',
-        nav_contact: 'Showrooms',
-        hero_badge: 'DIRECT JDM IMPORTER & WHOLESALER • BANGLADESH',
-        hero_title: 'Verified Japanese Reconditioned Vehicles With Authentic Auction Sheets',
-        hero_sub: 'Browse live Ready Stock and Port Arrivals across Dhaka & Chattogram. True auction grades, verified mileage, and seamless bank loan support.',
-        cta_browse: 'Explore Live Stock',
-        cta_preorder: 'Request Japan Auction Order',
-        stat_followers: 'Facebook Community',
-        stat_auction: 'Verified Auction Sheet',
-        stat_recommend: 'Buyer Recommendation',
-        hours_title: 'Showroom Opening Hours',
-        hours_badge: 'Weekly Schedule',
-        stock_heading: 'Live Vehicle Inventory',
-        stock_sub: 'Filter by showroom branch, stock status, or body category. Click any vehicle for EMI calculation and auction details.',
+        tagline: 'Drive your great deal.',
+        nav_stock: 'Live Stock', nav_gallery: 'Sliding Gallery', nav_preorder: 'Pre-Order', nav_locations: 'Showrooms',
+        pill: 'JDM RECONDITIONED IMPORTER • DHAKA & CHATTOGRAM',
+        hero_h1: 'Japanese Reconditioned Vehicles With Verified Auction Sheets',
+        hero_p: 'Direct GitHub-powered showroom portal with multi-angle car sliders, bank EMI estimates, and instant WhatsApp booking.',
+        cta_stock: 'Browse Inventory', cta_gallery: 'View Sliding Gallery',
+        st_1: 'Followers', st_2: 'Auction Verified', st_3: 'Recommend',
+        hours_title: 'Opening & Closing Hours',
+        stock_h2: 'Live Inventory', stock_p: 'Use the arrows on each car photo to slide through all uploaded angles.',
         f_all: 'All Stock',
-        f_dhaka: 'Dhaka Showroom',
-        f_ctg: 'Chattogram / CTG',
-        f_ready: 'Ready Stock',
-        f_port: 'In Port',
-        loading_stock: 'Loading live inventory from showroom database...',
-        srv_heading: 'Why Buy From AUTOLINK',
-        srv_sub: 'End-to-end Japanese vehicle sourcing, transparent grading, and fast delivery across Bangladesh.',
-        gal_heading: 'Showroom & Recent Handovers',
-        gal_sub: 'Snapshots from our Nadda Dhaka showroom, Chattogram port arrivals, and customer deliveries.',
-        po_title: 'Custom Japan Auction Pre-Order',
-        po_sub: 'Looking for a specific model, package, or auction grade? Send your requirement directly to our import desk on WhatsApp.',
-        lbl_name: 'Your Name',
-        lbl_phone: 'Phone / WhatsApp',
-        lbl_model: 'Desired Car & Year',
-        lbl_budget: 'Target Budget (BDT)',
-        lbl_color: 'Preferred Color & Package / Grade',
-        btn_send_wa: 'Send Pre-Order Request via WhatsApp',
-        loc_title: 'Showroom Locations & Direct Desk',
-        loc_sub: 'Visit our showroom in Dhaka or inspect ready port units in Chattogram.',
-        dhaka_title: 'Dhaka Flagship Showroom (AUTOLINK)',
-        ctg_title: 'Chattogram Branch & Port Yard',
-        btn_map: 'Open Google Maps',
-        call_price: 'Ask Price on WhatsApp',
-        details_emi: 'Specs & EMI',
-        inquire_wa: 'Inquire',
-        no_cars: 'No matching vehicles found right now. Try another filter or send us a custom auction request below.'
+        gal_h2: 'Showroom & Vehicle Gallery (Sliding)', gal_p: 'Swipe or click arrows to slide horizontally through uploaded GitHub photos.',
+        po_h3: 'Japan Auction Pre-Order', po_p: 'Send your car model, year, grade, and budget to WhatsApp.', po_btn: 'Send Request on WhatsApp',
+        loc_h3: 'Showrooms & Direct Desk'
       },
       BN: {
-        nav_stock: 'লাইভ স্টক',
-        nav_services: 'সেবাসমূহ',
-        nav_gallery: 'ডেলিভারি গ্যালারি',
-        nav_preorder: 'অকশন প্রি-অর্ডার',
-        nav_contact: 'শোরুম ঠিকানা',
-        hero_badge: 'সরাসরি জাপানি রিকন্ডিশন্ড গাড়ি আমদানিকারক ও হোলসেলার',
-        hero_title: 'জেনুইন অকশন শিট ও আসল মাইলেজসহ জাপানি রিকন্ডিশন্ড গাড়ি',
-        hero_sub: 'ঢাকা ও চট্টগ্রাম শোরুমের রেডি স্টক এবং পোর্ট অ্যারাইভাল গাড়ি দেখুন। সাথে পাচ্ছেন ব্যাংক লোন ও সহজ ইএমআই সুবিধা।',
-        cta_browse: 'লাইভ স্টক দেখুন',
-        cta_preorder: 'জাপান অকশন অর্ডার করুন',
-        stat_followers: 'ফেসবুক ফলোয়ার',
-        stat_auction: 'ভেরিফায়েড অকশন শিট',
-        stat_recommend: 'ক্রেতাদের সন্তুষ্টি',
-        hours_title: 'শোরুম খোলা ও বন্ধের সময়সূচী',
-        hours_badge: 'সাপ্তাহিক সময়',
-        stock_heading: 'বর্তমান গাড়ির কালেকশন',
-        stock_sub: 'শোরুম, স্টক অবস্থা বা ক্যাটাগরি অনুযায়ী গাড়ি খুঁজুন। ইএমআই হিসাব ও অকশন তথ্যের জন্য বিস্তারিত দেখুন।',
+        tagline: 'ড্রাইভ ইয়োর গ্রেট ডিল।',
+        nav_stock: 'লাইভ স্টক', nav_gallery: 'স্লাইডিং গ্যালারি', nav_preorder: 'প্রি-অর্ডার', nav_locations: 'শোরুম',
+        pill: 'জাপানি রিকন্ডিশন্ড আমদানিকারক • ঢাকা ও চট্টগ্রাম',
+        hero_h1: 'ভেরিফায়েড অকশন শিটসহ জাপানি রিকন্ডিশন্ড গাড়ি',
+        hero_p: 'গিটহাব-ভিত্তিক শোরুম পোর্টাল—মাল্টি-অ্যাঙ্গেল গাড়ি স্লাইডার, ব্যাংক ইএমআই ও হোয়াটসঅ্যাপ বুকিং।',
+        cta_stock: 'গাড়ি দেখুন', cta_gallery: 'গ্যালারি দেখুন',
+        st_1: 'ফলোয়ার', st_2: 'অকশন ভেরিফায়েড', st_3: 'রিকমেন্ডেশন',
+        hours_title: 'খোলা ও বন্ধের সময়সূচী',
+        stock_h2: 'বর্তমান স্টক', stock_p: 'গাড়ির ছবির তীর চেপে সব অ্যাঙ্গেল দেখুন।',
         f_all: 'সব গাড়ি',
-        f_dhaka: 'ঢাকা শোরুম',
-        f_ctg: 'চট্টগ্রাম / পোর্ট',
-        f_ready: 'রেডি স্টক',
-        f_port: 'পোর্টে আছে',
-        loading_stock: 'গাড়ির তালিকা লোড হচ্ছে...',
-        srv_heading: 'কেন AUTOLINK থেকে গাড়ি কিনবেন',
-        srv_sub: 'সরাসরি জাপান অকশন থেকে সোর্সিং, স্বচ্ছ গ্রেডিং এবং দ্রুত ডেলিভারি নিশ্চয়তা।',
-        gal_heading: 'শোরুম ও সাম্প্রতিক ডেলিভারি',
-        gal_sub: 'আমাদের নদ্দা ঢাকা শোরুম, চট্টগ্রাম পোর্ট ও সম্মানিত ক্রেতাদের গাড়ি হস্তান্তরের কিছু মুহূর্ত।',
-        po_title: 'কাস্টম জাপান অকশন প্রি-অর্ডার',
-        po_sub: 'আপনার পছন্দের মডেল, প্যাকেজ বা অকশন গ্রেডের গাড়ি অর্ডার করতে নিচের ফর্মটি পূরণ করে সরাসরি হোয়াটসঅ্যাপে পাঠান।',
-        lbl_name: 'আপনার নাম',
-        lbl_phone: 'ফোন / হোয়াটসঅ্যাপ নম্বর',
-        lbl_model: 'পছন্দের গাড়ি ও মডেল ইয়ার',
-        lbl_budget: 'বাজেট (টাকায়)',
-        lbl_color: 'পছন্দের রঙ, প্যাকেজ ও গ্রেড',
-        btn_send_wa: 'হোয়াটসঅ্যাপে প্রি-অর্ডার পাঠান',
-        loc_title: 'শোরুম লোকেশন ও যোগাযোগ',
-        loc_sub: 'সরাসরি ঢাকা শোরুমে ভিজিট করুন অথবা চট্টগ্রাম পোর্টে গাড়ি দেখুন।',
-        dhaka_title: 'ঢাকা ফ্ল্যাগশিপ শোরুম (AUTOLINK)',
-        ctg_title: 'চট্টগ্রাম ব্রাঞ্চ ও পোর্ট ইয়ার্ড',
-        btn_map: 'গুগল ম্যাপ দেখুন',
-        call_price: 'দাম জানতে মেসেজ দিন',
-        details_emi: 'বিস্তারিত ও EMI',
-        inquire_wa: 'হোয়াটসঅ্যাপ',
-        no_cars: 'এই ফিল্টারে বর্তমানে কোনো গাড়ি পাওয়া যায়নি। অন্য ফিল্টার দেখুন বা প্রি-অর্ডার রিকোয়েস্ট পাঠান।'
+        gal_h2: 'শোরুম ও গাড়ির গ্যালারি (স্লাইডিং)', gal_p: 'ডানে-বামে সোয়াইপ করুন বা তীর চাপুন।',
+        po_h3: 'জাপান অকশন প্রি-অর্ডার', po_p: 'মডেল, সাল, গ্রেড ও বাজেট লিখে হোয়াটসঅ্যাপে পাঠান।', po_btn: 'হোয়াটসঅ্যাপে পাঠান',
+        loc_h3: 'শোরুম ও যোগাযোগ'
       }
     };
 
-    const defaultServices = [
-      {
-        title_en: 'Genuine Japan Auction Sheets',
-        title_bn: 'জেনুইন জাপান অকশন শিট',
-        desc_en: '100% verifiable auction grade and real odometer mileage directly from USS, TAA, and JU auctions.',
-        desc_bn: 'USS, TAA ও JU অকশন থেকে সরাসরি ভেরিফায়েড অকশন গ্রেড ও আসল মাইলেজের নিশ্চয়তা।'
-      },
-      {
-        title_en: 'Bank Loan & EMI Assistance',
-        title_bn: 'ব্যাংক লোন ও ইএমআই সুবিধা',
-        desc_en: 'Fast auto-loan processing with leading banks in Bangladesh up to 50–70% financing.',
-        desc_bn: 'দেশের শীর্ষস্থানীয় ব্যাংকের মাধ্যমে দ্রুত অটো লোন ও সহজ কিস্তির সুবিধা।'
-      },
-      {
-        title_en: 'Ready Stock & Port Delivery',
-        title_bn: 'রেডি স্টক ও পোর্ট ডেলিভারি',
-        desc_en: 'Immediate delivery available from Dhaka Nadda showroom and Chattogram Port yard.',
-        desc_bn: 'ঢাকা নদ্দা শোরুম ও চট্টগ্রাম পোর্ট ইয়ার্ড থেকে তাৎক্ষণিক গাড়ি ডেলিভারির সুবিধা।'
-      },
-      {
-        title_en: 'Wholesale & Corporate Supply',
-        title_bn: 'হোলসেল ও কর্পোরেট সাপ্লাই',
-        desc_en: 'Direct importer pricing for dealer showrooms, corporate fleets, and individual buyers.',
-        desc_bn: 'ডিলার শোরুম, কর্পোরেট প্রতিষ্ঠান ও ব্যক্তিগত ক্রেতাদের জন্য সরাসরি আমদানিকারক মূল্য।'
-      }
-    ];
+    let lang = 'EN';
+    let filter = 'ALL';
+    const slideIdx = {};
 
-    function resolveImageUrl(val) {
-      if (!val) return '';
-      const clean = String(val).trim();
-      if (!clean) return '';
-      if (/^https?:\/\//i.test(clean)) return clean;
-      return GITHUB_RAW_BASE + encodeURIComponent(clean).replace(/%2F/g, '/');
-    }
+    const rawUrl = (f) => (!f ? '' : (/^https?:\/\//i.test(f) ? f : REPO_RAW + f));
 
-    async function fetchSheetTab(tabName) {
-      const url = `https://docs.google.com/spreadsheets/d/${SHEET_ID}/gviz/tq?tqx=out:json&sheet=${encodeURIComponent(tabName)}`;
-      const res = await fetch(url);
-      const text = await res.text();
-      const match = text.match(/google\.visualization\.Query\.setResponse\(([\s\S]*)\);/);
-      if (!match) return [];
-      const json = JSON.parse(match[1]);
-      const table = json.table;
-      if (!table || !table.cols || !table.rows) return [];
-
-      let headers = table.cols.map(c => (c.label || '').trim());
-      let startRow = 0;
-
-      if (headers.every(h => !h) && table.rows.length > 0) {
-        headers = (table.rows[0].c || []).map(cell => (cell && cell.v != null ? String(cell.v).trim() : ''));
-        startRow = 1;
-      }
-
-      const rows = [];
-      for (let i = startRow; i < table.rows.length; i++) {
-        const cells = table.rows[i].c || [];
-        const obj = {};
-        let hasValue = false;
-        headers.forEach((h, idx) => {
-          if (!h) return;
-          const cell = cells[idx];
-          const val = cell ? (cell.f != null && h.toLowerCase().includes('time') ? cell.f : (cell.v != null ? cell.v : '')) : '';
-          obj[h] = String(val).trim();
-          if (obj[h] !== '') hasValue = true;
-        });
-        if (hasValue) rows.push(obj);
-      }
-      return rows;
-    }
-
-    async function initApp() {
-      document.getElementById('yearNow').textContent = new Date().getFullYear();
-
-      const results = await Promise.allSettled([
-        fetchSheetTab('Settings'),
-        fetchSheetTab('Hours'),
-        fetchSheetTab('Inventory'),
-        fetchSheetTab('Services'),
-        fetchSheetTab('Gallery')
-      ]);
-
-      if (results[0].status === 'fulfilled' && results[0].value.length) {
-        results[0].value.forEach(row => {
-          const k = row.Key || row.key || Object.values(row)[0];
-          const v = row.Value || row.value || Object.values(row)[1];
-          if (k) state.settings[k] = v;
-        });
-        applySettings();
-      }
-
-      if (results[1].status === 'fulfilled' && results[1].value.length) {
-        state.hours = results[1].value;
-        renderHours();
-      }
-
-      if (results[2].status === 'fulfilled') {
-        state.inventory = results[2].value;
-      }
-
-      if (results[3].status === 'fulfilled' && results[3].value.length) {
-        state.services = results[3].value;
-      }
-
-      if (results[4].status === 'fulfilled' && results[4].value.length) {
-        state.gallery = results[4].value;
-      }
-
-      renderInventory();
-      renderServices();
+    function init() {
+      document.getElementById('yr').textContent = new Date().getFullYear();
+      document.getElementById('logoImg').src = rawUrl(AUTOLINK_DATA.logo);
+      document.getElementById('bannerStripImg').src = rawUrl(AUTOLINK_DATA.banner);
+      document.getElementById('waTop').href = `https://wa.me/${WHATSAPP}`;
+      renderHours();
+      renderCars();
       renderGallery();
     }
 
-    function applySettings() {
-      const s = state.settings;
-      if (s.Whatsapp) {
-        primaryWhatsapp = s.Whatsapp.replace(/[^0-9]/g, '');
-        document.getElementById('headerWaBtn').href = `https://wa.me/${primaryWhatsapp}`;
-      }
-      if (s.Brand_Name) document.getElementById('brandTitle').textContent = s.Brand_Name;
-      if (s.Tagline) document.getElementById('brandTagline').textContent = s.Tagline;
-      if (s.Dhaka_Address) document.getElementById('dhakaAddr').textContent = s.Dhaka_Address;
-      if (s.Ctg_Address) document.getElementById('ctgAddr').textContent = s.Ctg_Address;
-    }
-
     function renderHours() {
-      const list = document.getElementById('hoursList');
-      if (!state.hours.length) return;
-      list.innerHTML = state.hours.map(r => {
-        const day = currentLang === 'BN' ? (r.Day_BN || r.Day || r.day || '') : (r.Day_EN || r.Day || r.day || '');
-        const time = r.Hours || r.Time || (r.Open && r.Close ? `${r.Open} – ${r.Close}` : '9 AM – 5 PM');
-        return `<li><span>${day}</span><span>${time}</span></li>`;
-      }).join('');
+      document.getElementById('hoursList').innerHTML = AUTOLINK_DATA.hours.map(h =>
+        `<li><span>${lang === 'BN' ? h.day_bn : h.day_en}</span><span>${h.time}</span></li>`
+      ).join('');
     }
 
-    function setFilter(filterVal, btn) {
-      activeFilter = filterVal;
-      document.querySelectorAll('.filter-chip').forEach(c => c.classList.remove('active'));
+    function setFilter(val, btn) {
+      filter = val;
+      document.querySelectorAll('.chip').forEach(c => c.classList.remove('active'));
       btn.classList.add('active');
-      renderInventory();
+      renderCars();
     }
 
-    function renderInventory() {
-      const grid = document.getElementById('carGrid');
-      const query = (document.getElementById('searchInput').value || '').toLowerCase().trim();
+    function shiftCarPhoto(carId, delta, total) {
+      const cur = slideIdx[carId] || 0;
+      slideIdx[carId] = (cur + delta + total) % total;
+      renderCars();
+    }
 
-      const filtered = state.inventory.filter(car => {
-        const branch = (car.Branch || '').toLowerCase();
-        const loc = (car.Location || '').toLowerCase();
-        const status = (car.Status || '').toLowerCase();
-        const cat = (car.Category || '').toLowerCase();
-        const title = `${car.Car_Name_EN || ''} ${car.Car_Name_BN || ''} ${car.Model || ''} ${car.Year || ''} ${car.Package || ''} ${car.Auction_Grade || ''}`.toLowerCase();
-
-        if (activeFilter !== 'ALL') {
-          const f = activeFilter.toLowerCase();
-          if (f === 'chattogram') {
-            if (!branch.includes('chattogram') && !branch.includes('ctg') && !loc.includes('ctg') && !loc.includes('chattogram')) return false;
-          } else if (f === 'dhaka') {
-            if (!branch.includes('dhaka') && !loc.includes('dhaka') && !loc.includes('nadda')) return false;
-          } else {
-            if (!status.includes(f) && !cat.includes(f) && !branch.includes(f)) return false;
-          }
-        }
-
-        if (query && !title.includes(query)) return false;
+    function renderCars() {
+      const q = (document.getElementById('searchBox').value || '').toLowerCase().trim();
+      const list = AUTOLINK_DATA.cars.filter(c => {
+        const hay = `${c.name_en} ${c.name_bn} ${c.year} ${c.grade} ${c.color} ${c.location} ${c.category}`.toLowerCase();
+        if (filter !== 'ALL' && !hay.includes(filter.toLowerCase())) return false;
+        if (q && !hay.includes(q)) return false;
         return true;
       });
 
-      if (!filtered.length) {
-        grid.innerHTML = `<div class="empty-state">${i18n[currentLang].no_cars}</div>`;
+      const grid = document.getElementById('carGrid');
+      if (!list.length) {
+        grid.innerHTML = `<div style="grid-column:1/-1;text-align:center;padding:36px;border:1px dashed var(--border);border-radius:var(--radius);color:var(--silver);">No vehicles match this filter.</div>`;
         return;
       }
 
-      grid.innerHTML = filtered.map((car, idx) => {
-        const name = currentLang === 'BN' ? (car.Car_Name_BN || car.Car_Name_EN || 'JDM Vehicle') : (car.Car_Name_EN || 'JDM Vehicle');
-        const imgUrl = resolveImageUrl(car.Image_File);
-        const statusRaw = car.Status || 'Ready Stock';
-        const statusLower = statusRaw.toLowerCase();
-        const badgeClass = statusLower.includes('sold') ? 'badge-sold' : (statusLower.includes('port') ? 'badge-port' : 'badge-ready');
-        const branchLabel = car.Location || car.Branch || 'Dhaka Showroom';
-        const rawPrice = Number(String(car.Price_BDT || '').replace(/[^0-9.]/g, ''));
-        const priceDisplay = rawPrice > 0 ? `৳ ${rawPrice.toLocaleString('en-IN')}` : i18n[currentLang].call_price;
-        const waText = encodeURIComponent(`Assalamu Alaikum AUTOLINK, I am interested in:\n• Vehicle: ${car.Car_Name_EN || name} (${car.Year || car.Model || ''})\n• Grade: ${car.Auction_Grade || 'N/A'} | Package: ${car.Package || 'N/A'}\n• Location: ${branchLabel}\nPlease share the best price and auction sheet details.`);
-
+      grid.innerHTML = list.map((c, idx) => {
+        const imgs = c.images || [];
+        const i = (slideIdx[c.id] || 0) % Math.max(imgs.length, 1);
+        const src = imgs.length ? rawUrl(imgs[i]) : '';
+        const isPort = (c.location || '').toLowerCase().includes('port');
+        const waText = encodeURIComponent(`Assalamu Alaikum AUTOLINK, interested in ${c.name_en} (${c.year}), Grade ${c.grade}, ${c.pkg}, ${c.location}.`);
         return `
           <article class="car-card">
-            <div class="car-thumb">
-              <span class="badge-top-left ${badgeClass}">${statusRaw}</span>
-              ${car.Auction_Grade ? `<span class="badge-top-right">Grade ${car.Auction_Grade}</span>` : ''}
-              ${imgUrl
-                ? `<img src="${imgUrl}" alt="${name}" loading="lazy" onerror="this.outerHTML='<div class=\\'car-placeholder\\'><span>🚘</span>Photo uploading soon</div>'">`
-                : `<div class="car-placeholder"><span>🚘</span>Photo uploading soon</div>`}
+            <div class="slider-wrap">
+              <span class="badge ${isPort ? 'port' : ''}">${c.location}</span>
+              <span class="grade-tag">Grade ${c.grade}</span>
+              ${src
+                ? `<img src="${src}" alt="${c.name_en}" onerror="this.outerHTML='<div class=\\'placeholder\\'>Photo uploading soon</div>'">`
+                : `<div class="placeholder">Photo uploading soon</div>`}
+              ${imgs.length > 1 ? `
+                <button class="slider-btn prev" onclick="shiftCarPhoto('${c.id}', -1, ${imgs.length})">‹</button>
+                <button class="slider-btn next" onclick="shiftCarPhoto('${c.id}', 1, ${imgs.length})">›</button>
+                <span class="photo-count">${i + 1} / ${imgs.length}</span>
+              ` : ''}
             </div>
             <div class="car-body">
-              <div class="car-meta-top">
-                <span>${branchLabel}</span>
-                <span>${car.Category || 'JDM'}</span>
+              <div class="car-loc">${c.status}</div>
+              <h3 class="car-title">${lang === 'BN' ? c.name_bn : c.name_en} (${c.year})</h3>
+              <div class="specs">
+                <div class="spec">Mileage: <strong>${c.mileage}</strong></div>
+                <div class="spec">Package: <strong>${c.pkg}</strong></div>
+                <div class="spec">Color: <strong>${c.color}</strong></div>
+                <div class="spec">Type: <strong>${c.category}</strong></div>
               </div>
-              <h3 class="car-title">${name} ${car.Year ? `(${car.Year})` : ''}</h3>
-              <div class="spec-pills">
-                <div class="spec-box">Mileage: <strong>${car.Mileage || 'Verified'}</strong></div>
-                <div class="spec-box">Package: <strong>${car.Package || 'Standard'}</strong></div>
-                <div class="spec-box">Color: <strong>${car.Color || 'Ask'}</strong></div>
-                <div class="spec-box">Engine: <strong>${car.Engine_CC ? car.Engine_CC + ' cc' : 'JDM Spec'}</strong></div>
-              </div>
-              <div class="car-footer">
-                <div class="car-price">
-                  <small>${rawPrice > 0 ? 'Price (BDT)' : 'Status'}</small>
-                  <strong>${priceDisplay}</strong>
+              <div class="car-foot">
+                <div class="price">
+                  <small>Price</small>
+                  <strong>${c.price_bdt > 0 ? '৳ ' + c.price_bdt.toLocaleString('en-IN') : 'Ask on WhatsApp'}</strong>
                 </div>
-                <div class="card-btns">
-                  <button class="btn-outline" style="padding:8px 11px;font-size:0.8rem;" onclick="openCarModal(${state.inventory.indexOf(car)})">${i18n[currentLang].details_emi}</button>
-                  <a class="btn-primary" style="padding:8px 12px;font-size:0.8rem;" href="https://wa.me/${primaryWhatsapp}?text=${waText}" target="_blank" rel="noopener">${i18n[currentLang].inquire_wa}</a>
+                <div style="display:flex;gap:6px;">
+                  <button class="btn btn-ghost" style="padding:8px 11px;" onclick="openModal(${idx})">EMI</button>
+                  <a class="btn btn-crimson" style="padding:8px 12px;" href="https://wa.me/${WHATSAPP}?text=${waText}" target="_blank" rel="noopener">Inquire</a>
                 </div>
               </div>
             </div>
@@ -1200,169 +557,87 @@
       }).join('');
     }
 
-    function openCarModal(index) {
-      const car = state.inventory[index];
-      if (!car) return;
-      const name = currentLang === 'BN' ? (car.Car_Name_BN || car.Car_Name_EN || 'JDM Vehicle') : (car.Car_Name_EN || 'JDM Vehicle');
-      const rawPrice = Number(String(car.Price_BDT || '').replace(/[^0-9.]/g, '')) || 3000000;
-      const hasExactPrice = Number(String(car.Price_BDT || '').replace(/[^0-9.]/g, '')) > 0;
-      const auctionUrl = resolveImageUrl(car.Auction_Sheet_URL);
-
-      document.getElementById('modalBody').innerHTML = `
-        <h3 style="font-size:1.35rem;margin-bottom:4px;">${name} ${car.Year ? `(${car.Year})` : ''}</h3>
-        <p style="color:var(--text-silver);font-size:0.88rem;margin-bottom:14px;">
-          Location: <strong>${car.Location || car.Branch || 'Dhaka'}</strong> • Status: <strong>${car.Status || 'Ready Stock'}</strong>
-        </p>
-        <div class="spec-pills" style="margin-bottom:14px;">
-          <div class="spec-box">Auction Grade: <strong>${car.Auction_Grade || 'Verified'}</strong></div>
-          <div class="spec-box">Mileage: <strong>${car.Mileage || 'Verified'}</strong></div>
-          <div class="spec-box">Package: <strong>${car.Package || 'Standard'}</strong></div>
-          <div class="spec-box">Color / Engine: <strong>${car.Color || '-'} / ${car.Engine_CC ? car.Engine_CC + 'cc' : '-'}</strong></div>
+    function renderGallery() {
+      document.getElementById('galleryTrack').innerHTML = AUTOLINK_DATA.gallery.map(g => `
+        <div class="slide-card">
+          <img src="${rawUrl(g.file)}" alt="${g.cap_en}" loading="lazy" onerror="this.style.display='none'">
+          <div class="slide-cap">${lang === 'BN' ? g.cap_bn : g.cap_en}</div>
         </div>
+      `).join('');
+    }
 
-        ${auctionUrl
-          ? `<a class="btn-outline" style="width:100%;margin-bottom:12px;" href="${auctionUrl}" target="_blank" rel="noopener">Verify Genuine Auction Sheet ↗</a>`
-          : `<div style="font-size:0.82rem;color:var(--text-muted);margin-bottom:10px;">Auction sheet copy available directly on WhatsApp request.</div>`
-        }
+    function slideGallery(dir) {
+      document.getElementById('galleryTrack').scrollBy({ left: dir * 340, behavior: 'smooth' });
+    }
 
+    function openModal(idx) {
+      const c = AUTOLINK_DATA.cars[idx];
+      const basePrice = c.price_bdt > 0 ? c.price_bdt : 2800000;
+      document.getElementById('modalContent').innerHTML = `
+        <h3 style="font-size:1.3rem;margin-bottom:6px;">${c.name_en} (${c.year})</h3>
+        <p style="color:var(--silver);font-size:0.86rem;">Grade ${c.grade} • ${c.pkg} • ${c.mileage} • ${c.location}</p>
         <div class="emi-box">
-          <h4 style="font-size:0.98rem;margin-bottom:10px;">Bank Loan / Monthly EMI Estimator ${hasExactPrice ? '' : '(Sample 30 Lakh Estimate)'}</h4>
-          <div class="form-row-2">
-            <div>
-              <label>Vehicle Price (BDT)</label>
-              <input type="number" id="emiPrice" value="${rawPrice}" oninput="calcEmi()" />
-            </div>
-            <div>
-              <label>Down Payment (%)</label>
-              <select id="emiDown" onchange="calcEmi()">
-                <option value="30">30% Down Payment</option>
-                <option value="40">40% Down Payment</option>
-                <option value="50" selected>50% Down Payment</option>
-                <option value="60">60% Down Payment</option>
+          <strong style="display:block;margin-bottom:10px;">Bank EMI Estimator</strong>
+          <div class="row-2">
+            <div><label>Price (BDT)</label><input id="emiP" type="number" value="${basePrice}" oninput="calcEmi()"></div>
+            <div><label>Down Payment (%)</label>
+              <select id="emiD" onchange="calcEmi()">
+                <option value="30">30%</option><option value="40">40%</option>
+                <option value="50" selected>50%</option><option value="60">60%</option>
               </select>
             </div>
           </div>
           <div style="margin-top:10px;">
-            <label>Loan Tenure (Years @ ~11.5% est. bank rate)</label>
-            <select id="emiYears" onchange="calcEmi()">
-              <option value="1">1 Year (12 Months)</option>
-              <option value="2">2 Years (24 Months)</option>
-              <option value="3" selected>3 Years (36 Months)</option>
-              <option value="4">4 Years (48 Months)</option>
-              <option value="5">5 Years (60 Months)</option>
+            <label>Tenure (Years)</label>
+            <select id="emiY" onchange="calcEmi()">
+              <option value="1">1 Year</option><option value="2">2 Years</option>
+              <option value="3" selected>3 Years</option><option value="4">4 Years</option><option value="5">5 Years</option>
             </select>
           </div>
-          <div class="emi-result">
-            <div>
-              <small style="color:var(--text-muted);display:block;">Estimated Monthly EMI</small>
-              <strong id="emiMonthlyOut">৳ 0 / mo</strong>
-            </div>
-            <button class="btn-primary" onclick="sendCarWaWithEmi(${index})">Book / Ask on WhatsApp</button>
+          <div style="margin-top:12px;display:flex;justify-content:space-between;align-items:center;">
+            <strong id="emiOut" style="color:var(--crimson);font-size:1.2rem;">৳ 0 / mo</strong>
+            <a class="btn btn-crimson" href="https://wa.me/${WHATSAPP}?text=${encodeURIComponent('EMI inquiry for ' + c.name_en + ' ' + c.year)}" target="_blank" rel="noopener">Book on WhatsApp</a>
           </div>
         </div>
       `;
-
-      document.getElementById('carModal').classList.add('open');
+      document.getElementById('modal').classList.add('open');
       calcEmi();
     }
 
     function calcEmi() {
-      const price = Number(document.getElementById('emiPrice').value) || 0;
-      const downPct = Number(document.getElementById('emiDown').value) || 50;
-      const years = Number(document.getElementById('emiYears').value) || 3;
-      const loan = price * (1 - downPct / 100);
+      const p = Number(document.getElementById('emiP').value) || 0;
+      const d = Number(document.getElementById('emiD').value) || 50;
+      const y = Number(document.getElementById('emiY').value) || 3;
+      const loan = p * (1 - d / 100);
       const r = 0.115 / 12;
-      const n = years * 12;
+      const n = y * 12;
       const emi = loan > 0 ? Math.round((loan * r * Math.pow(1 + r, n)) / (Math.pow(1 + r, n) - 1)) : 0;
-      document.getElementById('emiMonthlyOut').textContent = `৳ ${emi.toLocaleString('en-IN')} / mo`;
+      document.getElementById('emiOut').textContent = `৳ ${emi.toLocaleString('en-IN')} / mo`;
     }
 
-    function sendCarWaWithEmi(index) {
-      const car = state.inventory[index];
-      const downPct = document.getElementById('emiDown').value;
-      const years = document.getElementById('emiYears').value;
-      const emiText = document.getElementById('emiMonthlyOut').textContent;
-      const msg = encodeURIComponent(
-        `Assalamu Alaikum AUTOLINK,\nI want to book / inquire about:\n• Car: ${car.Car_Name_EN || ''} (${car.Year || car.Model || ''})\n• Grade / Pkg: ${car.Auction_Grade || '-'} / ${car.Package || '-'}\n• Location: ${car.Location || car.Branch || 'Dhaka'}\n• EMI Preference: ${downPct}% Down, ${years} Yrs (${emiText})`
-      );
-      window.open(`https://wa.me/${primaryWhatsapp}?text=${msg}`, '_blank', 'noopener');
-    }
+    function closeModal() { document.getElementById('modal').classList.remove('open'); }
 
-    function closeModal() {
-      document.getElementById('carModal').classList.remove('open');
-    }
-
-    function renderServices() {
-      const grid = document.getElementById('servicesGrid');
-      const items = state.services.length ? state.services : defaultServices;
-      grid.innerHTML = items.map((s, i) => {
-        const title = currentLang === 'BN' ? (s.Title_BN || s.title_bn || s.Title_EN || s.title_en) : (s.Title_EN || s.title_en);
-        const desc = currentLang === 'BN' ? (s.Desc_BN || s.desc_bn || s.Desc_EN || s.desc_en) : (s.Desc_EN || s.desc_en);
-        return `
-          <div class="service-card">
-            <div class="service-icon">0${i + 1}</div>
-            <h3>${title}</h3>
-            <p>${desc}</p>
-          </div>
-        `;
-      }).join('');
-    }
-
-    function renderGallery() {
-      const grid = document.getElementById('galleryGrid');
-      if (!state.gallery.length) {
-        grid.innerHTML = `
-          <div class="gallery-card">
-            <img src="https://raw.githubusercontent.com/JESUNO8/autolink/main/Screenshot_20261215_192014_Facebook.jpg" alt="AUTOLINK Showroom">
-            <div class="gallery-caption">${currentLang === 'BN' ? 'AUTOLINK শোরুম — নদ্দা, প্রগতি সরণি, ঢাকা' : 'AUTOLINK Flagship Showroom — Nadda, Pragati Sarani, Dhaka'}</div>
-          </div>
-        `;
-        return;
-      }
-
-      grid.innerHTML = state.gallery.map(item => {
-        const imgUrl = resolveImageUrl(item.Image_File || item.Image);
-        const cap = currentLang === 'BN' ? (item.Caption_BN || item.Caption_EN || '') : (item.Caption_EN || '');
-        return `
-          <div class="gallery-card">
-            ${imgUrl
-              ? `<img src="${imgUrl}" alt="${cap}" loading="lazy" onerror="this.style.display='none'">`
-              : `<div class="car-placeholder" style="height:190px;display:flex;flex-direction:column;justify-content:center;"><span>📸</span>Gallery photo coming soon</div>`}
-            ${cap ? `<div class="gallery-caption">${cap}</div>` : ''}
-          </div>
-        `;
-      }).join('');
-    }
-
-    function submitPreOrder(e) {
+    function sendPreOrder(e) {
       e.preventDefault();
-      const name = document.getElementById('poName').value;
-      const phone = document.getElementById('poPhone').value;
-      const model = document.getElementById('poModel').value;
-      const budget = document.getElementById('poBudget').value || 'Flexible';
-      const color = document.getElementById('poColor').value || 'Any';
-
       const msg = encodeURIComponent(
-        `Assalamu Alaikum AUTOLINK,\nNew Japan Auction Pre-Order Inquiry:\n• Name: ${name}\n• Phone: ${phone}\n• Desired Model: ${model}\n• Budget: ${budget}\n• Color/Grade: ${color}`
+        `AUTOLINK Pre-Order:\nName: ${poName.value}\nPhone: ${poPhone.value}\nModel: ${poModel.value}\nBudget: ${poBudget.value || 'Flexible'}\nGrade/Color: ${poGrade.value || 'Any'}`
       );
-      window.open(`https://wa.me/${primaryWhatsapp}?text=${msg}`, '_blank', 'noopener');
+      window.open(`https://wa.me/${WHATSAPP}?text=${msg}`, '_blank', 'noopener');
     }
 
     function toggleLang() {
-      currentLang = currentLang === 'EN' ? 'BN' : 'EN';
-      document.getElementById('langToggle').textContent = currentLang === 'EN' ? 'বাংলা' : 'English';
+      lang = lang === 'EN' ? 'BN' : 'EN';
+      document.getElementById('langBtn').textContent = lang === 'EN' ? 'বাংলা' : 'English';
       document.querySelectorAll('[data-i18n]').forEach(el => {
-        const key = el.getAttribute('data-i18n');
-        if (i18n[currentLang][key]) el.textContent = i18n[currentLang][key];
+        const k = el.getAttribute('data-i18n');
+        if (TEXT[lang][k]) el.textContent = TEXT[lang][k];
       });
       renderHours();
-      renderInventory();
-      renderServices();
+      renderCars();
       renderGallery();
     }
 
-    initApp();
+    init();
   </script>
 </body>
 </html>
-
