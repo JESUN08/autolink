@@ -3,28 +3,27 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>AUTOLINK | Premium Reconditioned &amp; Brand New Cars</title>
-<meta name="description" content="AUTOLINK - Verified reconditioned and brand new vehicles with transparent pricing, test drive booking, and bank loan support.">
-<link rel="icon" id="siteFavicon" href="">
+<title>Auto Link | Drive your great deal.</title>
+<meta name="description" content="AUTO LINK is the importer &amp; wholesale seller of Japanese reconditioned vehicles with genuine auction sheets, real mileage, and real auction grading.">
+<link rel="icon" id="siteFavicon" href="FB_IMG_1797340819577.jpg">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Hind+Siliguri:wght@400;500;600;700&family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet">
 <style>
 :root{
-  --dark:#0B0E14;
-  --surface:#121722;
-  --card:#161C28;
-  --accent:#E63946;
-  --accent-hover:#C92A37;
-  --silver:#E2E8F0;
-  --muted:#94A3B8;
-  --line:#242D3E;
+  --navy:#0B1424;
+  --panel:#111B2E;
+  --card:#162238;
+  --sky:#00AEEF;
+  --sun:#F7941D;
+  --crimson:#E11D48;
+  --line:#24334D;
+  --muted:#9FB0C7;
   --wa:#1FAF57;
-  --wa-hover:#188F47;
 }
 *{box-sizing:border-box;margin:0;padding:0}
 html{scroll-behavior:smooth;scroll-padding-top:72px}
-body{font-family:'Plus Jakarta Sans','Hind Siliguri',system-ui,-apple-system,'Segoe UI',sans-serif;color:#F8FAFC;background:var(--dark);line-height:1.6;-webkit-text-size-adjust:100%}
+body{font-family:'Plus Jakarta Sans','Hind Siliguri',system-ui,-apple-system,'Segoe UI',sans-serif;color:#F8FAFC;background:var(--navy);line-height:1.6;-webkit-text-size-adjust:100%}
 html[lang="bn"] body,
 html[lang="bn"] .meta,
 html[lang="bn"] .price,
@@ -33,178 +32,187 @@ html[lang="bn"] .trip,
 html[lang="bn"] .tot,
 html[lang="bn"] .facts b,
 html[lang="bn"] .facts span{font-family:'Hind Siliguri','Plus Jakarta Sans',system-ui,sans-serif;line-height:1.7}
-.bn-num{font-family:'Hind Siliguri','Plus Jakarta Sans',system-ui,sans-serif}
+.bn-num,.dur-text{font-family:'Hind Siliguri','Plus Jakarta Sans',system-ui,sans-serif}
 body.lock{overflow:hidden}
 img{display:block;max-width:100%}
 a{color:inherit;text-decoration:none}
 button{font:inherit;color:inherit}
 .wrap{max-width:1120px;margin:0 auto;padding:0 20px}
 section{padding:68px 0}
-.eyebrow{color:var(--accent);font-weight:700;font-size:.78rem;letter-spacing:.12em;text-transform:uppercase;margin-bottom:6px}
+.eyebrow{color:var(--sky);font-weight:700;font-size:.78rem;letter-spacing:.1em;text-transform:uppercase;margin-bottom:6px}
 html[lang="bn"] .eyebrow{letter-spacing:0;font-size:.9rem}
 h2{font-size:clamp(1.55rem,3.6vw,2.15rem);font-weight:800;line-height:1.25;color:#fff}
-.lead{color:var(--muted);max-width:640px;margin-top:10px}
+.lead{color:var(--muted);max-width:660px;margin-top:10px}
 .btn{display:inline-flex;align-items:center;justify-content:center;gap:8px;padding:11px 20px;border-radius:8px;border:1px solid transparent;font-weight:700;font-size:.95rem;cursor:pointer;transition:background .15s,border-color .15s;text-align:center}
-.btn-wa{background:var(--wa);color:#fff}.btn-wa:hover{background:var(--wa-hover)}
-.btn-accent{background:var(--accent);color:#fff}.btn-accent:hover{background:var(--accent-hover)}
-.btn-line{background:rgba(255,255,255,.08);border-color:rgba(255,255,255,.35);color:#fff}.btn-line:hover{background:rgba(255,255,255,.16)}
-:focus-visible{outline:3px solid var(--accent);outline-offset:2px}
-.ph{position:relative;overflow:hidden;background:#0F141D}
+.btn-wa{background:var(--wa);color:#fff}.btn-wa:hover{background:#188f47}
+.btn-sun{background:var(--sun);color:#141007}.btn-sun:hover{background:#e08410}
+.btn-line{background:rgba(255,255,255,.1);border-color:rgba(255,255,255,.45);color:#fff}.btn-line:hover{background:rgba(255,255,255,.2)}
+:focus-visible{outline:3px solid var(--sky);outline-offset:2px}
+.ph{position:relative;overflow:hidden;background:#070E1A}
 .ph img{width:100%;height:100%;object-fit:cover}
-.ph.broken::after,.ph.noimg::after{content:attr(data-label);position:absolute;inset:0;display:grid;place-items:center;padding:16px;text-align:center;color:rgba(255,255,255,.45);font-weight:700;font-size:.95rem;letter-spacing:.08em}
+.ph.broken::after,.ph.noimg::after{content:attr(data-label);position:absolute;inset:0;display:grid;place-items:center;padding:16px;text-align:center;color:rgba(255,255,255,.55);font-weight:700;font-size:.92rem}
 .ph.broken:not([data-label])::after,.ph.noimg:not([data-label])::after{content:"AUTOLINK"}
 
 /* Header */
-header{position:fixed;top:0;left:0;right:0;z-index:50;background:rgba(11,14,20,.92);backdrop-filter:blur(12px);-webkit-backdrop-filter:blur(12px);border-bottom:1px solid var(--line)}
+header{position:fixed;top:0;left:0;right:0;z-index:50;background:rgba(11,20,36,.94);backdrop-filter:blur(10px);-webkit-backdrop-filter:blur(10px);border-bottom:1px solid var(--line)}
 .bar{display:flex;align-items:center;justify-content:space-between;height:64px;gap:12px}
 .brand{display:flex;align-items:center;gap:10px;font-weight:800;line-height:1.15;font-size:.95rem;min-width:0;color:#fff}
-.brand .ph{width:42px;height:42px;border-radius:8px;background:var(--card);border:1px solid var(--line);flex:none}
+.brand .ph{width:44px;height:44px;border-radius:8px;background:#fff;border:1px solid var(--line);flex:none}
 .brand .ph img{object-fit:contain}
-.brand small{display:block;font-weight:600;color:var(--muted);font-size:.68rem;letter-spacing:.08em;text-transform:uppercase}
-nav ul{display:flex;gap:22px;list-style:none;font-weight:600;font-size:.92rem;color:#CBD5E1}
+.brand small{display:block;font-weight:600;color:var(--muted);font-size:.7rem}
+nav ul{display:flex;gap:22px;list-style:none;font-weight:600;font-size:.92rem;color:#DCE6F3}
 nav a{padding:6px 0;border-bottom:2px solid transparent;white-space:nowrap}
-nav a:hover{border-color:var(--accent);color:#fff}
+nav a:hover{border-color:var(--sky);color:#fff}
 .right{display:flex;align-items:center;gap:10px}
-.lang{display:inline-flex;border:1px solid var(--line);border-radius:8px;overflow:hidden;background:var(--surface)}
-.lang button{border:0;background:none;padding:7px 11px;font-weight:700;font-size:.82rem;cursor:pointer;min-height:38px;color:var(--muted)}
-.lang button[aria-pressed="true"]{background:var(--accent);color:#fff}
-.burger{display:none;width:40px;height:40px;border:1px solid var(--line);background:var(--surface);border-radius:8px;cursor:pointer;font-size:1.3rem;line-height:1;color:#fff}
+.lang{display:inline-flex;border:1px solid var(--line);border-radius:8px;overflow:hidden;background:var(--panel)}
+.lang button{border:0;background:none;padding:7px 11px;font-weight:700;font-size:.85rem;cursor:pointer;min-height:38px;color:var(--muted)}
+.lang button[aria-pressed="true"]{background:var(--sky);color:#06111F}
+.burger{display:none;width:40px;height:40px;border:1px solid var(--line);background:var(--panel);border-radius:8px;cursor:pointer;font-size:1.3rem;line-height:1;color:#fff}
 
 /* Hero */
-.hero{position:relative;min-height:86vh;display:flex;align-items:flex-end;padding:120px 0 56px;color:#fff;background:var(--dark)}
+.hero{position:relative;min-height:86vh;display:flex;align-items:flex-end;padding:120px 0 56px;color:#fff;background:var(--navy)}
 .hero>.ph{position:absolute;inset:0}
-.hero>.ph::before{content:"";position:absolute;inset:0;z-index:1;background:linear-gradient(180deg,rgba(11,14,20,.45),rgba(11,14,20,.92))}
+.hero>.ph::before{content:"";position:absolute;inset:0;z-index:1;background:linear-gradient(180deg,rgba(7,14,26,.48),rgba(7,14,26,.92))}
 .hero .wrap{position:relative;z-index:2;width:100%}
-.hero h1{font-size:clamp(2.1rem,5.4vw,3.6rem);font-weight:800;line-height:1.1;max-width:780px}
-.slogan{margin:14px 0 6px;font-weight:700;letter-spacing:.14em;color:var(--accent);font-size:.85rem;text-transform:uppercase}
-.safe{font-weight:600;color:#E2E8F0;margin-bottom:8px}
-.mission{max-width:640px;color:#CBD5E1;font-size:1.04rem}
+.hero h1{font-size:clamp(2rem,5.2vw,3.5rem);font-weight:800;line-height:1.12;max-width:780px}
+.slogan{margin:14px 0 4px;font-weight:700;letter-spacing:.14em;color:var(--sun);font-size:.86rem}
+.safe{font-weight:600;color:#fff;margin-bottom:10px}
+.mission{max-width:680px;color:#dbe6f2;font-size:1.03rem}
 .ctas{display:flex;flex-wrap:wrap;gap:12px;margin:24px 0 28px}
-.facts{display:flex;flex-wrap:wrap;border-top:1px solid rgba(255,255,255,.18);padding-top:16px}
-.facts div{padding-right:24px;margin-right:24px;border-right:1px solid rgba(255,255,255,.18);margin-bottom:6px}
+.facts{display:flex;flex-wrap:wrap;border-top:1px solid rgba(255,255,255,.22);padding-top:16px}
+.facts div{padding-right:24px;margin-right:24px;border-right:1px solid rgba(255,255,255,.22);margin-bottom:6px}
 .facts div:last-child{border:0;margin:0;padding:0}
-.facts b{display:block;font-size:1.2rem;font-weight:800;color:#fff}
-.facts span{font-size:.8rem;color:var(--muted)}
+.facts b{display:block;font-size:1.2rem;font-weight:800}
+.facts span{font-size:.8rem;color:#c3d3e6}
+.live-pill{display:inline-flex;align-items:center;gap:6px;padding:3px 10px;border-radius:6px;font-size:.82rem;font-weight:800}
+.live-pill.is-open{background:rgba(31,175,87,.18);border:1px solid #2b8a57;color:#6fdc9d}
+.live-pill.is-closed{background:rgba(225,29,72,.18);border:1px solid rgba(225,29,72,.65);color:#fda4af}
 
-/* Inventory Grid */
+/* Why Auto Link (placed before inventory/banner flow) */
+.alt{background:var(--panel);border-top:1px solid var(--line);border-bottom:1px solid var(--line)}
+.split{display:grid;grid-template-columns:1fr 1fr;gap:44px;align-items:center}
+.split>.ph{height:380px;border-radius:12px;border:1px solid var(--line)}
+.split>.ph.shot{height:auto;background:var(--card)}
+.split>.ph.shot img{width:100%;height:auto;object-fit:cover}
+.pts{list-style:none;margin-top:20px;display:grid;gap:16px}
+.pts b{display:block;color:#fff}
+.pts span{color:var(--muted);font-size:.92rem}
+.hours-box{margin-top:22px;background:var(--card);border:1px solid var(--line);border-radius:10px;padding:14px 16px}
+.hours-box h3{font-size:.95rem;margin-bottom:8px;color:#fff;display:flex;align-items:center;justify-content:space-between;gap:8px;flex-wrap:wrap}
+.hours-list{display:grid;grid-template-columns:1fr 1fr;gap:6px 18px;font-size:.85rem}
+.hours-row{display:flex;justify-content:space-between;gap:8px;border-bottom:1px dashed rgba(255,255,255,.1);padding:4px 0}
+.hours-row b{color:#DCE6F3;font-weight:600}
+.hours-row span{color:var(--muted)}
+
+/* Inventory */
 .tabs{display:flex;flex-wrap:wrap;gap:8px;margin:24px 0}
-.tab{padding:8px 15px;border-radius:8px;border:1px solid var(--line);background:var(--surface);color:#CBD5E1;font-weight:600;font-size:.9rem;cursor:pointer}
-.tab[aria-pressed="true"]{background:var(--accent);color:#fff;border-color:var(--accent)}
-.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(290px,1fr));gap:22px}
+.tab{padding:8px 15px;border-radius:8px;border:1px solid var(--line);background:var(--panel);color:#DCE6F3;font-weight:600;font-size:.9rem;cursor:pointer}
+.tab[aria-pressed="true"]{background:var(--sky);color:#06111F;border-color:var(--sky)}
+.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(285px,1fr));gap:22px}
 .card{background:var(--card);border:1px solid var(--line);border-radius:12px;overflow:hidden;display:flex;flex-direction:column}
 .card .ph{aspect-ratio:16/10;height:auto}
-.card .tag{position:absolute;left:12px;top:12px;z-index:2;background:rgba(11,14,20,.88);border:1px solid rgba(255,255,255,.18);color:#fff;font-size:.72rem;font-weight:700;padding:3px 10px;border-radius:6px;text-transform:uppercase;letter-spacing:.05em}
+.card .tag{position:absolute;left:12px;top:12px;z-index:2;background:#fff;color:var(--navy);font-size:.72rem;font-weight:700;padding:3px 10px;border-radius:6px}
 .cb{padding:18px;display:flex;flex-direction:column;gap:9px;flex:1}
-.cb h3{font-size:1.1rem;line-height:1.35;color:#fff}
+.cb h3{font-size:1.06rem;line-height:1.35;color:#fff}
 .desc{font-size:.88rem;color:var(--muted)}
-.meta{font-size:.82rem;color:#CBD5E1;font-weight:500}
+.meta{font-size:.84rem;color:#C8D6E8;font-weight:500}
 .inc{list-style:none;display:flex;flex-wrap:wrap;gap:6px}
-.inc li{font-size:.75rem;font-weight:600;background:var(--surface);border:1px solid var(--line);color:#CBD5E1;padding:3px 9px;border-radius:6px}
-.mode-switch{display:inline-flex;gap:6px;margin-top:2px;flex-wrap:wrap}
-.mode-btn{border:1px solid var(--line);background:var(--surface);color:#CBD5E1;font-size:.76rem;font-weight:700;padding:4px 10px;border-radius:6px;cursor:pointer}
-.mode-btn[aria-pressed="true"]{background:#fff;color:var(--dark);border-color:#fff}
-.cf{margin-top:auto;display:flex;align-items:flex-end;justify-content:space-between;gap:10px;padding-top:10px}
+.inc li{font-size:.76rem;font-weight:600;background:var(--panel);border:1px solid var(--line);color:#DCE6F3;padding:2px 9px;border-radius:6px}
+.cab-switch{display:inline-flex;gap:6px;margin-top:2px;flex-wrap:wrap}
+.cab-btn{border:1px solid var(--line);background:var(--panel);color:#DCE6F3;font-size:.76rem;font-weight:700;padding:4px 10px;border-radius:6px;cursor:pointer}
+.cab-btn[aria-pressed="true"]{background:var(--sun);color:#141007;border-color:var(--sun)}
+.cf{margin-top:auto;display:flex;align-items:flex-end;justify-content:space-between;gap:10px;padding-top:8px}
 .price{font-size:1.25rem;font-weight:800;color:#fff}
 .price small{display:block;font-size:.72rem;font-weight:600;color:var(--muted)}
 .note{font-size:.82rem;color:var(--muted);margin-top:18px}
-.status-box{grid-column:1/-1;background:var(--surface);border:1px dashed var(--line);border-radius:12px;padding:32px 20px;text-align:center;color:var(--muted);font-weight:600}
+.status-box{grid-column:1/-1;background:var(--panel);border:1px dashed var(--line);border-radius:12px;padding:28px 20px;text-align:center;color:var(--muted);font-weight:600}
 
-/* Services & Why */
-.alt{background:var(--surface);border-top:1px solid var(--line);border-bottom:1px solid var(--line)}
+/* Services */
 .svc{display:grid;grid-template-columns:repeat(auto-fill,minmax(210px,1fr));gap:14px;margin-top:26px}
-.svc div{background:var(--card);border:1px solid var(--line);border-left:3px solid var(--accent);border-radius:8px;padding:15px 18px;font-weight:700;color:#fff}
-.split{display:grid;grid-template-columns:1fr 1fr;gap:44px;align-items:center}
-.split>.ph{height:360px;border-radius:12px;border:1px solid var(--line)}
-.pts{list-style:none;margin-top:20px;display:grid;gap:16px}
-.pts b{display:block;color:#fff;font-size:1rem}
-.pts span{color:var(--muted);font-size:.92rem}
+.svc div{background:var(--card);border:1px solid var(--line);border-left:3px solid var(--sky);border-radius:8px;padding:14px 18px;font-weight:700;color:#fff}
 
 /* Gallery */
 .gal{display:grid;grid-template-columns:repeat(6,1fr);gap:16px;margin-top:26px}
 .gal figure{grid-column:span 2;margin:0}
 .gal figure:nth-child(n+4){grid-column:span 3}
-.gal .ph{height:240px;border-radius:12px;border:1px solid var(--line)}
+.gal .ph{height:260px;border-radius:12px;border:1px solid var(--line)}
 .gal figcaption{font-size:.85rem;color:var(--muted);margin-top:8px}
 
-/* Inquiry Form */
-.inq{background:#080B10;border-top:1px solid var(--line)}
+/* Inquiry */
+.inq{background:#070E1A;color:#fff;border-top:1px solid var(--line)}
+.inq .lead{color:#b9c8da}
 .form{display:grid;grid-template-columns:1fr 1fr;gap:14px;margin-top:26px;max-width:820px}
 .full{grid-column:1/-1}
-label{display:block;font-size:.82rem;font-weight:600;margin-bottom:5px;color:#CBD5E1}
-input,select,textarea{width:100%;padding:11px 12px;border-radius:8px;border:1px solid var(--line);background:var(--surface);color:#fff;font:inherit;font-size:.95rem}
-input::placeholder,textarea::placeholder{color:#64748B}
+label{display:block;font-size:.82rem;font-weight:600;margin-bottom:5px;color:#d4e0ee}
+input,select,textarea{width:100%;padding:11px 12px;border-radius:8px;border:1px solid var(--line);background:var(--panel);color:#fff;font:inherit;font-size:.95rem}
 textarea{resize:vertical}
 .fb{display:flex;flex-wrap:wrap;gap:12px}
-.fine{font-size:.8rem;color:var(--muted);margin-top:12px;max-width:820px}
+.fine{font-size:.8rem;color:#9fb2c8;margin-top:12px;max-width:820px}
 
 /* Footer */
-footer{background:#05070A;border-top:1px solid var(--line);color:var(--muted);padding:50px 0 24px;font-size:.92rem}
+footer{background:#050912;color:#b9c8da;padding:50px 0 24px;font-size:.92rem;border-top:1px solid var(--line)}
 .fg{display:grid;grid-template-columns:1.3fr 1.3fr 1fr;gap:34px}
 footer h4{color:#fff;margin-bottom:10px;font-size:.95rem}
 footer li{list-style:none;margin:7px 0}
 footer a:hover{color:#fff;text-decoration:underline}
-footer .brand{margin-bottom:12px}
-.open{display:inline-block;margin-top:8px;border:1px solid #2b8a57;color:#6fdc9d;padding:2px 12px;border-radius:6px;font-weight:700;font-size:.78rem}
-.copy{border-top:1px solid var(--line);margin-top:30px;padding-top:16px;font-size:.8rem;text-align:center}
+footer .brand{color:#fff;margin-bottom:12px}
+.open{display:inline-block;margin-top:8px;padding:2px 12px;border-radius:6px;font-weight:700;font-size:.78rem}
+.open.is-open{border:1px solid #2b8a57;color:#6fdc9d;background:rgba(31,175,87,.12)}
+.open.is-closed{border:1px solid rgba(225,29,72,.65);color:#fda4af;background:rgba(225,29,72,.12)}
+.copy{border-top:1px solid rgba(255,255,255,.12);margin-top:30px;padding-top:16px;font-size:.8rem;text-align:center}
 
-/* Floating WhatsApp */
-.fab{position:fixed;right:16px;bottom:16px;z-index:40;width:56px;height:56px;border-radius:50%;background:var(--wa);display:grid;place-items:center;box-shadow:0 4px 16px rgba(0,0,0,.45)}
+/* FAB & Modal */
+.fab{position:fixed;right:16px;bottom:16px;z-index:40;width:56px;height:56px;border-radius:50%;background:var(--wa);display:grid;place-items:center;box-shadow:0 4px 14px rgba(0,0,0,.35)}
 .fab svg{width:30px;height:30px;fill:#fff}
-
-/* Booking Modal */
-.modal{position:fixed;inset:0;z-index:100;background:rgba(5,7,10,.82);display:none;align-items:center;justify-content:center;padding:16px}
+.modal{position:fixed;inset:0;z-index:100;background:rgba(5,9,18,.78);display:none;align-items:center;justify-content:center;padding:16px}
 .modal.open{display:flex}
 .box{background:var(--card);border:1px solid var(--line);border-radius:12px;padding:24px;width:100%;max-width:440px;max-height:92vh;overflow:auto;position:relative;color:#fff}
 .box h3{font-size:1.2rem;padding-right:34px}
 .box .trip{color:var(--muted);font-size:.9rem;margin:2px 0 16px}
-.box input,.box textarea{background:var(--surface);border-color:var(--line);color:#fff;margin-bottom:12px}
-.x{position:absolute;top:10px;right:10px;width:36px;height:36px;border:0;background:none;font-size:1.6rem;cursor:pointer;border-radius:8px;color:#fff}
-.x:hover{background:var(--surface)}
-.tot{display:flex;justify-content:space-between;background:var(--surface);border:1px solid var(--line);padding:10px 14px;border-radius:8px;font-weight:700;margin-bottom:10px}
+.box input,.box textarea{background:var(--panel);border-color:var(--line);color:#fff;margin-bottom:12px}
+.box textarea{resize:vertical}
+.x{position:absolute;top:10px;right:10px;width:36px;height:36px;border:0;background:none;font-size:1.6rem;cursor:pointer;border-radius:8px;color:#fff}.x:hover{background:var(--panel)}
+.tot{display:flex;justify-content:space-between;background:var(--panel);border:1px solid var(--line);padding:10px 14px;border-radius:8px;font-weight:700;margin-bottom:10px}
 .tn{font-size:.8rem;color:var(--muted);margin-bottom:14px}
 
 @media(max-width:900px){nav ul{gap:14px;font-size:.85rem}}
 @media(max-width:820px){
   section{padding:52px 0}
   .burger{display:block}
-  nav{position:absolute;top:64px;left:0;right:0;background:var(--dark);border-bottom:1px solid var(--line);padding:8px 20px 16px;display:none}
+  nav{position:absolute;top:64px;left:0;right:0;background:var(--navy);border-bottom:1px solid var(--line);padding:8px 20px 16px;display:none}
   nav.open{display:block}
   nav ul{flex-direction:column;gap:0;font-size:.95rem}
   nav a{display:block;padding:12px 0;border-bottom:1px solid var(--line)}
   .right>.btn{display:none}
-  .split,.fg,.form{grid-template-columns:1fr}
-  .split{gap:24px}.split>.ph{height:240px}
+  .split,.fg,.form,.hours-list{grid-template-columns:1fr}
+  .split{gap:24px}.split>.ph{height:260px}.split>.ph.shot{height:auto}
   .gal{grid-template-columns:1fr 1fr}.gal figure,.gal figure:nth-child(n+4){grid-column:auto}.gal figure:first-child{grid-column:1/-1}
   .gal .ph{height:200px}
   .hero{min-height:80vh;padding-top:100px}
   .facts div{padding-right:14px;margin-right:14px}
 }
-@media(max-width:420px){
-  .brand small{display:none}.brand{font-size:.85rem}
-  .cf{flex-direction:column;align-items:stretch}.cf .btn{width:100%}
-  .gal{grid-template-columns:1fr}.gal figure:first-child{grid-column:auto}
-}
+@media(max-width:420px){.brand small{display:none}.brand{font-size:.85rem}.cf{flex-direction:column;align-items:stretch}.cf .btn{width:100%}.gal{grid-template-columns:1fr}.gal figure:first-child{grid-column:auto}}
 </style>
 </head>
 <body>
 
 <header>
 <div class="wrap bar">
-  <a class="brand" href="#top" aria-label="AUTOLINK">
-    <span class="ph" data-label="AL"><img id="headerLogo" src="" alt="AUTOLINK logo" width="42" height="42"></span>
-    <span><span class="dyn-brand">AUTOLINK</span><small class="dyn-slogan">DRIVE YOUR DREAM</small></span>
+  <a class="brand" href="#top" aria-label="Auto Link">
+    <span class="ph" data-label="AL"><img id="headerLogo" src="FB_IMG_1797340819577.jpg" alt="Auto Link logo" width="44" height="44"></span>
+    <span><span class="dyn-brand">Auto Link</span><small class="dyn-slogan">Drive your great deal.</small></span>
   </a>
   <nav id="nav" aria-label="Main">
     <ul>
-      <li><a href="#inventory" data-i="nav_cars">Inventory</a></li>
+      <li><a href="#why" data-i="nav_why">Why Auto Link</a></li>
+      <li><a href="#cars" data-i="nav_cars">Inventory</a></li>
       <li><a href="#services" data-i="nav_services">Services</a></li>
-      <li><a href="#why" data-i="nav_why">Why Us</a></li>
       <li><a href="#gallery" data-i="nav_gallery">Gallery</a></li>
       <li><a href="#contact" data-i="nav_contact">Contact</a></li>
     </ul>
   </nav>
   <div class="right">
-    <a class="btn btn-wa" id="navWaBtn" data-i="nav_book">Chat on WhatsApp</a>
+    <a class="btn btn-wa" id="navWaBtn" data-i="nav_book">Book via WhatsApp</a>
     <div class="lang" role="group" aria-label="Language">
       <button type="button" data-l="en" aria-pressed="true">EN</button>
       <button type="button" data-l="bn" aria-pressed="false">বাংলা</button>
@@ -215,100 +223,106 @@ footer .brand{margin-bottom:12px}
 </header>
 
 <main id="top">
-<section class="hero">
-  <div class="ph" data-label="AUTOLINK"><img id="heroBannerImg" src="" alt="AUTOLINK Showroom"></div>
+<section id="why" class="alt" style="padding-top:112px">
+<div class="wrap split">
+  <div class="ph shot"><img id="whyImg" src="Screenshot_20261215_192014_Facebook.jpg" alt="Auto Link showroom facade" loading="lazy"></div>
+  <div>
+    <div class="eyebrow" data-i="w_eyebrow">Why Auto Link</div>
+    <h2 data-i="w_h">Importer &amp; wholesale JDM specialists</h2>
+    <ul class="pts">
+      <li><b data-i="w1t">Importer &amp; wholesaler</b><span data-i="w1d">Japanese reconditioned vehicles with direct stock and in-store pickup.</span></li>
+      <li><b data-i="w2t">Genuine auction sheets</b><span data-i="w2d">Real mileage and real auction grading verified before delivery.</span></li>
+      <li><b data-i="w3t">98% recommended (49 reviews)</b><span data-i="w3d">Consistent post creator &amp; trusted showroom in Nadda, Baridhara, Dhaka.</span></li>
+      <li><b data-i="w4t">Direct WhatsApp &amp; phone desk</b><span data-i="w4d">Call or message our showroom team for stock, inspection &amp; booking.</span></li>
+    </ul>
+    <div class="hours-box">
+      <h3>
+        <span data-i="hrs_title">Showroom Hours</span>
+        <span class="live-pill is-closed" id="hoursLiveBadge">Closed now</span>
+      </h3>
+      <div class="hours-list" id="hoursList"></div>
+    </div>
+  </div>
+</div>
+</section>
+
+<section class="hero" data-source="github-hero">
+  <div class="ph"><img id="heroBannerImg" src="Screenshot_20261215_192014_Facebook.jpg" alt="Auto Link showroom banner"></div>
   <div class="wrap">
-    <h1 class="dyn-brand">AUTOLINK</h1>
-    <div class="slogan dyn-slogan">DRIVE YOUR DREAM</div>
-    <div class="safe" data-i="safe">Verified Quality. Transparent Pricing.</div>
-    <p class="mission" data-i="mission">Hand-picked reconditioned and brand new vehicles with full documentation, inspection report, and flexible loan support.</p>
+    <h1 class="dyn-brand">Auto Link</h1>
+    <div class="slogan dyn-slogan">Drive your great deal.</div>
+    <div class="safe" data-i="safe">Automotive Wholesaler &middot; 98% Recommend (49 reviews)</div>
+    <p class="mission" data-i="mission">AUTO LINK is the importer &amp; whole seller of japanese reconditioned vehicles. We provide genuine auction sheet with real mileage &amp; real auction grading.</p>
     <div class="ctas">
-      <a href="#inventory" class="btn btn-accent" data-i="cta_view">View inventory</a>
+      <a href="#cars" class="btn btn-sun" data-i="cta_view">View ready stock</a>
       <a class="btn btn-line" id="heroWaBtn" data-i="cta_chat">Chat on WhatsApp</a>
     </div>
     <div class="facts">
-      <div><b id="fFollowers">15K</b><span data-i="f_followers">Followers</span></div>
-      <div><b id="fOpen">Always open</b><span data-i="f_open_s">Showroom &amp; test drives</span></div>
+      <div><b id="fFollowers">60K</b><span data-i="f_followers">Followers</span></div>
+      <div><b id="fStatus"><span class="live-pill is-closed">Closed now</span></b><span data-i="f_status_s">Live showroom status</span></div>
     </div>
   </div>
 </section>
 
-<section id="inventory">
+<section id="cars">
 <div class="wrap">
-  <div class="eyebrow" data-i="c_eyebrow">Available Vehicles</div>
-  <h2 data-i="c_h">Choose your next car</h2>
-  <p class="lead" data-i="c_lead">Every vehicle is verified before listing. Send a booking or test-drive request directly on WhatsApp.</p>
+  <div class="eyebrow" data-i="t_eyebrow">Ready stock</div>
+  <h2 data-i="t_h">Choose your vehicle</h2>
+  <p class="lead" data-i="t_lead">All vehicles are sourced from Japan with auction sheet verification. Send a request on WhatsApp to confirm availability and booking terms.</p>
   <div class="tabs" id="tabs" role="group">
-    <button class="tab" data-f="all" aria-pressed="true" data-i="tab_all">All Cars</button>
-    <button class="tab" data-f="suv" aria-pressed="false" data-i="tab_suv">SUV</button>
-    <button class="tab" data-f="sedan" aria-pressed="false" data-i="tab_sedan">Sedan</button>
-    <button class="tab" data-f="hatchback" aria-pressed="false" data-i="tab_hatchback">Hatchback</button>
+    <button class="tab" data-f="all" aria-pressed="true" data-i="tab_all">All vehicles</button>
     <button class="tab" data-f="hybrid" aria-pressed="false" data-i="tab_hybrid">Hybrid</button>
-    <button class="tab" data-f="luxury" aria-pressed="false" data-i="tab_luxury">Luxury</button>
+    <button class="tab" data-f="suv" aria-pressed="false" data-i="tab_suv">SUV / Crossover</button>
+    <button class="tab" data-f="sedan" aria-pressed="false" data-i="tab_sedan">Sedan &amp; Wagon</button>
   </div>
   <div class="grid" id="carGrid"></div>
-  <p class="note" data-i="c_note">Prices and availability may change. Contact us on WhatsApp for the latest auction sheet and showroom status.</p>
+  <p class="note" data-i="t_note">Stock status, port/showroom location, and prices can change. Message us for the latest auction sheet.</p>
 </div>
 </section>
 
 <section id="services" class="alt">
 <div class="wrap">
   <div class="eyebrow" data-i="s_eyebrow">Services</div>
-  <h2 data-i="s_bio">Complete automotive support under one roof:</h2>
+  <h2 data-i="s_bio">With genuine auction sheets, real grading, and wholesale pricing, we provide:</h2>
   <div class="svc" id="servicesGrid"></div>
-</div>
-</section>
-
-<section id="why">
-<div class="wrap split">
-  <div class="ph" data-label="AUTOLINK"><img id="whyImg" src="" alt="AUTOLINK Showroom"></div>
-  <div>
-    <div class="eyebrow" data-i="w_eyebrow">Why AUTOLINK</div>
-    <h2 data-i="w_h">Trusted dealership experience</h2>
-    <ul class="pts">
-      <li><b data-i="w1t">Verified Auction &amp; Papers</b><span data-i="w1d">Original documentation and transparent mileage history on every car.</span></li>
-      <li><b data-i="w2t">Flexible Bank Loan &amp; EMI</b><span data-i="w2d">Fast processing support with leading banks and financial institutions.</span></li>
-      <li><b data-i="w3t">Easy Car Exchange</b><span data-i="w3d">Trade in your current vehicle at a fair market valuation.</span></li>
-      <li><b data-i="w4t">Instant WhatsApp Support</b><span data-i="w4d">Book a test drive or ask for photos and inspection videos anytime.</span></li>
-    </ul>
-  </div>
 </div>
 </section>
 
 <section id="gallery">
 <div class="wrap">
   <div class="eyebrow" data-i="g_eyebrow">Gallery</div>
-  <h2 data-i="g_h">Deliveries &amp; Showroom</h2>
+  <h2 data-i="g_h">Showroom &amp; arrivals</h2>
   <div class="gal" id="galleryGrid"></div>
+  <p class="note"><span data-i="g_more">See full stock albums on our</span> <a id="galFbLink" href="https://www.facebook.com/share/1935rrJsHK/" target="_blank" rel="noopener" style="text-decoration:underline" data-i="g_fb">Facebook page</a>.</p>
 </div>
 </section>
 
 <section id="inquiry" class="inq">
 <div class="wrap">
-  <div class="eyebrow" data-i="q_eyebrow">Custom Request</div>
-  <h2 data-i="q_h">Looking for a specific car?</h2>
-  <p class="lead" data-i="q_lead">Tell us your preferred model, year, and budget. We will source it for you.</p>
+  <div class="eyebrow" data-i="q_eyebrow">Custom sourcing</div>
+  <h2 data-i="q_h">Looking for a specific JDM car?</h2>
+  <p class="lead" data-i="q_lead">Tell us your target model, package, grade, or budget and our team will reply on WhatsApp.</p>
   <form class="form" id="inqForm">
     <div><label for="inqName" data-i="q_name">Your name</label><input id="inqName" required autocomplete="name"></div>
     <div><label for="inqPhone" data-i="q_phone">Phone</label><input id="inqPhone" type="tel" required autocomplete="tel"></div>
-    <div><label for="inqType" data-i="q_type">Request type</label>
+    <div><label for="inqType" data-i="q_type">Inquiry type</label>
       <select id="inqType">
-        <option data-i="opt_buy">Buy a Car</option>
-        <option data-i="opt_pre">Pre-Order / Import</option>
-        <option data-i="opt_exch">Car Exchange</option>
-        <option data-i="opt_loan">Loan / EMI Inquiry</option>
+        <option data-i="opt_stock">Ready Stock Inquiry</option>
+        <option data-i="opt_auction">Auction Pre-Order</option>
+        <option data-i="opt_wholesale">Wholesale Deal</option>
+        <option data-i="opt_pickup">In-Store Pickup / Visit</option>
       </select>
     </div>
-    <div><label for="inqModel" data-i="q_model">Preferred model</label><input id="inqModel" data-ph="q_model_ph" placeholder="e.g. Toyota Premio / Harrier"></div>
-    <div><label for="inqYear" data-i="q_year">Model year</label><input id="inqYear" placeholder="e.g. 2020–2023"></div>
-    <div><label for="inqBudget" data-i="q_budget">Budget (BDT)</label><input id="inqBudget" data-ph="q_budget_ph" placeholder="e.g. 30–35 Lakh"></div>
+    <div><label for="inqModel" data-i="q_model">Model &amp; package</label><input id="inqModel" data-ph="q_model_ph" placeholder="e.g. Corolla Cross Hybrid Z PKG"></div>
+    <div><label for="inqGrade" data-i="q_grade">Preferred grade / mileage</label><input id="inqGrade" placeholder="e.g. Grade 4.5, under 45,000 km"></div>
+    <div><label for="inqDate" data-i="q_date">Preferred visit date</label><input id="inqDate" type="date"></div>
     <div class="full"><label for="inqNotes" data-i="q_notes">Color preference or notes</label><textarea id="inqNotes" rows="3"></textarea></div>
     <div class="full fb">
       <button class="btn btn-wa" type="submit" data-i="q_wa">Send on WhatsApp</button>
-      <button class="btn btn-line" type="button" id="mailBtn" data-i="q_mail">Send by email</button>
+      <button class="btn btn-line" type="button" id="fbMsgBtn" data-i="q_fb_btn">Open Facebook page</button>
     </div>
   </form>
-  <p class="fine" data-i="q_fine">Sending this form opens WhatsApp or your email app with the details filled in. No payment is taken on this website.</p>
+  <p class="fine" data-i="q_fine">Sending this form opens WhatsApp with your details filled in. No payment is taken on this website.</p>
 </div>
 </section>
 </main>
@@ -317,33 +331,29 @@ footer .brand{margin-bottom:12px}
 <div class="wrap">
   <div class="fg">
     <div>
-      <div class="brand">
-        <span class="ph" data-label="AL"><img id="footerLogo" src="" alt="AUTOLINK logo" loading="lazy" width="42" height="42"></span>
-        <span><span class="dyn-brand">AUTOLINK</span><small class="dyn-slogan">DRIVE YOUR DREAM</small></span>
-      </div>
-      <p data-i="ft_about">Trusted car dealership. Verified reconditioned and brand new vehicles.</p>
-      <span class="open" id="ftOpen">Always open</span>
+      <div class="brand"><span class="ph" data-label="AL"><img id="footerLogo" src="FB_IMG_1797340819577.jpg" alt="Auto Link logo" loading="lazy" width="44" height="44"></span><span><span class="dyn-brand">Auto Link</span><small style="color:#9fb2c8" class="dyn-slogan">Drive your great deal.</small></span></div>
+      <p data-i="ft_about">Importer &amp; wholesale seller of Japanese reconditioned vehicles. Specializes in in-store pickup.</p>
+      <span class="open is-closed" id="ftStatus">Closed now</span>
     </div>
     <div>
       <h4 data-i="ft_contact">Contact</h4>
       <ul>
-        <li id="ftAddr">Bangladesh</li>
-        <li><span data-i="ft_wa">WhatsApp / Phone:</span> <a id="ftPhone1" href="#">Not set</a></li>
-        <li id="ftPhone2Wrap" style="display:none"><span data-i="ft_ph">Phone:</span> <a id="ftPhone2" href="#"></a></li>
-        <li>Email: <a id="ftEmail" href="#">Not set</a></li>
+        <li id="ftAddr">Ka-53/6 Progoti Shoroni, Nodda Bus Stoppage, Dhaka, 1212 (Nadda, Baridhara, Dhaka, 1229)</li>
+        <li><span data-i="ft_wa">WhatsApp:</span> <a id="ftWa" href="https://wa.me/8801711090345" target="_blank" rel="noopener">+880 1711-090345</a></li>
+        <li><span data-i="ft_ph">Phone:</span> <a id="ftPh" href="tel:+8801711900468">01711-900468</a></li>
       </ul>
     </div>
     <div>
       <h4 data-i="ft_links">Links</h4>
       <ul>
-        <li><a id="ftFb" href="#" target="_blank" rel="noopener" data-i="g_fb">Facebook page</a></li>
-        <li><a id="ftMap" href="#" target="_blank" rel="noopener" data-i="ft_map">Open in Google Maps</a></li>
-        <li><a href="#inventory" data-i="ft_cars">Available vehicles</a></li>
-        <li><a href="#inquiry" data-i="ft_custom">Custom car request</a></li>
+        <li><a id="ftFb" href="https://www.facebook.com/share/1935rrJsHK/" target="_blank" rel="noopener" data-i="g_fb">Facebook page</a></li>
+        <li><a id="ftMap" href="https://maps.app.goo.gl/iJ9prqZS7CjpEG9y6?g_st=ac" target="_blank" rel="noopener" data-i="ft_map">Open in Google Maps</a></li>
+        <li><a href="#cars" data-i="ft_cars">Ready stock</a></li>
+        <li><a href="#inquiry" data-i="ft_custom">Custom sourcing</a></li>
       </ul>
     </div>
   </div>
-  <div class="copy" id="copyYear">&copy; 2026 AUTOLINK</div>
+  <div class="copy" id="copyYear">&copy; 2026 Auto Link</div>
 </div>
 </footer>
 
@@ -354,144 +364,229 @@ footer .brand{margin-bottom:12px}
 <div class="modal" id="modal" aria-hidden="true">
   <div class="box" role="dialog" aria-modal="true" aria-labelledby="mTitle">
     <button class="x" id="mClose" aria-label="Close">&times;</button>
-    <h3 id="mTitle" data-i="b_title">Book a test drive / inquire</h3>
+    <h3 id="mTitle" data-i="b_title">Request vehicle booking</h3>
     <div class="trip" id="mCar"></div>
     <label for="bookName" data-i="q_name">Your name</label>
     <input id="bookName" autocomplete="name">
     <label for="bookPhone" data-i="q_phone">Phone</label>
     <input id="bookPhone" type="tel" autocomplete="tel" placeholder="e.g. 017XXXXXXXX">
-    <label for="bookDate" data-i="b_date">Preferred visit date</label>
-    <input id="bookDate" type="date">
+    <label for="bookAddress" data-i="b_address">Address</label>
+    <input id="bookAddress" autocomplete="street-address" placeholder="e.g. Dhaka / Chattogram">
     <label for="bookNote" data-i="b_note_label">Note</label>
-    <textarea id="bookNote" rows="2" data-ph="b_note_ph" placeholder="Ask about auction sheet, EMI, or exchange..."></textarea>
-    <div class="tot"><span data-i="b_price_lbl">Selected price</span><span id="bookTotal"></span></div>
-    <p class="tn" data-i="b_note">Submitting opens WhatsApp with your selected car details pre-filled. Our team will confirm availability.</p>
-    <button class="btn btn-wa" style="width:100%" id="bookGo" data-i="b_send">Send inquiry on WhatsApp</button>
+    <textarea id="bookNote" rows="2" placeholder="Ask about auction sheet, inspection, or pickup..."></textarea>
+    <div class="tot"><span data-i="b_total">Listed price</span><span id="bookTotal"></span></div>
+    <p class="tn" data-i="b_note">This is a booking inquiry. Auto Link confirms stock availability and payment/advance instructions directly.</p>
+    <button class="btn btn-wa" style="width:100%" id="bookGo" data-i="b_send">Send request on WhatsApp</button>
   </div>
 </div>
 
 <script>
 (function(){
-// ===== ONLY EDIT THESE TWO LINES IF NEEDED =====
-var SHEET_ID = "YOUR_AUTOLINK_GOOGLE_SHEET_ID";
-var GITHUB_REPO_RAW = ""; // Optional: e.g. "https://raw.githubusercontent.com/YOUR_USER/AUTOLINK/main/"
-// ===============================================
-
+var SHEET_ID = "YOUR_AUTOLINK_SHEET_ID";
+var GITHUB_RAW_BASE = "https://raw.githubusercontent.com/JESUN08/autolink/main/";
 var lang = "en";
 var filter = "all";
 var cur = null, lastBtn = null;
 
 var config = {
-  brand_name: "AUTOLINK",
-  slogan: "DRIVE YOUR DREAM",
-  logo_url: "",
-  hero_banner: "",
-  followers: "15K",
+  brand_name: "Auto Link",
+  slogan: "Drive your great deal.",
+  logo_url: "FB_IMG_1797340819577.jpg",
+  hero_banner: "Screenshot_20261215_192014_Facebook.jpg",
+  why_image: "Screenshot_20261215_192014_Facebook.jpg",
+  followers: "60K",
   copyright_year: "2026",
-  whatsapp_number: "8801000000000",
-  phone_display: "01XXX-XXXXXX",
-  phone_secondary: "",
-  email: "autolink@gmail.com",
-  address_en: "Showroom Address, Bangladesh",
-  address_bn: "শোরুমের ঠিকানা, বাংলাদেশ",
-  maps_url: "#",
-  facebook_url: "#",
-  open_hours_en: "Always open",
-  open_hours_bn: "সবসময় খোলা"
+  whatsapp_number: "8801711090345",
+  whatsapp_display: "+880 1711-090345",
+  phone_display: "01711-900468",
+  address_en: "Ka-53/6 Progoti Shoroni, Nodda Bus Stoppage, Dhaka, 1212 (Nadda, Baridhara, Dhaka, 1229)",
+  address_bn: "কা-৫৩/৬ প্রগতি সরণি, নদ্দা বাস স্টপেজ, ঢাকা-১২১২ (নদ্দা, বারিধারা, ঢাকা-১২২৯)",
+  maps_url: "https://maps.app.goo.gl/iJ9prqZS7CjpEG9y6?g_st=ac",
+  facebook_url: "https://www.facebook.com/share/1935rrJsHK/",
+  open_status: "auto", // "auto" | "open" | "closed"
+  hours_friday: "14:30-20:00",
+  hours_saturday: "10:00-20:00",
+  hours_sunday: "10:00-20:00",
+  hours_monday: "10:00-20:00",
+  hours_tuesday: "10:00-20:00",
+  hours_wednesday: "10:00-20:00",
+  hours_thursday: "10:00-20:00"
 };
 
 var FALLBACK_CARS = [
-  {
-    id:"sample-1",c:"suv",img:"",year:"2021",mileage:"28,000 km",fuel:"Hybrid",trans:"Auto",
-    priceCash:4850000,priceEmi:68000,mode:"cash",
-    en:{t:"Sample SUV (Connect Sheet)",x:"Replace with your live Cars tab in Google Sheets.",inc:["Push Start","Sunroof","360 Camera"]},
-    bn:{t:"স্যাম্পল এসইউভি (শিট যুক্ত করুন)",x:"গুগল শিটের Cars ট্যাব থেকে লাইভ ডাটা লোড হবে।",inc:["পুশ স্টার্ট","সানরুফ","৩৬০ ক্যামেরা"]}
-  }
+  {id:"cross-22-black",c:"hybrid",img:"FB_IMG_1797340943532.jpg",year:"2022",mileage:"25,000 km",grade:"Grade 4",pkg:"EX PKG",color:"Black",loc:"CTG Showroom",priceCash:0,priceEmi:0,mode:"cash",
+   en:{t:"JDM Toyota Corolla Cross Hybrid (2022)",x:"Ready stock, immediate delivery. Black, EX PKG, Auction Grade 4.",inc:["Grade 4","25,000 km","EX PKG","CTG Showroom"]},
+   bn:{t:"টয়োটা করোলা ক্রস হাইব্রিড (২০২২)",x:"রেডি স্টক, তাৎক্ষণিক ডেলিভারি। ব্ল্যাক, ইএক্স প্যাকেজ, গ্রেড ৪।",inc:["গ্রেড ৪","২৫,০০০ কিমি","ইএক্স প্যাকেজ","সিটিজি শোরুম"]}},
+  {id:"fielder-21-silver",c:"hybrid",img:"FB_IMG_1797340875711.jpg",year:"2021",mileage:"45,000 km",grade:"Grade 4.5",pkg:"EX PKG",color:"Silver",loc:"CTG Port",priceCash:0,priceEmi:0,mode:"cash",
+   en:{t:"JDM Toyota Fielder Hybrid (2021)",x:"Ready stock in CTG Port. Silver, EX PKG, Auction Grade 4.5.",inc:["Grade 4.5","45,000 km","EX PKG","CTG Port"]},
+   bn:{t:"টয়োটা ফিল্ডার হাইব্রিড (২০২১)",x:"সিটিজি পোর্টে রেডি স্টক। সিলভার, ইএক্স প্যাকেজ, গ্রেড ৪.৫।",inc:["গ্রেড ৪.৫","৪৫,০০০ কিমি","ইএক্স প্যাকেজ","সিটিজি পোর্ট"]}},
+  {id:"prius-23-winered",c:"hybrid",img:"FB_IMG_1797341156473.jpg",year:"2023",mileage:"42,000 km",grade:"Grade 4.5",pkg:"U PKG",color:"Wine Red",loc:"CTG Port",priceCash:0,priceEmi:0,mode:"cash",
+   en:{t:"JDM Toyota Prius Hybrid (2023)",x:"Ready stock in CTG Port. Wine Red, U PKG, Auction Grade 4.5.",inc:["Grade 4.5","42,000 km","U PKG","CTG Port"]},
+   bn:{t:"টয়োটা প্রিয়াস হাইব্রিড (২০২৩)",x:"সিটিজি পোর্টে রেডি স্টক। ওয়াইন রেড, ইউ প্যাকেজ, গ্রেড ৪.৫।",inc:["গ্রেড ৪.৫","৪২,০০০ কিমি","ইউ প্যাকেজ","সিটিজি পোর্ট"]}},
+  {id:"corolla-21-white",c:"sedan",img:"FB_IMG_1797340998135.jpg",year:"2021",mileage:"65,000 km",grade:"Grade 4.5",pkg:"GX PKG",color:"White",loc:"CTG Showroom",priceCash:0,priceEmi:0,mode:"cash",
+   en:{t:"JDM Toyota Corolla Hybrid (2021)",x:"Ready stock in CTG Showroom. White, GX PKG, Auction Grade 4.5.",inc:["Grade 4.5","65,000 km","GX PKG","CTG Showroom"]},
+   bn:{t:"টয়োটা করোলা হাইব্রিড (২০২১)",x:"সিটিজি শোরুমে রেডি স্টক। হোয়াইট, জিএক্স প্যাকেজ, গ্রেড ৪.৫।",inc:["গ্রেড ৪.৫","৬৫,০০০ কিমি","জিএক্স প্যাকেজ","সিটিজি শোরুম"]}},
+  {id:"cross-22-pearl",c:"suv",img:"FB_IMG_1797341094044.jpg",year:"2022",mileage:"45,200 km",grade:"Grade 4.5",pkg:"Z PKG",color:"Pearl",loc:"CTG Showroom",priceCash:0,priceEmi:0,mode:"cash",
+   en:{t:"JDM Toyota Corolla Cross Hybrid (2022)",x:"Ready stock in CTG Showroom. Pearl, Z PKG, Auction Grade 4.5.",inc:["Grade 4.5","45,200 km","Z PKG","CTG Showroom"]},
+   bn:{t:"টয়োটা করোলা ক্রস হাইব্রিড (২০২২)",x:"সিটিজি শোরুমে রেডি স্টক। পার্ল, জেড প্যাকেজ, গ্রেড ৪.৫।",inc:["গ্রেড ৪.৫","৪৫,২০০ কিমি","জেড প্যাকেজ","সিটিজি শোরুম"]}}
 ];
 
 var FALLBACK_SERVICES = [
-  {en:"Car Import & Recondition",bn:"গাড়ি ইমপোর্ট ও রিকন্ডিশন"},
-  {en:"Bank Loan & EMI Support",bn:"ব্যাংক লোন ও ইএমআই সহায়তা"},
-  {en:"BRTA Registration",bn:"বিআরটিএ রেজিস্ট্রেশন"},
-  {en:"Exchange & Upgrade",bn:"গাড়ি এক্সচেঞ্জ ও আপগ্রেড"},
-  {en:"Test Drive Booking",bn:"টেস্ট ড্রাইভ বুকিং"},
-  {en:"Inspection & Servicing",bn:"ইন্সপেকশন ও সার্ভিসিং"}
+  {en:"Japanese Reconditioned Import",bn:"জাপানিজ রিকন্ডিশন ইমপোর্ট"},
+  {en:"Wholesale & Showroom Stock",bn:"হোলসেল ও শোরুম স্টক"},
+  {en:"Genuine Auction Sheet Check",bn:"আসল অকশন শিট যাচাই"},
+  {en:"In-Store Pickup",bn:"ইন-স্টোর পিকআপ"}
 ];
 
 var cars = FALLBACK_CARS.map(function(x){return Object.assign({},x)});
 var services = FALLBACK_SERVICES.slice();
-var gallery = []; // Left empty intentionally as requested
+var gallery = []; // Left empty until you add rows in Gallery sheet tab
 
 var I18N = {
 en:{
-  nav_cars:"Inventory",nav_services:"Services",nav_why:"Why Us",nav_gallery:"Gallery",nav_contact:"Contact",nav_book:"Chat on WhatsApp",
-  safe:"Verified Quality. Transparent Pricing.",mission:"Hand-picked reconditioned and brand new vehicles with full documentation, inspection report, and flexible loan support.",
-  cta_view:"View inventory",cta_chat:"Chat on WhatsApp",f_followers:"Followers",f_open_s:"Showroom & test drives",
-  c_eyebrow:"Available Vehicles",c_h:"Choose your next car",c_lead:"Every vehicle is verified before listing. Send a booking or test-drive request directly on WhatsApp.",
-  tab_all:"All Cars",tab_suv:"SUV",tab_sedan:"Sedan",tab_hatchback:"Hatchback",tab_hybrid:"Hybrid",tab_luxury:"Luxury",
-  c_note:"Prices and availability may change. Contact us on WhatsApp for the latest auction sheet and showroom status.",
-  mode_cash:"Cash Price",mode_emi:"Est. EMI/mo",t_inquire:"Book / Inquire",
-  s_eyebrow:"Services",s_bio:"Complete automotive support under one roof:",
-  w_eyebrow:"Why AUTOLINK",w_h:"Trusted dealership experience",
-  w1t:"Verified Auction & Papers",w1d:"Original documentation and transparent mileage history on every car.",
-  w2t:"Flexible Bank Loan & EMI",w2d:"Fast processing support with leading banks and financial institutions.",
-  w3t:"Easy Car Exchange",w3d:"Trade in your current vehicle at a fair market valuation.",
-  w4t:"Instant WhatsApp Support",w4d:"Book a test drive or ask for photos and inspection videos anytime.",
-  g_eyebrow:"Gallery",g_h:"Deliveries & Showroom",g_empty:"Gallery photos coming soon.",
-  q_eyebrow:"Custom Request",q_h:"Looking for a specific car?",q_lead:"Tell us your preferred model, year, and budget. We will source it for you.",
-  q_name:"Your name",q_phone:"Phone",q_type:"Request type",q_model:"Preferred model",q_model_ph:"e.g. Toyota Premio / Harrier",
-  q_year:"Model year",q_budget:"Budget (BDT)",q_budget_ph:"e.g. 30–35 Lakh",q_notes:"Color preference or notes",
-  opt_buy:"Buy a Car",opt_pre:"Pre-Order / Import",opt_exch:"Car Exchange",opt_loan:"Loan / EMI Inquiry",
-  q_wa:"Send on WhatsApp",q_mail:"Send by email",q_fine:"Sending this form opens WhatsApp or your email app with the details filled in. No payment is taken on this website.",
-  ft_about:"Trusted car dealership. Verified reconditioned and brand new vehicles.",ft_contact:"Contact",ft_wa:"WhatsApp / Phone:",ft_ph:"Phone:",
-  ft_links:"Links",g_fb:"Facebook page",ft_map:"Open in Google Maps",ft_cars:"Available vehicles",ft_custom:"Custom car request",
-  b_title:"Book a test drive / inquire",b_date:"Preferred visit date",b_note_label:"Note",b_note_ph:"Ask about auction sheet, EMI, or exchange...",
-  b_price_lbl:"Selected price",b_note:"Submitting opens WhatsApp with your selected car details pre-filled. Our team will confirm availability.",
-  b_send:"Send inquiry on WhatsApp",empty_cars:"No vehicles found in this category.",per_mo:"per month (est.)",full_price:"cash price"
+  nav_why:"Why Auto Link",nav_cars:"Inventory",nav_services:"Services",nav_gallery:"Gallery",nav_contact:"Contact",nav_book:"Book via WhatsApp",
+  safe:"Automotive Wholesaler · 98% Recommend (49 reviews)",
+  mission:"AUTO LINK is the importer & whole seller of japanese reconditioned vehicles. We provide genuine auction sheet with real mileage & real auction grading.",
+  cta_view:"View ready stock",cta_chat:"Chat on WhatsApp",f_followers:"Followers",f_status_s:"Live showroom status",
+  w_eyebrow:"Why Auto Link",w_h:"Importer & wholesale JDM specialists",
+  w1t:"Importer & wholesaler",w1d:"Japanese reconditioned vehicles with direct stock and in-store pickup.",
+  w2t:"Genuine auction sheets",w2d:"Real mileage and real auction grading verified before delivery.",
+  w3t:"98% recommended (49 reviews)",w3d:"Consistent post creator & trusted showroom in Nadda, Baridhara, Dhaka.",
+  w4t:"Direct WhatsApp & phone desk",w4d:"Call or message our showroom team for stock, inspection & booking.",
+  hrs_title:"Showroom Hours",open_now:"Open now",closed_now:"Closed now",
+  t_eyebrow:"Ready stock",t_h:"Choose your vehicle",
+  t_lead:"All vehicles are sourced from Japan with auction sheet verification. Send a request on WhatsApp to confirm availability and booking terms.",
+  tab_all:"All vehicles",tab_hybrid:"Hybrid",tab_suv:"SUV / Crossover",tab_sedan:"Sedan & Wagon",
+  t_note:"Stock status, port/showroom location, and prices can change. Message us for the latest auction sheet.",
+  mode_cash:"Cash",mode_emi:"EMI",t_book:"Inquire",ask_price:"Ask for price",
+  s_eyebrow:"Services",s_bio:"With genuine auction sheets, real grading, and wholesale pricing, we provide:",
+  g_eyebrow:"Gallery",g_h:"Showroom & arrivals",g_more:"See full stock albums on our",g_fb:"Facebook page",g_empty:"Gallery is empty for now. Add rows in the Gallery tab whenever ready.",
+  q_eyebrow:"Custom sourcing",q_h:"Looking for a specific JDM car?",q_lead:"Tell us your target model, package, grade, or budget and our team will reply on WhatsApp.",
+  q_name:"Your name",q_phone:"Phone",q_type:"Inquiry type",q_model:"Model & package",q_model_ph:"e.g. Corolla Cross Hybrid Z PKG",
+  q_grade:"Preferred grade / mileage",q_date:"Preferred visit date",q_notes:"Color preference or notes",
+  opt_stock:"Ready Stock Inquiry",opt_auction:"Auction Pre-Order",opt_wholesale:"Wholesale Deal",opt_pickup:"In-Store Pickup / Visit",
+  q_wa:"Send on WhatsApp",q_fb_btn:"Open Facebook page",
+  q_fine:"Sending this form opens WhatsApp with your details filled in. No payment is taken on this website.",
+  ft_about:"Importer & wholesale seller of Japanese reconditioned vehicles. Specializes in in-store pickup.",
+  ft_contact:"Contact",ft_wa:"WhatsApp:",ft_ph:"Phone:",ft_links:"Links",ft_map:"Open in Google Maps",ft_cars:"Ready stock",ft_custom:"Custom sourcing",
+  b_title:"Request vehicle booking",b_address:"Address",b_note_label:"Note",b_total:"Listed price",
+  b_note:"This is a booking inquiry. Auto Link confirms stock availability and payment/advance instructions directly.",
+  b_send:"Send request on WhatsApp",empty_cars:"No vehicles in this category."
 },
 bn:{
-  nav_cars:"গাড়ি সমূহ",nav_services:"সেবা",nav_why:"কেন আমরা",nav_gallery:"গ্যালারি",nav_contact:"যোগাযোগ",nav_book:"হোয়াটসঅ্যাপে চ্যাট",
-  safe:"যাচাইকৃত মান। স্বচ্ছ মূল্য।",mission:"সম্পূর্ণ কাগজপত্র, ইন্সপেকশন রিপোর্ট এবং সহজ ব্যাংক লোন সুবিধাসহ বাছাইকৃত রিকন্ডিশন ও ব্র্যান্ড নিউ গাড়ি।",
-  cta_view:"গাড়ি দেখুন",cta_chat:"হোয়াটসঅ্যাপে চ্যাট করুন",f_followers:"ফলোয়ার",f_open_s:"শোরুম ও টেস্ট ড্রাইভ",
-  c_eyebrow:"উপলব্ধ গাড়ি",c_h:"আপনার পছন্দের গাড়ি বেছে নিন",c_lead:"প্রতিটি গাড়ি লিস্ট করার আগে যাচাই করা হয়। সরাসরি হোয়াটসঅ্যাপে বুকিং বা টেস্ট ড্রাইভের অনুরোধ পাঠান।",
-  tab_all:"সব গাড়ি",tab_suv:"এসইউভি",tab_sedan:"সিডান",tab_hatchback:"হ্যাচব্যাক",tab_hybrid:"হাইব্রিড",tab_luxury:"লাক্সারি",
-  c_note:"মূল্য ও প্রাপ্যতা পরিবর্তন হতে পারে। সর্বশেষ অকশন শিট ও শোরুম স্ট্যাটাসের জন্য হোয়াটসঅ্যাপে যোগাযোগ করুন।",
-  mode_cash:"ক্যাশ মূল্য",mode_emi:"মাসিক ইএমআই",t_inquire:"বুক / তথ্য নিন",
-  s_eyebrow:"সেবা",s_bio:"এক ছাদের নিচে সম্পূর্ণ অটোমোটিভ সাপোর্ট:",
-  w_eyebrow:"কেন AUTOLINK",w_h:"বিশ্বস্ত ডিলারশিপ অভিজ্ঞতা",
-  w1t:"যাচাইকৃত অকশন ও কাগজপত্র",w1d:"প্রতিটি গাড়ির আসল ডকুমেন্ট ও স্বচ্ছ মাইলেজ হিস্ট্রি।",
-  w2t:"সহজ ব্যাংক লোন ও ইএমআই",w2d:"শীর্ষস্থানীয় ব্যাংক ও আর্থিক প্রতিষ্ঠানের সাথে দ্রুত লোন প্রসেসিং।",
-  w3t:"সহজ গাড়ি এক্সচেঞ্জ",w3d:"ন্যায্য বাজার মূল্যে আপনার বর্তমান গাড়ি এক্সচেঞ্জ করুন।",
-  w4t:"তাৎক্ষণিক হোয়াটসঅ্যাপ সাপোর্ট",w4d:"যেকোনো সময় টেস্ট ড্রাইভ বুক করুন বা গাড়ির ভিডিও ও ছবি চান।",
-  g_eyebrow:"গ্যালারি",g_h:"ডেলিভারি ও শোরুম",g_empty:"গ্যালারির ছবি শীঘ্রই যুক্ত করা হবে।",
-  q_eyebrow:"কাস্টম অনুরোধ",q_h:"নির্দিষ্ট কোনো গাড়ি খুঁজছেন?",q_lead:"আপনার পছন্দের মডেল, বছর ও বাজেট জানান। আমরা আপনার জন্য গাড়িটি খুঁজে দেব।",
-  q_name:"আপনার নাম",q_phone:"ফোন",q_type:"অনুরোধের ধরন",q_model:"পছন্দের মডেল",q_model_ph:"যেমন: টয়োটা প্রিমিও / হ্যারিয়ার",
-  q_year:"মডেল বছর",q_budget:"বাজেট (টাকা)",q_budget_ph:"যেমন: ৩০–৩৫ লাখ",q_notes:"রঙ বা অন্য কোনো তথ্য",
-  opt_buy:"গাড়ি কিনুন",opt_pre:"প্রি-অর্ডার / ইমপোর্ট",opt_exch:"গাড়ি এক্সচেঞ্জ",opt_loan:"লোন / ইএমআই তথ্য",
-  q_wa:"হোয়াটসঅ্যাপে পাঠান",q_mail:"ইমেইলে পাঠান",q_fine:"ফর্ম পাঠালে তথ্যসহ হোয়াটসঅ্যাপ বা আপনার ইমেইল অ্যাপ খুলবে। এই ওয়েবসাইটে কোনো পেমেন্ট নেওয়া হয় না।",
-  ft_about:"বিশ্বস্ত কার ডিলারশিপ। যাচাইকৃত রিকন্ডিশন ও ব্র্যান্ড নিউ গাড়ি।",ft_contact:"যোগাযোগ",ft_wa:"হোয়াটসঅ্যাপ / ফোন:",ft_ph:"ফোন:",
-  ft_links:"লিংক",g_fb:"ফেসবুক পেজ",ft_map:"গুগল ম্যাপে দেখুন",ft_cars:"উপলব্ধ গাড়ি",ft_custom:"কাস্টম গাড়ির অনুরোধ",
-  b_title:"টেস্ট ড্রাইভ / তথ্য নিন",b_date:"আসার পছন্দের তারিখ",b_note_label:"নোট / মন্তব্য",b_note_ph:"অকশন শিট, ইএমআই বা এক্সচেঞ্জ সম্পর্কে লিখুন...",
-  b_price_lbl:"নির্বাচিত মূল্য",b_note:"সাবমিট করলে গাড়ির তথ্যসহ হোয়াটসঅ্যাপ খুলবে। আমাদের টিম প্রাপ্যতা নিশ্চিত করবে।",
-  b_send:"হোয়াটসঅ্যাপে পাঠান",empty_cars:"এই বিভাগে কোনো গাড়ি পাওয়া যায়নি।",per_mo:"প্রতি মাসে (আনুমানিক)",full_price:"ক্যাশ মূল্য"
+  nav_why:"কেন Auto Link",nav_cars:"গাড়ি সমূহ",nav_services:"সেবা",nav_gallery:"গ্যালারি",nav_contact:"যোগাযোগ",nav_book:"হোয়াটসঅ্যাপে বুক করুন",
+  safe:"অটোমোটিভ হোলসেলার · ৯৮% রিকমেন্ডেড (৪৯ রিভিউ)",
+  mission:"AUTO LINK জাপানিজ রিকন্ডিশন গাড়ির ইমপোর্টার ও হোলসেলার। আসল মাইলেজ ও আসল গ্রেডিংসহ জেনুইন অকশন শিট সরবরাহ করা হয়।",
+  cta_view:"রেডি স্টক দেখুন",cta_chat:"হোয়াটসঅ্যাপে চ্যাট করুন",f_followers:"ফলোয়ার",f_status_s:"শোরুম স্ট্যাটাস",
+  w_eyebrow:"কেন Auto Link",w_h:"ইমপোর্টার ও হোলসেল জেডিএম বিশেষজ্ঞ",
+  w1t:"ইমপোর্টার ও হোলসেলার",w1d:"সরাসরি স্টক ও ইন-স্টোর পিকআপ সুবিধাসহ জাপানিজ রিকন্ডিশন গাড়ি।",
+  w2t:"জেনুইন অকশন শিট",w2d:"ডেলিভারির আগে আসল মাইলেজ ও অকশন গ্রেডিং যাচাইকৃত।",
+  w3t:"৯৮% রিকমেন্ডেড (৪৯ রিভিউ)",w3d:"নদ্দা, বারিধারা, ঢাকার বিশ্বস্ত শোরুম ও নিয়মিত আপডেট।",
+  w4t:"সরাসরি হোয়াটসঅ্যাপ ও ফোন",w4d:"স্টক, ইন্সপেকশন ও বুকিংয়ের জন্য সরাসরি কল বা মেসেজ করুন।",
+  hrs_title:"শোরুম সময়সূচি",open_now:"এখন খোলা",closed_now:"এখন বন্ধ",
+  t_eyebrow:"রেডি স্টক",t_h:"আপনার গাড়ি বেছে নিন",
+  t_lead:"সব গাড়ি অকশন শিট যাচাই করে জাপান থেকে আনা। প্রাপ্যতা ও বুকিং জানতে হোয়াটসঅ্যাপে মেসেজ করুন।",
+  tab_all:"সব গাড়ি",tab_hybrid:"হাইব্রিড",tab_suv:"এসইউভি / ক্রসওভার",tab_sedan:"সিডান ও ওয়াগন",
+  t_note:"স্টক, পোর্ট/শোরুম লোকেশন ও মূল্য পরিবর্তন হতে পারে। সর্বশেষ অকশন শিটের জন্য মেসেজ করুন।",
+  mode_cash:"ক্যাশ",mode_emi:"ইএমআই",t_book:"জানতে চান",ask_price:"মূল্য জানতে মেসেজ করুন",
+  s_eyebrow:"সেবা",s_bio:"জেনুইন অকশন শিট, আসল গ্রেডিং ও হোলসেল মূল্যে আমরা দিচ্ছি:",
+  g_eyebrow:"গ্যালারি",g_h:"শোরুম ও নতুন আগমন",g_more:"পূর্ণ অ্যালবাম দেখুন আমাদের",g_fb:"ফেসবুক পেজ",g_empty:"গ্যালারি বর্তমানে খালি। পরে Gallery ট্যাবে রো যোগ করলেই দেখাবে।",
+  q_eyebrow:"কাস্টম সোর্সিং",q_h:"নির্দিষ্ট কোনো জেডিএম গাড়ি খুঁজছেন?",q_lead:"পছন্দের মডেল, প্যাকেজ, গ্রেড বা বাজেট জানান, আমাদের টিম হোয়াটসঅ্যাপে উত্তর দেবে।",
+  q_name:"আপনার নাম",q_phone:"ফোন",q_type:"অনুরোধের ধরন",q_model:"মডেল ও প্যাকেজ",q_model_ph:"যেমন: করোলা ক্রস হাইব্রিড Z PKG",
+  q_grade:"পছন্দের গ্রেড / মাইলেজ",q_date:"আসার পছন্দের তারিখ",q_notes:"রঙ বা মন্তব্য",
+  opt_stock:"রেডি স্টক তথ্য",opt_auction:"অকশন প্রি-অর্ডার",opt_wholesale:"হোলসেল ডিল",opt_pickup:"ইন-স্টোর পিকআপ / ভিজিট",
+  q_wa:"হোয়াটসঅ্যাপে পাঠান",q_fb_btn:"ফেসবুক পেজ খুলুন",
+  q_fine:"ফর্ম পাঠালে তথ্যসহ হোয়াটসঅ্যাপ খুলবে। এই ওয়েবসাইটে কোনো পেমেন্ট নেওয়া হয় না।",
+  ft_about:"জাপানিজ রিকন্ডিশন গাড়ির ইমপোর্টার ও হোলসেলার। ইন-স্টোর পিকআপ বিশেষায়িত।",
+  ft_contact:"যোগাযোগ",ft_wa:"হোয়াটসঅ্যাপ:",ft_ph:"ফোন:",ft_links:"লিংক",ft_map:"গুগল ম্যাপে দেখুন",ft_cars:"রেডি স্টক",ft_custom:"কাস্টম সোর্সিং",
+  b_title:"বুকিং অনুরোধ",b_address:"ঠিকানা",b_note_label:"নোট",b_total:"নির্ধারিত মূল্য",
+  b_note:"এটি প্রাথমিক অনুরোধ। স্টক ও পেমেন্ট/অগ্রিম সম্পর্কে Auto Link সরাসরি জানাবে।",
+  b_send:"হোয়াটসঅ্যাপে অনুরোধ পাঠান",empty_cars:"এই বিভাগে কোনো গাড়ি নেই।"
 }};
 
 function T(k){return (I18N[lang]&&I18N[lang][k])||I18N.en[k]||k}
 function esc(s){return String(s==null?"":s).replace(/&/g,"&amp;").replace(/</g,"&lt;").replace(/>/g,"&gt;").replace(/"/g,"&quot;")}
 function toBn(str){var m={"0":"০","1":"১","2":"২","3":"৩","4":"৪","5":"৫","6":"৬","7":"৭","8":"৮","9":"৯"};return String(str).replace(/[0-9]/g,function(c){return m[c]||c})}
 function num(n){var r=Number(n);if(isNaN(r))return String(n||"");return lang==="bn"?toBn(r.toLocaleString("en-IN")):r.toLocaleString("en-IN")}
-function money(n){return '<span class="bn-num">\u09F3'+num(n)+'</span>'}
-function waLink(txt){return "https://wa.me/"+String(config.whatsapp_number).replace(/[^0-9]/g,"")+"?text="+encodeURIComponent(txt)}
+function money(n){return n&&n>0?'<span class="bn-num">\u09F3'+num(n)+'</span>':esc(T("ask_price"))}
+function waNum(){return String(config.whatsapp_number||"8801711090345").replace(/[^0-9]/g,"")}
+function waLink(txt){return "https://wa.me/"+waNum()+"?text="+encodeURIComponent(txt)}
+
 function resolveImg(raw){
   var s=String(raw||"").trim();
   if(!s)return"";
+  if(/^https?:\/\//i.test(s))return s;
   return s;
 }
 function imgTag(raw,alt,id){
   var s=resolveImg(raw);
   if(!s)return"";
-  var fb=(!/^https?:\/\//i.test(s)&&GITHUB_REPO_RAW)?(GITHUB_REPO_RAW.replace(/\/$/,"")+"/"+s.replace(/^\/+/,"")):"";
+  var fb=/^https?:\/\//i.test(s)?"":(GITHUB_RAW_BASE+s.replace(/^\/+/,""));
   return '<img'+(id?' id="'+esc(id)+'"':'')+' src="'+esc(s)+'"'+(fb?' data-fb="'+esc(fb)+'"':'')+' alt="'+esc(alt||"")+'" loading="lazy">';
+}
+
+function parseMinutes(hhmm){
+  var m=String(hhmm||"").trim().match(/^(\d{1,2}):(\d{2})$/);
+  if(!m)return null;
+  return parseInt(m[1],10)*60+parseInt(m[2],10);
+}
+function fmtRange(rangeStr){
+  var parts=String(rangeStr||"").split("-");
+  if(parts.length!==2)return rangeStr||"Closed";
+  function fmt(t){
+    var m=String(t).trim().match(/^(\d{1,2}):(\d{2})$/);
+    if(!m)return t;
+    var h=parseInt(m[1],10),min=m[2];
+    var ap=h>=12?"PM":"AM";
+    var h12=h%12||12;
+    var out=h12+(min!=="00"?":"+min:"")+" "+ap;
+    return lang==="bn"?toBn(out):out;
+  }
+  return fmt(parts[0])+" – "+fmt(parts[1]);
+}
+function isOpenNow(){
+  var mode=String(config.open_status||"auto").trim().toLowerCase();
+  if(mode==="open"||mode==="true"||mode==="yes"||mode==="1")return true;
+  if(mode==="closed"||mode==="false"||mode==="no"||mode==="0")return false;
+  // Dhaka time (UTC+6)
+  var now=new Date();
+  var utc=now.getTime()+now.getTimezoneOffset()*60000;
+  var dhaka=new Date(utc+6*3600000);
+  var dayNames=["sunday","monday","tuesday","wednesday","thursday","friday","saturday"];
+  var key="hours_"+dayNames[dhaka.getDay()];
+  var range=String(config[key]||"").trim();
+  if(!range||range.toLowerCase()==="closed")return false;
+  var parts=range.split("-");
+  if(parts.length!==2)return false;
+  var start=parseMinutes(parts[0]),end=parseMinutes(parts[1]);
+  if(start==null||end==null)return false;
+  var curMin=dhaka.getHours()*60+dhaka.getMinutes();
+  return curMin>=start&&curMin<=end;
+}
+
+function renderHoursAndStatus(){
+  var open=isOpenNow();
+  var label=open?T("open_now"):T("closed_now");
+  var cls="live-pill "+(open?"is-open":"is-closed");
+  var badge=document.getElementById("hoursLiveBadge");
+  if(badge){badge.textContent=label;badge.className=cls;}
+  var fStatus=document.getElementById("fStatus");
+  if(fStatus){fStatus.innerHTML='<span class="'+cls+'">'+esc(label)+'</span>';}
+  var ftStatus=document.getElementById("ftStatus");
+  if(ftStatus){ftStatus.textContent=label;ftStatus.className="open "+(open?"is-open":"is-closed");}
+
+  var days=[
+    {k:"hours_friday",en:"Friday",bn:"শুক্রবার"},
+    {k:"hours_saturday",en:"Saturday",bn:"শনিবার"},
+    {k:"hours_sunday",en:"Sunday",bn:"রবিবার"},
+    {k:"hours_monday",en:"Monday",bn:"সোমবার"},
+    {k:"hours_tuesday",en:"Tuesday",bn:"মঙ্গলবার"},
+    {k:"hours_wednesday",en:"Wednesday",bn:"বুধবার"},
+    {k:"hours_thursday",en:"Thursday",bn:"বৃহস্পতিবার"}
+  ];
+  document.getElementById("hoursList").innerHTML=days.map(function(d){
+    return '<div class="hours-row"><b>'+esc(lang==="bn"?d.bn:d.en)+'</b><span>'+esc(fmtRange(config[d.k]))+'</span></div>';
+  }).join("");
 }
 
 function applyConfig(){
@@ -500,45 +595,44 @@ function applyConfig(){
   var yr=lang==="bn"?toBn(config.copyright_year):config.copyright_year;
   document.getElementById("copyYear").innerHTML="&copy; "+esc(yr)+" "+esc(config.brand_name);
   document.getElementById("fFollowers").textContent=lang==="bn"?toBn(config.followers):config.followers;
-  var openTxt=lang==="bn"?(config.open_hours_bn||config.open_hours_en):(config.open_hours_en||config.open_hours_bn);
-  document.getElementById("fOpen").textContent=openTxt;
-  document.getElementById("ftOpen").textContent=openTxt;
   document.getElementById("ftAddr").textContent=lang==="bn"?(config.address_bn||config.address_en):(config.address_en||config.address_bn);
 
-  var p1=document.getElementById("ftPhone1");
-  p1.textContent=config.phone_display;
-  p1.href="https://wa.me/"+String(config.whatsapp_number).replace(/[^0-9]/g,"");
+  var waEl=document.getElementById("ftWa");
+  waEl.textContent=config.whatsapp_display;
+  waEl.href="https://wa.me/"+waNum();
+  var phEl=document.getElementById("ftPh");
+  phEl.textContent=config.phone_display;
+  phEl.href="tel:+"+waNum();
 
-  var p2Wrap=document.getElementById("ftPhone2Wrap"),p2=document.getElementById("ftPhone2");
-  if(config.phone_secondary){p2Wrap.style.display="";p2.textContent=config.phone_secondary;p2.href="tel:"+config.phone_secondary.replace(/[^0-9+]/g,"")}
-  else{p2Wrap.style.display="none"}
-
-  var em=document.getElementById("ftEmail");em.textContent=config.email;em.href="mailto:"+config.email;
-  var fb=document.getElementById("ftFb");fb.href=config.facebook_url||"#";
-  var mp=document.getElementById("ftMap");mp.href=config.maps_url||"#";
+  ["ftFb","galFbLink"].forEach(function(id){var el=document.getElementById(id);if(el)el.href=config.facebook_url});
+  document.getElementById("ftMap").href=config.maps_url;
 
   ["navWaBtn","heroWaBtn","fabWa"].forEach(function(id){
     var el=document.getElementById(id);
-    if(el){el.href=waLink("Assalamu Alaikum "+config.brand_name+", I would like to inquire about your available cars.");el.target="_blank";el.rel="noopener";}
+    if(el){el.href=waLink("Assalamu Alaikum "+config.brand_name+", I would like to know about your ready stock vehicles.");el.target="_blank";el.rel="noopener";}
   });
 
   if(config.logo_url){
     ["headerLogo","footerLogo"].forEach(function(id){
       var el=document.getElementById(id);
-      if(el){el.src=resolveImg(config.logo_url);el.style.display="";el.closest(".ph").classList.remove("broken","noimg");}
+      if(el){el.src=resolveImg(config.logo_url);el.dataset.fb=GITHUB_RAW_BASE+config.logo_url.replace(/^\/+/,"");el.style.display="";el.closest(".ph").classList.remove("broken","noimg");}
     });
     document.getElementById("siteFavicon").href=resolveImg(config.logo_url);
   }
   if(config.hero_banner){
-    ["heroBannerImg","whyImg"].forEach(function(id){
-      var el=document.getElementById(id);
-      if(el){el.src=resolveImg(config.hero_banner);el.style.display="";el.closest(".ph").classList.remove("broken","noimg");}
-    });
+    var hEl=document.getElementById("heroBannerImg");
+    if(hEl){hEl.src=resolveImg(config.hero_banner);hEl.dataset.fb=GITHUB_RAW_BASE+config.hero_banner.replace(/^\/+/,"");hEl.style.display="";hEl.closest(".ph").classList.remove("broken","noimg");}
   }
+  var wSrc=config.why_image||config.hero_banner;
+  if(wSrc){
+    var wEl=document.getElementById("whyImg");
+    if(wEl){wEl.src=resolveImg(wSrc);wEl.dataset.fb=GITHUB_RAW_BASE+wSrc.replace(/^\/+/,"");wEl.style.display="";wEl.closest(".ph").classList.remove("broken","noimg");}
+  }
+  renderHoursAndStatus();
   document.title=config.brand_name+" | "+config.slogan;
 }
 
-function getPrice(c){return (c.mode==="emi"&&c.priceEmi)?c.priceEmi:(c.priceCash||c.priceEmi||0)}
+function getPrice(c){return (c.mode==="emi"&&c.priceEmi)?c.priceEmi:(c.priceCash||0)}
 
 function renderCars(){
   var grid=document.getElementById("carGrid");
@@ -549,19 +643,15 @@ function renderCars(){
     var title=(lang==="bn"?(c.bn.t||c.en.t):(c.en.t||c.bn.t))||c.id;
     var desc=(lang==="bn"?(c.bn.x||c.en.x):(c.en.x||c.bn.x))||"";
     var inc=(lang==="bn"?(c.bn.inc.length?c.bn.inc:c.en.inc):(c.en.inc.length?c.en.inc:c.bn.inc))||[];
-    var metaParts=[c.year,c.mileage,c.fuel,c.trans].filter(Boolean);
-    var both=(c.priceCash!=null&&c.priceEmi!=null);
-    var sw=both?'<div class="mode-switch">'+
-      '<button type="button" class="mode-btn" data-mode="'+o.i+':cash" aria-pressed="'+(c.mode!=="emi")+'">'+esc(T("mode_cash"))+'</button>'+
-      '<button type="button" class="mode-btn" data-mode="'+o.i+':emi" aria-pressed="'+(c.mode==="emi")+'">'+esc(T("mode_emi"))+'</button></div>':"";
-    var priceSub=(c.mode==="emi"&&c.priceEmi)?T("per_mo"):T("full_price");
-    return '<article class="card"><div class="ph'+(c.img?"":" noimg")+'" data-label="'+esc(title)+'">'+
-      '<span class="tag">'+esc(T("tab_"+c.c)||c.c)+'</span>'+imgTag(c.img,title,"")+'</div>'+
+    var meta=[c.year,c.mileage,c.color,c.loc].filter(Boolean).join(" · ");
+    var both=(c.priceCash>0&&c.priceEmi>0);
+    var sw=both?'<div class="cab-switch"><button type="button" class="cab-btn" data-mode="'+o.i+':cash" aria-pressed="'+(c.mode!=="emi")+'">'+esc(T("mode_cash"))+'</button><button type="button" class="cab-btn" data-mode="'+o.i+':emi" aria-pressed="'+(c.mode==="emi")+'">'+esc(T("mode_emi"))+'</button></div>':"";
+    return '<article class="card"><div class="ph'+(c.img?"":" noimg")+'" data-label="'+esc(title)+'"><span class="tag">'+esc(T("tab_"+c.c)||c.c)+'</span>'+imgTag(c.img,title,"")+'</div>'+
       '<div class="cb"><h3>'+esc(title)+'</h3>'+(desc?'<p class="desc">'+esc(desc)+'</p>':'')+
-      (metaParts.length?'<div class="meta">'+esc(metaParts.join(" · "))+'</div>':'')+sw+
+      (meta?'<div class="meta">'+esc(meta)+'</div>':'')+sw+
       (inc.length?'<ul class="inc">'+inc.map(function(x){return"<li>"+esc(x)+"</li>"}).join("")+'</ul>':'')+
-      '<div class="cf"><div class="price">'+money(getPrice(c))+'<small>'+esc(priceSub)+'</small></div>'+
-      '<button class="btn btn-accent" data-book="'+o.i+'">'+esc(T("t_inquire"))+'</button></div></div></article>';
+      '<div class="cf"><div class="price">'+money(getPrice(c))+'<small>'+(c.loc?esc(c.loc):"")+'</small></div>'+
+      '<button class="btn btn-sun" data-book="'+o.i+'">'+esc(T("t_book"))+'</button></div></div></article>';
   }).join("");
 }
 
@@ -587,7 +677,7 @@ function applyLang(l,save){
   document.querySelectorAll("[data-ph]").forEach(function(el){el.placeholder=T(el.dataset.ph)});
   document.querySelectorAll(".lang button").forEach(function(b){b.setAttribute("aria-pressed",b.dataset.l===l)});
   applyConfig();renderCars();renderServices();renderGallery();
-  if(cur)updateModalText();
+  if(cur)updateModal();
 }
 
 document.querySelector(".lang").addEventListener("click",function(e){var b=e.target.closest("button");if(b)applyLang(b.dataset.l,true)});
@@ -596,6 +686,7 @@ document.getElementById("tabs").addEventListener("click",function(e){
   document.querySelectorAll(".tab").forEach(function(x){x.setAttribute("aria-pressed","false")});
   b.setAttribute("aria-pressed","true");filter=b.dataset.f;renderCars();
 });
+
 document.addEventListener("error",function(e){
   if(e.target.tagName!=="IMG")return;
   var im=e.target,fb=im.dataset.fb;
@@ -605,51 +696,49 @@ document.addEventListener("error",function(e){
 
 // Modal
 var modal=document.getElementById("modal");
-function updateModalText(){
+function updateModal(){
   if(!cur)return;
   var title=lang==="bn"?(cur.bn.t||cur.en.t):(cur.en.t||cur.bn.t);
-  document.getElementById("mCar").innerHTML=esc(title)+(cur.year?" ("+esc(cur.year)+")":"");
-  document.getElementById("bookTotal").innerHTML=money(getPrice(cur))+" <small style='color:var(--muted)'>("+esc(cur.mode==="emi"?T("per_mo"):T("full_price"))+")</small>";
+  document.getElementById("mCar").textContent=title+(cur.pkg?" · "+cur.pkg:"")+(cur.grade?" · "+cur.grade:"");
+  document.getElementById("bookTotal").innerHTML=money(getPrice(cur));
 }
 function closeModal(){modal.classList.remove("open");modal.setAttribute("aria-hidden","true");document.body.classList.remove("lock");cur=null;if(lastBtn)lastBtn.focus()}
 document.getElementById("carGrid").addEventListener("click",function(e){
   var mb=e.target.closest("[data-mode]");
   if(mb){var p=mb.dataset.mode.split(":");cars[+p[0]].mode=p[1];renderCars();return}
   var b=e.target.closest("[data-book]");
-  if(b){cur=cars[+b.dataset.book];lastBtn=b;updateModalText();modal.classList.add("open");modal.setAttribute("aria-hidden","false");document.body.classList.add("lock");}
+  if(b){cur=cars[+b.dataset.book];lastBtn=b;updateModal();modal.classList.add("open");modal.setAttribute("aria-hidden","false");document.body.classList.add("lock");}
 });
 document.getElementById("mClose").addEventListener("click",closeModal);
 modal.addEventListener("click",function(e){if(e.target===modal)closeModal()});
 document.getElementById("bookGo").addEventListener("click",function(){
   var n=document.getElementById("bookName").value.trim();
   if(!n){document.getElementById("bookName").focus();return}
-  var msg="Assalamu Alaikum "+config.brand_name+",\nI would like to inquire about:\n\n"+
-    "Vehicle: "+(cur.en.t||cur.bn.t)+(cur.year?" ("+cur.year+")":"")+"\n"+
-    "Option: "+(cur.mode==="emi"?"EMI Estimate":"Cash Price")+" - BDT "+getPrice(cur).toLocaleString("en-IN")+"\n"+
+  var msg="Assalamu Alaikum "+config.brand_name+",\nI would like to inquire about this vehicle:\n\n"+
+    "Vehicle: "+(cur.en.t||cur.bn.t)+"\n"+
+    "Grade/Pkg: "+(cur.grade||"-")+" / "+(cur.pkg||"-")+"\n"+
+    "Location: "+(cur.loc||"-")+"\n"+
     "Name: "+n+"\n"+
     "Phone: "+document.getElementById("bookPhone").value.trim()+"\n"+
-    "Preferred date: "+(document.getElementById("bookDate").value||"Flexible")+"\n"+
+    "Address: "+document.getElementById("bookAddress").value.trim()+"\n"+
     "Note: "+(document.getElementById("bookNote").value.trim()||"-");
   window.open(waLink(msg),"_blank","noopener");
 });
 
-// Custom Form
+// Inquiry Form
 function buildInq(){
   var sel=document.getElementById("inqType");
-  return "Assalamu Alaikum "+config.brand_name+",\nCustom car request:\n\n"+
+  return "Assalamu Alaikum "+config.brand_name+",\nVehicle inquiry:\n\n"+
     "Name: "+document.getElementById("inqName").value.trim()+"\n"+
     "Phone: "+document.getElementById("inqPhone").value.trim()+"\n"+
     "Type: "+sel.options[sel.selectedIndex].text+"\n"+
     "Model: "+(document.getElementById("inqModel").value.trim()||"Any")+"\n"+
-    "Year: "+(document.getElementById("inqYear").value.trim()||"Any")+"\n"+
-    "Budget: "+(document.getElementById("inqBudget").value.trim()||"Flexible")+"\n"+
+    "Grade/Mileage: "+(document.getElementById("inqGrade").value.trim()||"Any")+"\n"+
+    "Visit date: "+(document.getElementById("inqDate").value||"Flexible")+"\n"+
     "Notes: "+(document.getElementById("inqNotes").value.trim()||"-");
 }
 document.getElementById("inqForm").addEventListener("submit",function(e){e.preventDefault();window.open(waLink(buildInq()),"_blank","noopener")});
-document.getElementById("mailBtn").addEventListener("click",function(){
-  if(!document.getElementById("inqForm").reportValidity())return;
-  location.href="mailto:"+config.email+"?subject="+encodeURIComponent("Car Inquiry - "+config.brand_name)+"&body="+encodeURIComponent(buildInq());
-});
+document.getElementById("fbMsgBtn").addEventListener("click",function(){window.open(config.facebook_url,"_blank","noopener")});
 
 // Mobile Nav
 var nav=document.getElementById("nav"),burger=document.getElementById("burger");
@@ -661,7 +750,7 @@ document.addEventListener("keydown",function(e){if(e.key==="Escape"){if(modal.cl
 
 // Google Sheets Loader (GViz + CSV fallback)
 function normKey(h,i){return String(h||"").trim().toLowerCase().replace(/\s+/g,"_")||("col_"+i)}
-function parseNum(v){var c=String(v||"").replace(/[^0-9.]/g,"");var p=parseFloat(c);return(!isNaN(p)&&p>0)?p:null}
+function parseNum(v){var c=String(v||"").replace(/[^0-9.]/g,"");var p=parseFloat(c);return(!isNaN(p)&&p>0)?p:0}
 function splitCsv(v){return v?String(v).split(",").map(function(s){return s.trim()}).filter(Boolean):[]}
 function parseCsv(txt){
   var rows=[],row=[],val="",q=false;
@@ -696,7 +785,7 @@ function fetchTab(name){
 }
 
 function loadSheet(){
-  if(!SHEET_ID||SHEET_ID==="YOUR_AUTOLINK_GOOGLE_SHEET_ID")return;
+  if(!SHEET_ID||SHEET_ID==="YOUR_AUTOLINK_SHEET_ID")return;
   Promise.all([
     fetchTab("Settings").catch(function(){return[]}),
     fetchTab("Cars").catch(function(){return[]}),
@@ -712,16 +801,14 @@ function loadSheet(){
       var act=String(r.active||"yes").trim().toLowerCase();
       return (r.title_en||r.title_bn)&&(act===""||act==="yes"||act==="true"||act==="1"||act==="active");
     }).map(function(r,i){
-      var cat=String(r.category||"suv").trim().toLowerCase();
-      if(cat.indexOf("sedan")!==-1)cat="sedan";
-      else if(cat.indexOf("hatch")!==-1)cat="hatchback";
-      else if(cat.indexOf("hybrid")!==-1)cat="hybrid";
-      else if(cat.indexOf("lux")!==-1)cat="luxury";
-      else cat="suv";
-      var pc=parseNum(r.price_cash),pe=parseNum(r.price_emi);
+      var cat=String(r.category||"hybrid").trim().toLowerCase();
+      if(cat.indexOf("suv")!==-1||cat.indexOf("cross")!==-1)cat="suv";
+      else if(cat.indexOf("sedan")!==-1||cat.indexOf("wagon")!==-1||cat.indexOf("fielder")!==-1)cat="sedan";
+      else cat="hybrid";
       return{
-        id:r.id||("car_"+(i+1)),c:cat,img:r.image||"",year:r.year||"",mileage:r.mileage||"",fuel:r.fuel||"",trans:r.transmission||"",
-        priceCash:pc,priceEmi:pe,mode:pc!=null?"cash":"emi",
+        id:r.id||("car_"+(i+1)),c:cat,img:r.image||"",year:r.year||"",mileage:r.mileage||"",
+        grade:r.grade||"",pkg:r.pkg||"",color:r.color||"",loc:r.location||"",
+        priceCash:parseNum(r.price_cash),priceEmi:parseNum(r.price_emi),mode:"cash",
         en:{t:r.title_en||"",x:r.desc_en||"",inc:splitCsv(r.specs_en)},
         bn:{t:r.title_bn||"",x:r.desc_bn||"",inc:splitCsv(r.specs_bn)}
       };
@@ -730,7 +817,7 @@ function loadSheet(){
     var parsedSvc=res[2].filter(function(r){return r.title_en||r.title_bn}).map(function(r){return{en:r.title_en||"",bn:r.title_bn||""}});
     if(parsedSvc.length)services=parsedSvc;
     var parsedGal=res[3].filter(function(r){return r.image}).map(function(r){return{img:r.image||"",en:r.caption_en||"",bn:r.caption_bn||""}});
-    if(parsedGal.length)gallery=parsedGal;
+    gallery=parsedGal; // stays empty when sheet Gallery tab is empty
     applyLang(lang,false);
   });
 }
