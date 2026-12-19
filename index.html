@@ -9,7 +9,7 @@
       --bg: #06101e;
       --surface: #0b192d;
       --surface-2: #11243e;
-      --border: rgba(255, 255, 255, 0.1);
+      --border: rgba(255, 255, 255, 0.11);
       --text: #f8fafc;
       --muted: #9fb0c7;
       --accent: #f59e0b;
@@ -24,11 +24,43 @@
     html { scroll-behavior: smooth; }
     body {
       margin: 0;
-      font-family: system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+      font-family: system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, "Noto Sans Bengali", sans-serif;
       background: var(--bg);
       color: var(--text);
-      line-height: 1.5;
+      line-height: 1.55;
     }
+
+    /* Smooth image reveal: no broken-image icon ever flashes */
+    .media-frame {
+      position: relative;
+      background: linear-gradient(135deg, #0b1a30 0%, #132846 100%);
+      overflow: hidden;
+    }
+    .media-frame::after {
+      content: "AUTO LINK";
+      position: absolute;
+      inset: 0;
+      display: grid;
+      place-items: center;
+      font-weight: 800;
+      letter-spacing: 0.12em;
+      font-size: 0.8rem;
+      color: rgba(248, 250, 252, 0.24);
+      pointer-events: none;
+      transition: opacity 0.25s ease;
+    }
+    .media-frame.loaded::after { opacity: 0; }
+    .media-frame img {
+      position: relative;
+      z-index: 1;
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      display: block;
+      opacity: 0;
+      transition: opacity 0.28s ease;
+    }
+    .media-frame.loaded img { opacity: 1; }
 
     /* Sticky Header */
     .topbar {
@@ -38,9 +70,9 @@
       display: flex;
       align-items: center;
       justify-content: space-between;
-      gap: 12px;
+      gap: 10px;
       padding: 10px 16px;
-      background: rgba(6, 16, 30, 0.92);
+      background: rgba(6, 16, 30, 0.94);
       backdrop-filter: blur(12px);
       border-bottom: 1px solid var(--border);
     }
@@ -53,18 +85,15 @@
       font-weight: 700;
       font-size: 1.05rem;
     }
-    .brand img {
+    .logo-frame {
       width: 42px;
       height: 42px;
       border-radius: 10px;
-      object-fit: cover;
-      background: #fff;
+      border: 1px solid var(--border);
+      flex: 0 0 42px;
     }
-    .nav-controls {
-      display: flex;
-      align-items: center;
-      gap: 8px;
-    }
+    .logo-frame::after { font-size: 0.55rem; letter-spacing: 0.04em; }
+    .nav-controls { display: flex; align-items: center; gap: 8px; position: relative; }
     .lang-switch {
       display: inline-flex;
       border: 1px solid var(--border);
@@ -77,14 +106,11 @@
       background: transparent;
       color: var(--muted);
       padding: 7px 11px;
-      font-weight: 600;
+      font-weight: 700;
       cursor: pointer;
     }
-    .lang-switch button.active {
-      background: var(--accent-2);
-      color: #fff;
-    }
-    .menu-btn {
+    .lang-switch button.active { background: var(--accent-2); color: #fff; }
+    .icon-btn {
       width: 40px;
       height: 40px;
       border-radius: 10px;
@@ -94,6 +120,36 @@
       font-size: 1.2rem;
       cursor: pointer;
     }
+
+    /* 3-Dot Action Menu */
+    .dots-menu {
+      position: absolute;
+      top: 48px;
+      right: 0;
+      width: 220px;
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      padding: 6px;
+      display: none;
+      flex-direction: column;
+      gap: 2px;
+      box-shadow: 0 16px 36px rgba(0, 0, 0, 0.45);
+      z-index: 70;
+    }
+    .dots-menu.open { display: flex; }
+    .dots-menu a, .dots-menu button {
+      all: unset;
+      padding: 10px 12px;
+      border-radius: 8px;
+      color: var(--text);
+      font-size: 0.92rem;
+      cursor: pointer;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+    }
+    .dots-menu a:hover, .dots-menu button:hover { background: var(--surface-2); }
 
     /* Drawer */
     .drawer-backdrop {
@@ -116,7 +172,7 @@
       padding: 20px;
       display: flex;
       flex-direction: column;
-      gap: 12px;
+      gap: 10px;
       transform: translateX(100%);
       transition: transform 0.22s ease;
     }
@@ -129,58 +185,20 @@
       background: var(--surface-2);
     }
 
-    /* Full-bleed Hero (NO card box/padding) */
-    .hero-banner-wrap {
+    /* Full-bleed Hero */
+    .hero-frame {
       width: 100%;
-      background: #040a12;
-      overflow: hidden;
+      aspect-ratio: 16 / 9;
+      max-height: 68vh;
     }
-    .hero-banner-img {
-      width: 100%;
-      height: auto;
-      max-height: 70vh;
-      object-fit: cover;
-      display: block;
-    }
+    .wrap { max-width: 1140px; margin: 0 auto; padding: 0 16px; }
 
-    .wrap {
-      max-width: 1140px;
-      margin: 0 auto;
-      padding: 0 16px;
-    }
-
-    /* Hero Copy */
-    .hero-copy {
-      padding: 26px 0 20px;
-      border-bottom: 1px solid var(--border);
-    }
-    .hero-copy h1 {
-      margin: 0 0 8px;
-      font-size: clamp(1.9rem, 5vw, 3rem);
-      line-height: 1.1;
-    }
-    .tagline {
-      color: var(--accent);
-      font-weight: 700;
-      font-size: 1.1rem;
-      margin: 0 0 8px;
-    }
-    .badge-line {
-      color: var(--muted);
-      font-weight: 600;
-      margin: 0 0 12px;
-    }
-    .mission {
-      margin: 0 0 18px;
-      color: #dbe6f5;
-      max-width: 72ch;
-    }
-    .cta-row {
-      display: flex;
-      flex-wrap: wrap;
-      gap: 10px;
-      margin-bottom: 18px;
-    }
+    .hero-copy { padding: 26px 0 20px; border-bottom: 1px solid var(--border); }
+    .hero-copy h1 { margin: 0 0 8px; font-size: clamp(1.9rem, 5vw, 3rem); line-height: 1.1; }
+    .tagline { color: var(--accent); font-weight: 700; font-size: 1.1rem; margin: 0 0 8px; }
+    .badge-line { color: var(--muted); font-weight: 600; margin: 0 0 12px; }
+    .mission { margin: 0 0 18px; color: #dbe6f5; max-width: 72ch; }
+    .cta-row { display: flex; flex-wrap: wrap; gap: 10px; margin-bottom: 18px; }
     .btn {
       display: inline-flex;
       align-items: center;
@@ -193,29 +211,11 @@
       border: 1px solid var(--border);
       cursor: pointer;
     }
-    .btn-primary {
-      background: var(--accent);
-      color: #09111d;
-      border-color: transparent;
-    }
-    .btn-secondary {
-      background: var(--surface);
-      color: var(--text);
-    }
+    .btn-primary { background: var(--accent); color: #09111d; border-color: transparent; }
+    .btn-secondary { background: var(--surface); color: var(--text); }
 
-    /* Stats & Live Status */
-    .status-strip {
-      display: flex;
-      flex-wrap: wrap;
-      align-items: center;
-      gap: 14px;
-    }
-    .stat-box {
-      background: var(--surface);
-      border: 1px solid var(--border);
-      border-radius: 12px;
-      padding: 10px 14px;
-    }
+    .status-strip { display: flex; flex-wrap: wrap; align-items: center; gap: 12px; }
+    .stat-box { background: var(--surface); border: 1px solid var(--border); border-radius: 12px; padding: 10px 14px; }
     .stat-num { font-weight: 800; font-size: 1.1rem; }
     .status-pill {
       padding: 8px 14px;
@@ -227,18 +227,10 @@
     }
     .status-pill.is-open { background: var(--open); }
 
-    /* Sections */
     section.block { padding: 34px 0; border-bottom: 1px solid var(--border); }
     .section-title { margin: 0 0 14px; font-size: 1.5rem; }
-    .section-sub { margin: -8px 0 18px; color: var(--muted); }
 
-    /* Filters */
-    .filters {
-      display: flex;
-      flex-wrap: wrap;
-      gap: 8px;
-      margin-bottom: 18px;
-    }
+    .filters { display: flex; flex-wrap: wrap; gap: 8px; margin-bottom: 18px; }
     .chip {
       border: 1px solid var(--border);
       background: var(--surface);
@@ -248,18 +240,9 @@
       font-weight: 600;
       cursor: pointer;
     }
-    .chip.active {
-      background: var(--accent-2);
-      border-color: transparent;
-      color: #fff;
-    }
+    .chip.active { background: var(--accent-2); border-color: transparent; color: #fff; }
 
-    /* Cars */
-    .cars-grid {
-      display: grid;
-      grid-template-columns: repeat(auto-fit, minmax(310px, 1fr));
-      gap: 18px;
-    }
+    .cars-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(310px, 1fr)); gap: 18px; }
     .car-card {
       background: var(--surface);
       border: 1px solid var(--border);
@@ -268,10 +251,7 @@
       display: flex;
       flex-direction: column;
     }
-    .carousel {
-      position: relative;
-      background: #040911;
-    }
+    .carousel { position: relative; }
     .slides {
       display: flex;
       overflow-x: auto;
@@ -280,192 +260,67 @@
       scrollbar-width: none;
     }
     .slides::-webkit-scrollbar { display: none; }
-    .slide {
-      flex: 0 0 100%;
-      width: 100%;
-      aspect-ratio: 16 / 10;
-      scroll-snap-align: start;
-      position: relative;
-      background: #050c16;
-    }
-    .slide img {
-      width: 100%;
-      height: 100%;
-      object-fit: cover;
-      display: block;
-    }
+    .slide { flex: 0 0 100%; width: 100%; aspect-ratio: 16 / 10; scroll-snap-align: start; }
     .tag-pill {
-      position: absolute;
-      top: 10px;
-      left: 10px;
-      background: #fff;
-      color: #0b192d;
-      font-weight: 700;
-      font-size: 0.8rem;
-      padding: 4px 10px;
-      border-radius: 999px;
-      z-index: 2;
+      position: absolute; top: 10px; left: 10px; z-index: 3;
+      background: #fff; color: #0b192d; font-weight: 700; font-size: 0.8rem;
+      padding: 4px 10px; border-radius: 999px;
     }
     .counter-pill {
-      position: absolute;
-      top: 10px;
-      right: 10px;
-      background: rgba(6, 16, 30, 0.78);
-      color: #fff;
-      font-weight: 700;
-      font-size: 0.8rem;
-      padding: 4px 10px;
-      border-radius: 999px;
-      z-index: 2;
+      position: absolute; top: 10px; right: 10px; z-index: 3;
+      background: rgba(6, 16, 30, 0.78); color: #fff; font-weight: 700; font-size: 0.8rem;
+      padding: 4px 10px; border-radius: 999px;
     }
     .nav-arrow {
-      position: absolute;
-      top: 50%;
-      transform: translateY(-50%);
-      width: 36px;
-      height: 36px;
-      border-radius: 999px;
-      border: 0;
-      background: rgba(14, 165, 233, 0.9);
-      color: #fff;
-      font-size: 1.2rem;
-      cursor: pointer;
-      z-index: 3;
+      position: absolute; top: 50%; transform: translateY(-50%); z-index: 4;
+      width: 36px; height: 36px; border-radius: 999px; border: 0;
+      background: rgba(14, 165, 233, 0.92); color: #fff; font-size: 1.2rem; cursor: pointer;
     }
     .nav-arrow.prev { left: 10px; }
     .nav-arrow.next { right: 10px; }
-    .dots {
-      display: flex;
-      justify-content: center;
-      gap: 6px;
-      padding: 8px;
-      background: var(--surface-2);
-    }
-    .dot {
-      width: 8px;
-      height: 8px;
-      border-radius: 999px;
-      background: rgba(255, 255, 255, 0.28);
-      border: 0;
-      padding: 0;
-      cursor: pointer;
-    }
+    .dots { display: flex; justify-content: center; gap: 6px; padding: 8px; background: var(--surface-2); }
+    .dot { width: 8px; height: 8px; border-radius: 999px; background: rgba(255,255,255,0.28); border: 0; padding: 0; cursor: pointer; }
     .dot.active { width: 20px; background: var(--accent); }
 
-    .car-body {
-      padding: 16px;
-      display: flex;
-      flex-direction: column;
-      gap: 10px;
-      flex: 1;
-    }
+    .car-body { padding: 16px; display: flex; flex-direction: column; gap: 10px; flex: 1; }
     .car-title { margin: 0; font-size: 1.2rem; }
     .car-desc { margin: 0; color: var(--muted); font-size: 0.95rem; }
-    .specs-meta { font-size: 0.9rem; color: #cbd5e1; }
-    .spec-badges {
-      display: flex;
-      flex-wrap: wrap;
-      gap: 6px;
-    }
-    .spec-badge {
-      background: var(--surface-2);
-      border: 1px solid var(--border);
-      padding: 4px 10px;
-      border-radius: 8px;
-      font-size: 0.82rem;
-    }
-    .price-row {
-      margin-top: auto;
-      padding-top: 8px;
-      display: flex;
-      align-items: center;
-      justify-content: space-between;
-      gap: 10px;
-    }
-    .price-main { font-weight: 800; font-size: 1.1rem; }
-    .price-sub { color: var(--muted); font-size: 0.85rem; }
+    .spec-badges { display: flex; flex-wrap: wrap; gap: 6px; }
+    .spec-badge { background: var(--surface-2); border: 1px solid var(--border); padding: 4px 10px; border-radius: 8px; font-size: 0.82rem; }
+    .price-main { font-weight: 800; font-size: 1.1rem; margin-top: auto; }
     .inquire-btn {
-      display: block;
-      width: 100%;
-      text-align: center;
-      text-decoration: none;
-      background: var(--accent);
-      color: #09111d;
-      font-weight: 800;
-      padding: 12px;
-      border-radius: 12px;
-      margin-top: 6px;
+      display: block; width: 100%; text-align: center; text-decoration: none;
+      background: var(--accent); color: #09111d; font-weight: 800;
+      padding: 12px; border-radius: 12px;
     }
 
-    /* Services & Why Auto Link */
-    .grid-3 {
-      display: grid;
-      grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
-      gap: 14px;
-    }
-    .card {
-      background: var(--surface);
-      border: 1px solid var(--border);
-      border-radius: var(--radius);
-      padding: 18px;
-    }
+    .grid-3 { display: grid; grid-template-columns: repeat(auto-fit, minmax(250px, 1fr)); gap: 14px; }
+    .card { background: var(--surface); border: 1px solid var(--border); border-radius: var(--radius); padding: 18px; }
     .card h3 { margin: 0 0 6px; font-size: 1.08rem; }
     .card p { margin: 0; color: var(--muted); font-size: 0.94rem; }
 
-    /* Gallery (Strictly 5 images from Gallery tab) */
-    .gallery-grid {
-      display: grid;
-      grid-template-columns: repeat(auto-fit, minmax(210px, 1fr));
-      gap: 12px;
-    }
-    .gallery-item {
-      border-radius: 12px;
-      overflow: hidden;
-      border: 1px solid var(--border);
-      background: var(--surface);
-      aspect-ratio: 4 / 3;
-    }
-    .gallery-item img {
-      width: 100%;
-      height: 100%;
-      object-fit: cover;
-      display: block;
-    }
+    .gallery-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(210px, 1fr)); gap: 12px; }
+    .gallery-item { border-radius: 12px; border: 1px solid var(--border); aspect-ratio: 4 / 3; }
 
-    /* Hours & Footer */
-    .hours-list {
-      display: grid;
-      grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
-      gap: 8px;
-    }
-    .hour-row {
-      display: flex;
-      justify-content: space-between;
-      background: var(--surface);
-      border: 1px solid var(--border);
-      border-radius: 10px;
-      padding: 10px 12px;
-      font-size: 0.92rem;
-    }
-    footer {
-      padding: 28px 0 60px;
-      color: var(--muted);
-      font-size: 0.92rem;
+    .contact-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(280px, 1fr)); gap: 16px; }
+    .contact-links { display: flex; flex-direction: column; gap: 10px; margin-top: 12px; }
+    .contact-links a { color: var(--text); text-decoration: none; background: var(--surface-2); padding: 12px 14px; border-radius: 10px; border: 1px solid var(--border); }
+    .map-box { border-radius: 14px; overflow: hidden; border: 1px solid var(--border); min-height: 260px; background: var(--surface); }
+    .map-box iframe { width: 100%; height: 100%; min-height: 260px; border: 0; display: block; }
+
+    .hours-list { display: grid; grid-template-columns: repeat(auto-fit, minmax(200px, 1fr)); gap: 8px; }
+    .hour-row { display: flex; justify-content: space-between; background: var(--surface); border: 1px solid var(--border); border-radius: 10px; padding: 10px 12px; font-size: 0.92rem; }
+
+    footer { padding: 28px 0 70px; color: var(--muted); font-size: 0.92rem; }
+    .toast {
+      position: fixed; left: 50%; bottom: 86px; transform: translateX(-50%);
+      background: #0f172a; color: #fff; border: 1px solid var(--border);
+      padding: 10px 16px; border-radius: 999px; font-size: 0.9rem; z-index: 120; display: none;
     }
     .fab-wa {
-      position: fixed;
-      right: 18px;
-      bottom: 18px;
-      z-index: 60;
-      width: 56px;
-      height: 56px;
-      border-radius: 999px;
-      background: var(--whatsapp);
-      color: #fff;
-      display: grid;
-      place-items: center;
-      text-decoration: none;
-      font-size: 1.5rem;
+      position: fixed; right: 18px; bottom: 18px; z-index: 60;
+      width: 56px; height: 56px; border-radius: 999px; background: var(--whatsapp);
+      color: #fff; display: grid; place-items: center; text-decoration: none; font-size: 1.5rem;
       box-shadow: 0 10px 26px rgba(0, 0, 0, 0.4);
     }
   </style>
@@ -473,7 +328,7 @@
 <body>
   <header class="topbar">
     <a class="brand" href="#top">
-      <img id="brandLogo" alt="Auto Link Logo" />
+      <span class="media-frame logo-frame" id="logoFrame"><img id="brandLogo" alt="Auto Link" /></span>
       <span id="brandName">Auto Link</span>
     </a>
     <div class="nav-controls">
@@ -481,7 +336,16 @@
         <button id="btnEn" class="active" type="button">EN</button>
         <button id="btnBn" type="button">বাংলা</button>
       </div>
-      <button id="menuOpen" class="menu-btn" type="button" aria-label="Menu">☰</button>
+      <button id="dotsBtn" class="icon-btn" type="button" aria-label="More options" aria-expanded="false">⋮</button>
+      <button id="menuOpen" class="icon-btn" type="button" aria-label="Menu">☰</button>
+
+      <div id="dotsMenu" class="dots-menu" role="menu">
+        <a id="dotCall" href="tel:+8801700000000">Call Showroom</a>
+        <a id="dotWa" target="_blank" rel="noopener">WhatsApp Chat</a>
+        <a id="dotMaps" href="#contact">Google Maps</a>
+        <button id="dotCopyAddr" type="button">Copy Address</button>
+        <button id="dotShare" type="button">Share Page</button>
+      </div>
     </div>
   </header>
 
@@ -489,17 +353,18 @@
   <aside id="drawer" class="drawer" aria-label="Navigation">
     <div style="display:flex;justify-content:space-between;align-items:center;">
       <strong>Auto Link</strong>
-      <button id="menuClose" class="menu-btn" type="button" aria-label="Close">✕</button>
+      <button id="menuClose" class="icon-btn" type="button" aria-label="Close">✕</button>
     </div>
-    <a href="#inventory" data-close>Ready Stock</a>
-    <a href="#why-autolink" data-close>Why Auto Link</a>
-    <a href="#services" data-close>Services</a>
-    <a href="#gallery" data-close>Showroom &amp; Arrivals</a>
-    <a href="#hours" data-close>Showroom Hours</a>
+    <a href="#inventory" data-nav="inventory" data-close>Ready Stock</a>
+    <a href="#why-autolink" data-nav="why" data-close>Why Auto Link</a>
+    <a href="#services" data-nav="services" data-close>Services</a>
+    <a href="#gallery" data-nav="gallery" data-close>Showroom &amp; Arrivals</a>
+    <a href="#contact" data-nav="contact" data-close>Contact &amp; Maps</a>
+    <a href="#hours" data-nav="hours" data-close>Showroom Hours</a>
   </aside>
 
-  <div id="top" class="hero-banner-wrap">
-    <img id="heroBanner" class="hero-banner-img" alt="Auto Link Showroom Banner" />
+  <div id="top" class="media-frame hero-frame">
+    <img id="heroBanner" alt="Auto Link Showroom Banner" />
   </div>
 
   <main class="wrap">
@@ -507,9 +372,7 @@
       <h1 id="heroTitle">Auto Link</h1>
       <p id="heroTagline" class="tagline">Drive your great deal.</p>
       <p id="safeBadge" class="badge-line">Automotive Wholesaler · 98% Recommend (49 reviews)</p>
-      <p id="missionText" class="mission">
-        AUTO LINK is the importer &amp; whole seller of japanese reconditioned vehicles. We provide genuine auction sheet with real mileage &amp; real auction grading.
-      </p>
+      <p id="missionText" class="mission"></p>
       <div class="cta-row">
         <a id="ctaStock" class="btn btn-primary" href="#inventory">View ready stock</a>
         <a id="ctaChat" class="btn btn-secondary" target="_blank" rel="noopener">Chat on WhatsApp</a>
@@ -517,10 +380,10 @@
       <div class="status-strip">
         <div class="stat-box">
           <div class="stat-num">60K</div>
-          <div class="price-sub">Followers</div>
+          <div id="followersLabel" style="color:var(--muted);font-size:0.82rem;">Followers</div>
         </div>
         <span id="openStatus" class="status-pill">Closed now</span>
-        <span id="addressText" class="price-sub">Nadda, Baridhara, Dhaka</span>
+        <span id="addressText" style="color:var(--muted);font-size:0.92rem;">Nadda, Baridhara, Dhaka</span>
       </div>
     </section>
 
@@ -532,30 +395,36 @@
 
     <section id="why-autolink" class="block">
       <h2 id="whyTitle" class="section-title">Why Auto Link</h2>
-      <div class="grid-3">
-        <div class="card">
-          <h3>Genuine Auction Sheets</h3>
-          <p>Verified Japanese auction grading and real odometer records—zero guesswork before purchase.</p>
-        </div>
-        <div class="card">
-          <h3>Direct Importer Pricing</h3>
-          <p>Wholesale JDM sourcing with transparent ready-stock availability in Dhaka &amp; Chattogram.</p>
-        </div>
-        <div class="card">
-          <h3>End-to-End Support</h3>
-          <p>From BRTA paperwork and hybrid checks to nationwide delivery and trade-in evaluation.</p>
-        </div>
-      </div>
+      <div id="whyGrid" class="grid-3"></div>
     </section>
 
     <section id="services" class="block">
-      <h2 id="servicesTitle" class="section-title">With genuine auction sheets, real grading, and wholesale pricing, we provide:</h2>
+      <h2 id="servicesTitle" class="section-title">Services</h2>
       <div id="servicesGrid" class="grid-3"></div>
     </section>
 
     <section id="gallery" class="block">
       <h2 id="galleryTitle" class="section-title">Showroom &amp; arrivals</h2>
       <div id="galleryGrid" class="gallery-grid"></div>
+    </section>
+
+    <section id="contact" class="block">
+      <h2 id="contactTitle" class="section-title">Contact &amp; Location</h2>
+      <div class="contact-grid">
+        <div class="card">
+          <h3 id="contactHeading">Auto Link Showroom</h3>
+          <p id="contactAddress">Nadda, Baridhara, Dhaka</p>
+          <div class="contact-links">
+            <a id="contactPhone" href="#">📞 Call</a>
+            <a id="contactWa" target="_blank" rel="noopener">💬 WhatsApp</a>
+            <a id="contactFb" target="_blank" rel="noopener">📘 Facebook Page</a>
+            <a id="contactMapLink" target="_blank" rel="noopener">📍 Open in Google Maps</a>
+          </div>
+        </div>
+        <div class="map-box">
+          <iframe id="mapFrame" loading="lazy" referrerpolicy="no-referrer-when-downgrade" title="Auto Link Location Map"></iframe>
+        </div>
+      </div>
     </section>
 
     <section id="hours" class="block">
@@ -565,116 +434,120 @@
   </main>
 
   <footer class="wrap">
-    <p id="footerAbout">Importer &amp; wholesale seller of Japanese reconditioned vehicles. Specializes in in-store pickup.</p>
+    <p id="footerAbout"></p>
     <p id="footerContact"></p>
   </footer>
 
+  <div id="toast" class="toast"></div>
   <a id="fabWa" class="fab-wa" target="_blank" rel="noopener" aria-label="WhatsApp">💬</a>
 
   <script>
     const SHEET_ID = "1A1tTOHZyNXezi2MXFpVQd2Ddn68p4BcNZVC2tDzDLd0";
     const RAW_BASE = "https://raw.githubusercontent.com/JESUN08/autolink/main/";
-    const FALLBACK_IMG = RAW_BASE + "FB_IMG_1797340819577.jpg";
+    const FALLBACK_LOGO = RAW_BASE + "FB_IMG_1797340819577.jpg";
 
-    const state = {
-      lang: "en",
-      settings: {},
-      cars: [],
-      services: [],
-      gallery: [],
-      activeFilter: "all"
+    const I18N = {
+      en: {
+        nav: { inventory: "Ready Stock", why: "Why Auto Link", services: "Services", gallery: "Showroom & Arrivals", contact: "Contact & Maps", hours: "Showroom Hours" },
+        dots: { call: "Call Showroom", wa: "WhatsApp Chat", maps: "Google Maps", copy: "Copy Address", share: "Share Page" },
+        followers: "Followers",
+        whyTitle: "Why Auto Link",
+        why: [
+          ["Genuine Auction Sheets", "Verified Japanese auction grading and real odometer records—zero guesswork."],
+          ["Direct Importer Pricing", "Wholesale JDM sourcing with ready-stock vehicles in Dhaka & Chattogram."],
+          ["End-to-End Support", "BRTA registration, hybrid battery checks, covered delivery, and trade-ins."]
+        ],
+        contactTitle: "Contact & Location",
+        openMaps: "Open in Google Maps",
+        fbPage: "Facebook Page",
+        allStock: "All Stock",
+        askPrice: "Ask for price",
+        inquire: "Inquire",
+        copied: "Address copied",
+        shared: "Link copied"
+      },
+      bn: {
+        nav: { inventory: "রেডি স্টক", why: "কেন অটো লিংক", services: "সার্ভিসসমূহ", gallery: "শোরুম ও নতুন আগমন", contact: "যোগাযোগ ও ম্যাপ", hours: "শোরুমের সময়সূচি" },
+        dots: { call: "কল করুন", wa: "হোয়াটসঅ্যাপ চ্যাট", maps: "গুগল ম্যাপ", copy: "ঠিকানা কপি করুন", share: "পেজ শেয়ার করুন" },
+        followers: "ফলোয়ার",
+        whyTitle: "কেন Auto Link?",
+        why: [
+          ["জেনুইন অকশন শিট", "যাচাইকৃত জাপানিজ অকশন গ্রেডিং ও আসল মাইলেজ রিপোর্ট।"],
+          ["সরাসরি ইমপোর্টার মূল্য", "ঢাকা ও চট্টগ্রামে রেডি স্টকসহ হোলসেল জেডিএম গাড়ির নিশ্চয়তা।"],
+          ["সম্পূর্ণ সহায়তা", "বিআরটিএ রেজিস্ট্রেশন, হাইব্রিড চেক, কভার্ড ডেলিভারি ও এক্সচেঞ্জ।"]
+        ],
+        contactTitle: "যোগাযোগ ও অবস্থান",
+        openMaps: "গুগল ম্যাপে দেখুন",
+        fbPage: "ফেসবুক পেজ",
+        allStock: "সব গাড়ি",
+        askPrice: "মূল্যের জন্য জিজ্ঞাসা করুন",
+        inquire: "ইনকোয়ারি করুন",
+        copied: "ঠিকানা কপি হয়েছে",
+        shared: "লিংক কপি হয়েছে"
+      }
     };
 
-    const assetUrl = (filename) => {
-      const clean = String(filename || "").trim();
-      if (!clean) return "";
-      if (/^https?:\/\//i.test(clean)) return clean;
-      return RAW_BASE + encodeURIComponent(clean);
+    const state = { lang: "en", settings: {}, cars: [], services: [], gallery: [], activeFilter: "all" };
+
+    const assetUrl = (file) => {
+      const f = String(file || "").trim();
+      if (!f) return "";
+      return /^https?:\/\//i.test(f) ? f : RAW_BASE + encodeURIComponent(f);
     };
+
+    function bindSafeImage(frameEl, imgEl, primaryUrl, fallbackUrl = "", hideOnFail = false) {
+      if (!imgEl || !primaryUrl) return;
+      let retried = false;
+      const done = () => frameEl.classList.add("loaded");
+      const onErr = () => {
+        if (!retried) {
+          retried = true;
+          imgEl.src = primaryUrl + (primaryUrl.includes("?") ? "&" : "?") + "t=" + Date.now();
+        } else if (fallbackUrl && imgEl.src !== fallbackUrl) {
+          imgEl.src = fallbackUrl;
+        } else if (hideOnFail) {
+          frameEl.style.display = "none";
+        } else {
+          done();
+        }
+      };
+      imgEl.addEventListener("load", done, { once: true });
+      imgEl.addEventListener("error", onErr);
+      imgEl.src = primaryUrl;
+      if (imgEl.complete && imgEl.naturalWidth > 0) done();
+    }
+
+    function showToast(msg) {
+      const el = document.getElementById("toast");
+      el.textContent = msg;
+      el.style.display = "block";
+      clearTimeout(showToast._t);
+      showToast._t = setTimeout(() => { el.style.display = "none"; }, 2200);
+    }
 
     function gvizTab(sheetName) {
       return new Promise((resolve, reject) => {
         const cb = `gviz_${sheetName}_${Date.now()}_${Math.random().toString(36).slice(2, 7)}`;
-        const script = document.createElement("script");
+        const s = document.createElement("script");
         window[cb] = (payload) => {
-          delete window[cb];
-          script.remove();
+          delete window[cb]; s.remove();
           const cols = (payload.table?.cols || []).map((c) => (c.label || c.id || "").trim().toLowerCase());
           const rows = (payload.table?.rows || []).map((r) => {
-            const row = {};
-            cols.forEach((k, i) => { row[k] = r.c?.[i]?.v ?? ""; });
-            return row;
+            const obj = {};
+            cols.forEach((k, i) => { obj[k] = r.c?.[i]?.v ?? ""; });
+            return obj;
           });
           resolve(rows);
         };
-        script.onerror = () => {
-          delete window[cb];
-          script.remove();
-          reject(new Error(`Failed to load ${sheetName}`));
-        };
-        script.src = `https://docs.google.com/spreadsheets/d/${SHEET_ID}/gviz/tq?sheet=${encodeURIComponent(sheetName)}&tqx=responseHandler:${cb}`;
-        document.body.appendChild(script);
+        s.onerror = () => { delete window[cb]; s.remove(); reject(new Error(sheetName)); };
+        s.src = `https://docs.google.com/spreadsheets/d/${SHEET_ID}/gviz/tq?sheet=${encodeURIComponent(sheetName)}&tqx=responseHandler:${cb}`;
+        document.body.appendChild(s);
       });
     }
 
-    function t(keyEn, keyBn, fallbackEn = "") {
+    function t(keyEn, keyBn, fallback = "") {
       const s = state.settings;
-      if (state.lang === "bn") return s[keyBn] || s[keyEn] || fallbackEn;
-      return s[keyEn] || s[keyBn] || fallbackEn;
-    }
-
-    function getDhakaNow() {
-      const parts = new Intl.DateTimeFormat("en-US", {
-        timeZone: "Asia/Dhaka",
-        weekday: "short",
-        hour: "2-digit",
-        minute: "2-digit",
-        hour12: false
-      }).formatToParts(new Date());
-      const map = Object.fromEntries(parts.map((p) => [p.type, p.value]));
-      const [h, m] = [Number(map.hour || 0), Number(map.minute || 0)];
-      return { weekday: (map.weekday || "").toLowerCase(), minutes: h * 60 + m };
-    }
-
-    function parseSchedule() {
-      const days = [
-        ["sat", "Saturday", "শনিবার"],
-        ["sun", "Sunday", "রবিবার"],
-        ["mon", "Monday", "সোমবার"],
-        ["tue", "Tuesday", "মঙ্গলবার"],
-        ["wed", "Wednesday", "বুধবার"],
-        ["thu", "Thursday", "বৃহস্পতিবার"],
-        ["fri", "Friday", "শুক্রবার"]
-      ];
-      return days.map(([code, en, bn]) => {
-        const raw = String(state.settings[`hours_${code}`] || state.settings[code] || "10:00-20:00").trim();
-        return { code, en, bn, raw };
-      });
-    }
-
-    function renderHoursAndStatus() {
-      const schedule = parseSchedule();
-      const now = getDhakaNow();
-      const todayRow = schedule.find((d) => d.code.startsWith(now.weekday)) || schedule[0];
-      let isOpen = false;
-      const match = /^(\d{1,2}):(\d{2})\s*-\s*(\d{1,2}):(\d{2})$/.exec(todayRow.raw);
-      if (match) {
-        const start = Number(match[1]) * 60 + Number(match[2]);
-        const end = Number(match[3]) * 60 + Number(match[4]);
-        isOpen = now.minutes >= start && now.minutes <= end;
-      }
-
-      const pill = document.getElementById("openStatus");
-      pill.textContent = isOpen ? t("open_label_en", "open_label_bn", "Open now") : t("closed_label_en", "closed_label_bn", "Closed now");
-      pill.classList.toggle("is-open", isOpen);
-
-      const listEl = document.getElementById("hoursList");
-      listEl.innerHTML = schedule.map((d) => `
-        <div class="hour-row">
-          <span>${state.lang === "bn" ? d.bn : d.en}</span>
-          <strong>${d.raw}</strong>
-        </div>
-      `).join("");
+      return state.lang === "bn" ? (s[keyBn] || s[keyEn] || fallback) : (s[keyEn] || s[keyBn] || fallback);
     }
 
     function waLink(text) {
@@ -682,53 +555,108 @@
       return `https://wa.me/${phone}?text=${encodeURIComponent(text)}`;
     }
 
+    function getDhakaNow() {
+      const parts = new Intl.DateTimeFormat("en-US", {
+        timeZone: "Asia/Dhaka", weekday: "short", hour: "2-digit", minute: "2-digit", hour12: false
+      }).formatToParts(new Date());
+      const map = Object.fromEntries(parts.map((p) => [p.type, p.value]));
+      return { weekday: (map.weekday || "").toLowerCase(), minutes: Number(map.hour || 0) * 60 + Number(map.minute || 0) };
+    }
+
+    function renderHoursAndStatus() {
+      const days = [
+        ["sat", "Saturday", "শনিবার"], ["sun", "Sunday", "রবিবার"], ["mon", "Monday", "সোমবার"],
+        ["tue", "Tuesday", "মঙ্গলবার"], ["wed", "Wednesday", "বুধবার"], ["thu", "Thursday", "বৃহস্পতিবার"],
+        ["fri", "Friday", "শুক্রবার"]
+      ].map(([code, en, bn]) => ({ code, en, bn, raw: String(state.settings[`hours_${code}`] || state.settings[code] || "10:00-20:00").trim() }));
+
+      const now = getDhakaNow();
+      const today = days.find((d) => d.code.startsWith(now.weekday)) || days[0];
+      const m = /^(\d{1,2}):(\d{2})\s*-\s*(\d{1,2}):(\d{2})$/.exec(today.raw);
+      const isOpen = m ? (now.minutes >= Number(m[1]) * 60 + Number(m[2]) && now.minutes <= Number(m[3]) * 60 + Number(m[4])) : false;
+
+      const pill = document.getElementById("openStatus");
+      pill.textContent = isOpen ? t("open_label_en", "open_label_bn", "Open now") : t("closed_label_en", "closed_label_bn", "Closed now");
+      pill.classList.toggle("is-open", isOpen);
+
+      document.getElementById("hoursList").innerHTML = days.map((d) => `
+        <div class="hour-row"><span>${state.lang === "bn" ? d.bn : d.en}</span><strong>${d.raw}</strong></div>
+      `).join("");
+    }
+
     function renderSettings() {
       const s = state.settings;
-      const logoFile = s.logo || s.brand_logo || "FB_IMG_1797340819577.jpg";
-      const heroFile = s.hero_banner || s.hero_image || "Screenshot_20261215_192014_Facebook.jpg";
+      const dict = I18N[state.lang];
+      document.documentElement.lang = state.lang;
 
-      const logoEl = document.getElementById("brandLogo");
-      logoEl.src = assetUrl(logoFile);
-      logoEl.onerror = () => { logoEl.src = FALLBACK_IMG; };
+      bindSafeImage(document.getElementById("logoFrame"), document.getElementById("brandLogo"), assetUrl(s.logo || s.brand_logo || "FB_IMG_1797340819577.jpg"), FALLBACK_LOGO);
+      bindSafeImage(document.querySelector(".hero-frame"), document.getElementById("heroBanner"), assetUrl(s.hero_banner || s.hero_image || "Screenshot_20261215_192014_Facebook.jpg"), "", true);
 
-      const heroEl = document.getElementById("heroBanner");
-      heroEl.src = assetUrl(heroFile);
-      heroEl.onerror = () => { heroEl.style.display = "none"; };
-
-      document.getElementById("brandName").textContent = s.brand_name || "Auto Link";
-      document.getElementById("heroTitle").textContent = s.brand_name || "Auto Link";
+      const brandName = s.brand_name || "Auto Link";
+      document.getElementById("brandName").textContent = brandName;
+      document.getElementById("heroTitle").textContent = brandName;
       document.getElementById("heroTagline").textContent = t("tagline_en", "tagline_bn", "Drive your great deal.");
       document.getElementById("safeBadge").textContent = t("safe_badge_en", "safe_badge_bn", "Automotive Wholesaler · 98% Recommend (49 reviews)");
       document.getElementById("missionText").textContent = t("mission_en", "mission_bn", "AUTO LINK is the importer & whole seller of japanese reconditioned vehicles.");
       document.getElementById("ctaStock").textContent = t("cta_stock_en", "cta_stock_bn", "View ready stock");
       document.getElementById("ctaChat").textContent = t("cta_chat_en", "cta_chat_bn", "Chat on WhatsApp");
-      document.getElementById("ctaChat").href = waLink("Assalamu Alaikum Auto Link, I would like to inquire about ready stock.");
+      document.getElementById("ctaChat").href = waLink("Assalamu Alaikum Auto Link");
       document.getElementById("fabWa").href = waLink("Assalamu Alaikum Auto Link");
+      document.getElementById("followersLabel").textContent = dict.followers;
+
       document.getElementById("inventoryTitle").textContent = t("inventory_title_en", "inventory_title_bn", "Choose your vehicle");
+      document.getElementById("whyTitle").textContent = dict.whyTitle;
+      document.getElementById("whyGrid").innerHTML = dict.why.map(([h, p]) => `<div class="card"><h3>${h}</h3><p>${p}</p></div>`).join("");
       document.getElementById("servicesTitle").textContent = t("services_title_en", "services_title_bn", "Services");
       document.getElementById("galleryTitle").textContent = t("gallery_title_en", "gallery_title_bn", "Showroom & arrivals");
-      document.getElementById("footerAbout").textContent = t("footer_about_en", "footer_about_bn", "Importer & wholesale seller of Japanese reconditioned vehicles.");
-      document.getElementById("addressText").textContent = s.address || "Nadda, Baridhara, Dhaka";
-      document.getElementById("footerContact").textContent = [s.address, s.phone, s.email].filter(Boolean).join(" · ");
+      document.getElementById("hoursTitle").textContent = t("hours_title_en", "hours_title_bn", "Showroom Hours (Asia/Dhaka)");
+      document.getElementById("contactTitle").textContent = dict.contactTitle;
 
+      const addr = s.address || "Nadda, Baridhara, Dhaka";
+      const phone = s.phone || "+8801700000000";
+      const mapsUrl = s.maps_url || s.google_maps || `https://www.google.com/maps/search/?api=1&query=${encodeURIComponent(addr)}`;
+      document.getElementById("addressText").textContent = addr;
+      document.getElementById("contactAddress").textContent = addr;
+      document.getElementById("contactPhone").href = `tel:${phone.replace(/[^+\d]/g, "")}`;
+      document.getElementById("contactPhone").textContent = `📞 ${phone}`;
+      document.getElementById("contactWa").href = waLink("Assalamu Alaikum Auto Link");
+      document.getElementById("contactFb").href = s.facebook || "https://facebook.com";
+      document.getElementById("contactFb").textContent = `📘 ${dict.fbPage}`;
+      document.getElementById("contactMapLink").href = mapsUrl;
+      document.getElementById("contactMapLink").textContent = `📍 ${dict.openMaps}`;
+      document.getElementById("mapFrame").src = `https://www.google.com/maps?q=${encodeURIComponent(addr)}&output=embed`;
+
+      document.getElementById("dotCall").textContent = dict.dots.call;
+      document.getElementById("dotCall").href = `tel:${phone.replace(/[^+\d]/g, "")}`;
+      document.getElementById("dotWa").textContent = dict.dots.wa;
+      document.getElementById("dotWa").href = waLink("Assalamu Alaikum Auto Link");
+      document.getElementById("dotMaps").textContent = dict.dots.maps;
+      document.getElementById("dotMaps").href = mapsUrl;
+      document.getElementById("dotCopyAddr").textContent = dict.dots.copy;
+      document.getElementById("dotShare").textContent = dict.dots.share;
+
+      document.querySelectorAll("[data-nav]").forEach((el) => {
+        el.textContent = dict.nav[el.dataset.nav] || el.textContent;
+      });
+
+      document.getElementById("footerAbout").textContent = t("footer_about_en", "footer_about_bn", "Importer & wholesale seller of Japanese reconditioned vehicles.");
+      document.getElementById("footerContact").textContent = [addr, phone, s.email].filter(Boolean).join(" · ");
       renderHoursAndStatus();
     }
 
     function renderFilters() {
-      const categories = ["all", ...new Set(state.cars.map((c) => String(c.category || c.type || "").trim()).filter(Boolean))];
+      const cats = ["all", ...new Set(state.cars.map((c) => String(c.category || c.type || "").trim()).filter(Boolean))];
       const el = document.getElementById("filterChips");
-      el.innerHTML = categories.map((cat) => `
+      el.innerHTML = cats.map((cat) => `
         <button class="chip ${state.activeFilter === cat ? "active" : ""}" data-cat="${cat}" type="button">
-          ${cat === "all" ? (state.lang === "bn" ? "সব গাড়ি" : "All Stock") : cat}
+          ${cat === "all" ? I18N[state.lang].allStock : cat}
         </button>
       `).join("");
-      el.querySelectorAll(".chip").forEach((btn) => {
-        btn.addEventListener("click", () => {
-          state.activeFilter = btn.dataset.cat;
-          renderFilters();
-          renderCars();
-        });
-      });
+      el.querySelectorAll(".chip").forEach((btn) => btn.addEventListener("click", () => {
+        state.activeFilter = btn.dataset.cat;
+        renderFilters();
+        renderCars();
+      }));
     }
 
     function attachCarousel(card, count) {
@@ -736,22 +664,20 @@
       const counter = card.querySelector(".counter-pill");
       const dots = [...card.querySelectorAll(".dot")];
       let idx = 0;
-
       const goTo = (next) => {
         idx = (next + count) % count;
         slides.scrollTo({ left: idx * slides.clientWidth, behavior: "smooth" });
         if (counter) counter.textContent = `${idx + 1}/${count}`;
         dots.forEach((d, i) => d.classList.toggle("active", i === idx));
       };
-
       card.querySelector(".prev")?.addEventListener("click", () => goTo(idx - 1));
       card.querySelector(".next")?.addEventListener("click", () => goTo(idx + 1));
       dots.forEach((d, i) => d.addEventListener("click", () => goTo(i)));
       slides.addEventListener("scroll", () => {
         if (!slides.clientWidth) return;
-        const current = Math.round(slides.scrollLeft / slides.clientWidth);
-        if (current !== idx && current >= 0 && current < count) {
-          idx = current;
+        const cur = Math.round(slides.scrollLeft / slides.clientWidth);
+        if (cur !== idx && cur >= 0 && cur < count) {
+          idx = cur;
           if (counter) counter.textContent = `${idx + 1}/${count}`;
           dots.forEach((d, i) => d.classList.toggle("active", i === idx));
         }
@@ -760,13 +686,10 @@
 
     function renderCars() {
       const grid = document.getElementById("carsGrid");
-      const filtered = state.cars.filter((c) => {
-        if (state.activeFilter === "all") return true;
-        return String(c.category || c.type || "").trim() === state.activeFilter;
-      });
-
+      const list = state.cars.filter((c) => state.activeFilter === "all" || String(c.category || c.type || "").trim() === state.activeFilter);
       grid.innerHTML = "";
-      filtered.forEach((car) => {
+
+      list.forEach((car) => {
         const primary = String(car.image || "").trim();
         const extra = String(car.images || "").split(",").map((x) => x.trim()).filter(Boolean);
         const images = [...new Set([primary, ...extra].filter(Boolean))];
@@ -774,57 +697,38 @@
 
         const title = state.lang === "bn" ? (car.title_bn || car.title || car.name) : (car.title || car.name || car.title_bn);
         const desc = state.lang === "bn" ? (car.desc_bn || car.description || "") : (car.description || car.desc_bn || "");
-        const tag = car.badge || car.fuel || "Hybrid";
         const badges = [car.grade, car.mileage, car.package || car.pkg, car.location].map((x) => String(x || "").trim()).filter(Boolean);
-        const priceText = car.price ? `৳ ${car.price}` : (state.lang === "bn" ? "মূল্যের জন্য জিজ্ঞাসা করুন" : "Ask for price");
-        const inquiryUrl = waLink(`Assalamu Alaikum Auto Link, I am interested in: ${title}`);
+        const price = car.price ? `৳ ${car.price}` : I18N[state.lang].askPrice;
 
         const card = document.createElement("article");
         card.className = "car-card";
         card.innerHTML = `
           <div class="carousel">
-            <span class="tag-pill">${tag}</span>
+            <span class="tag-pill">${car.badge || car.fuel || "Hybrid"}</span>
             <span class="counter-pill">1/${images.length}</span>
             <button class="nav-arrow prev" type="button" aria-label="Previous">‹</button>
             <button class="nav-arrow next" type="button" aria-label="Next">›</button>
             <div class="slides">
               ${images.map((fname, i) => `
-                <div class="slide">
-                  <img src="${assetUrl(fname)}" alt="${title} photo ${i + 1}" loading="lazy" />
+                <div class="slide media-frame" data-file="${fname}">
+                  <img alt="${title} ${i + 1}" loading="lazy" />
                 </div>
               `).join("")}
             </div>
-            <div class="dots">
-              ${images.map((_, i) => `<button class="dot ${i === 0 ? "active" : ""}" type="button" aria-label="Slide ${i + 1}"></button>`).join("")}
-            </div>
+            <div class="dots">${images.map((_, i) => `<button class="dot ${i === 0 ? "active" : ""}" type="button"></button>`).join("")}</div>
           </div>
           <div class="car-body">
             <h3 class="car-title">${title || "JDM Vehicle"}</h3>
             ${desc ? `<p class="car-desc">${desc}</p>` : ""}
-            <div class="specs-meta">${[car.year, car.mileage, car.color, car.location].filter(Boolean).join(" · ")}</div>
             <div class="spec-badges">${badges.map((b) => `<span class="spec-badge">${b}</span>`).join("")}</div>
-            <div class="price-row">
-              <div>
-                <div class="price-main">${priceText}</div>
-                <div class="price-sub">${car.location || "Dhaka Showroom"}</div>
-              </div>
-            </div>
-            <a class="inquire-btn" href="${inquiryUrl}" target="_blank" rel="noopener">${state.lang === "bn" ? "ইনকোয়ারি করুন" : "Inquire"}</a>
+            <div class="price-main">${price}</div>
+            <a class="inquire-btn" href="${waLink(`Assalamu Alaikum Auto Link, inquiry: ${title}`)}" target="_blank" rel="noopener">${I18N[state.lang].inquire}</a>
           </div>
         `;
 
-        // Keep slides visible and retry once if a slow mobile/GitHub image fails
-        card.querySelectorAll(".slide img").forEach((img) => {
-          img.addEventListener("error", () => {
-            if (!img.dataset.retried) {
-              img.dataset.retried = "1";
-              img.src = img.src + (img.src.includes("?") ? "&" : "?") + "v=" + Date.now();
-            } else {
-              img.src = FALLBACK_IMG;
-            }
-          });
+        card.querySelectorAll(".slide").forEach((frame) => {
+          bindSafeImage(frame, frame.querySelector("img"), assetUrl(frame.dataset.file), FALLBACK_LOGO);
         });
-
         attachCarousel(card, images.length);
         grid.appendChild(card);
       });
@@ -833,86 +737,79 @@
     function renderServices() {
       const grid = document.getElementById("servicesGrid");
       grid.innerHTML = state.services.map((srv) => {
-        const title = state.lang === "bn" ? (srv.title_bn || srv.title || srv.service || "") : (srv.title || srv.title_en || srv.service || "");
-        const desc = state.lang === "bn" ? (srv.desc_bn || srv.description || "") : (srv.description || srv.desc_bn || "");
+        const title = state.lang === "bn" ? (srv.title_bn || srv.title_en || srv.title || srv.service || "") : (srv.title_en || srv.title || srv.title_bn || srv.service || "");
+        const desc = state.lang === "bn" ? (srv.desc_bn || srv.desc_en || srv.description || "") : (srv.desc_en || srv.description || srv.desc_bn || "");
         return `<div class="card"><h3>${title}</h3>${desc ? `<p>${desc}</p>` : ""}</div>`;
       }).join("");
     }
 
     function renderGallery() {
-      // Strictly render ONLY the Gallery tab rows (no Settings hero, no Cars photos)
       const grid = document.getElementById("galleryGrid");
-      const files = state.gallery
-        .map((row) => String(row.image || Object.values(row)[0] || "").trim())
-        .filter(Boolean)
-        .slice(0, 5);
-
+      const files = state.gallery.map((r) => String(r.image || Object.values(r)[0] || "").trim()).filter(Boolean).slice(0, 5);
       grid.innerHTML = files.map((fname, i) => `
-        <div class="gallery-item">
-          <img src="${assetUrl(fname)}" alt="Auto Link Showroom ${i + 1}" loading="lazy" />
+        <div class="gallery-item media-frame" data-file="${fname}">
+          <img alt="Showroom ${i + 1}" loading="lazy" />
         </div>
       `).join("");
-
-      grid.querySelectorAll("img").forEach((img) => {
-        img.addEventListener("error", () => {
-          if (!img.dataset.retried) {
-            img.dataset.retried = "1";
-            img.src = img.src + (img.src.includes("?") ? "&" : "?") + "v=" + Date.now();
-          } else {
-            img.closest(".gallery-item")?.remove();
-          }
-        });
+      grid.querySelectorAll(".gallery-item").forEach((frame) => {
+        bindSafeImage(frame, frame.querySelector("img"), assetUrl(frame.dataset.file), "", true);
       });
     }
 
-    function setupDrawerAndLang() {
+    function setupMenus() {
       const drawer = document.getElementById("drawer");
       const backdrop = document.getElementById("drawerBackdrop");
       const closeDrawer = () => { drawer.classList.remove("open"); backdrop.classList.remove("open"); };
-      document.getElementById("menuOpen").addEventListener("click", () => {
-        drawer.classList.add("open");
-        backdrop.classList.add("open");
-      });
+      document.getElementById("menuOpen").addEventListener("click", () => { drawer.classList.add("open"); backdrop.classList.add("open"); });
       document.getElementById("menuClose").addEventListener("click", closeDrawer);
       backdrop.addEventListener("click", closeDrawer);
       drawer.querySelectorAll("[data-close]").forEach((a) => a.addEventListener("click", closeDrawer));
+
+      const dotsBtn = document.getElementById("dotsBtn");
+      const dotsMenu = document.getElementById("dotsMenu");
+      dotsBtn.addEventListener("click", (e) => {
+        e.stopPropagation();
+        const open = dotsMenu.classList.toggle("open");
+        dotsBtn.setAttribute("aria-expanded", String(open));
+      });
+      document.addEventListener("click", () => { dotsMenu.classList.remove("open"); dotsBtn.setAttribute("aria-expanded", "false"); });
+
+      document.getElementById("dotCopyAddr").addEventListener("click", async () => {
+        try { await navigator.clipboard.writeText(state.settings.address || "Nadda, Baridhara, Dhaka"); } catch (_) {}
+        showToast(I18N[state.lang].copied);
+      });
+      document.getElementById("dotShare").addEventListener("click", async () => {
+        if (navigator.share) {
+          try { await navigator.share({ title: "Auto Link", url: location.href }); return; } catch (_) {}
+        }
+        try { await navigator.clipboard.writeText(location.href); } catch (_) {}
+        showToast(I18N[state.lang].shared);
+      });
 
       const setLang = (lang) => {
         state.lang = lang;
         document.getElementById("btnEn").classList.toggle("active", lang === "en");
         document.getElementById("btnBn").classList.toggle("active", lang === "bn");
-        renderSettings();
-        renderFilters();
-        renderCars();
-        renderServices();
+        renderSettings(); renderFilters(); renderCars(); renderServices();
       };
       document.getElementById("btnEn").addEventListener("click", () => setLang("en"));
       document.getElementById("btnBn").addEventListener("click", () => setLang("bn"));
     }
 
     (async function init() {
-      setupDrawerAndLang();
+      setupMenus();
       try {
         const [settingsRows, cars, services, gallery] = await Promise.all([
-          gvizTab("Settings"),
-          gvizTab("Cars"),
-          gvizTab("Services"),
-          gvizTab("Gallery")
+          gvizTab("Settings"), gvizTab("Cars"), gvizTab("Services"), gvizTab("Gallery")
         ]);
-        state.settings = Object.fromEntries(
-          settingsRows.map((r) => [String(r.key || "").trim(), String(r.value ?? "").trim()])
-        );
+        state.settings = Object.fromEntries(settingsRows.map((r) => [String(r.key || "").trim(), String(r.value ?? "").trim()]));
         state.cars = cars.filter((c) => c.title || c.name || c.id || c.image);
-        state.services = services.filter((s) => s.title || s.title_en || s.service || s.name);
+        state.services = services.filter((s) => s.title_en || s.title_bn || s.title || s.service || s.name);
         state.gallery = gallery.filter((g) => g.image || Object.values(g)[0]);
       } catch (err) {
         console.error(err);
       }
-      renderSettings();
-      renderFilters();
-      renderCars();
-      renderServices();
-      renderGallery();
+      renderSettings(); renderFilters(); renderCars(); renderServices(); renderGallery();
       setInterval(renderHoursAndStatus, 60000);
     })();
   </script>
