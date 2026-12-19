@@ -595,9 +595,10 @@
     const DEFAULT_WA = "8801711090345";
     const DEFAULT_FB = "https://www.facebook.com/share/19QX3SYVAH/";
     const DEFAULT_ADDRESS = "Nadda, Baridhara, Dhaka, Bangladesh, 1229";
-    const DEFAULT_MAPS = "https://maps.app.goo.gl/xqfR1MizHiMgDYRu9?g_st=ac";
+    const DEFAULT_MAP_QUERY = "AUTOLINK, Progati Sarani Rd, Nadda, Baridhara, Dhaka 1229";
+    const DEFAULT_MAPS = "https://maps.app.goo.gl/hEeaEoADF9otFkxR9?g_st=ac";
     const DEFAULT_EMAIL = "autolink.showroom@gmail.com";
-    const CACHE_KEY = "autolink_gviz_cache_v7";
+    const CACHE_KEY = "autolink_gviz_cache_v8";
 
     const DEFAULT_SERVICES = [
       { title_en: "Genuine Auction Sheet & Mileage Verification", title_bn: "জেনুইন অকশন শিট ও মাইলেজ যাচাই", desc_en: "Verified Japanese auction grading and authentic odometer records for every vehicle.", desc_bn: "প্রতিটি গাড়ির যাচাইকৃত জাপানিজ অকশন গ্রেডিং ও আসল মাইলেজ রিপোর্ট।" },
@@ -905,7 +906,7 @@
       document.getElementById("contactFb").textContent = `📘 ${dict.acts.fb}`;
       document.getElementById("contactMapLink").href = mapsUrl;
       document.getElementById("contactMapLink").textContent = `📍 ${dict.acts.maps}`;
-      document.getElementById("mapFrame").src = `https://www.google.com/maps?q=${encodeURIComponent(DEFAULT_ADDRESS)}&output=embed`;
+      document.getElementById("mapFrame").src = `https://www.google.com/maps?q=${encodeURIComponent(DEFAULT_MAP_QUERY)}&output=embed`;
 
       // Drawer unique links & actions
       document.getElementById("drawerSecLabel").textContent = dict.drawerSec;
