@@ -4,6 +4,8 @@
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <title>Auto Link — JDM Reconditioned Vehicles</title>
+  <link rel="preconnect" href="https://raw.githubusercontent.com" crossorigin />
+  <link rel="preconnect" href="https://docs.google.com" crossorigin />
   <style>
     :root {
       --bg: #06101e;
@@ -30,39 +32,20 @@
       line-height: 1.55;
     }
 
-    /* Smooth image reveal: no broken-image icon ever flashes */
+    /* Fast, clean media layer (no double-text overlay) */
     .media-frame {
       position: relative;
-      background: linear-gradient(135deg, #0b1a30 0%, #132846 100%);
+      background: #081426;
       overflow: hidden;
     }
-    .media-frame::after {
-      content: "AUTO LINK";
-      position: absolute;
-      inset: 0;
-      display: grid;
-      place-items: center;
-      font-weight: 800;
-      letter-spacing: 0.12em;
-      font-size: 0.8rem;
-      color: rgba(248, 250, 252, 0.24);
-      pointer-events: none;
-      transition: opacity 0.25s ease;
-    }
-    .media-frame.loaded::after { opacity: 0; }
     .media-frame img {
-      position: relative;
-      z-index: 1;
       width: 100%;
       height: 100%;
       object-fit: cover;
       display: block;
-      opacity: 0;
-      transition: opacity 0.28s ease;
     }
-    .media-frame.loaded img { opacity: 1; }
 
-    /* Sticky Header */
+    /* Header */
     .topbar {
       position: sticky;
       top: 0;
@@ -72,8 +55,8 @@
       justify-content: space-between;
       gap: 10px;
       padding: 10px 16px;
-      background: rgba(6, 16, 30, 0.94);
-      backdrop-filter: blur(12px);
+      background: rgba(6, 16, 30, 0.95);
+      backdrop-filter: blur(10px);
       border-bottom: 1px solid var(--border);
     }
     .brand {
@@ -92,7 +75,6 @@
       border: 1px solid var(--border);
       flex: 0 0 42px;
     }
-    .logo-frame::after { font-size: 0.55rem; letter-spacing: 0.04em; }
     .nav-controls { display: flex; align-items: center; gap: 8px; position: relative; }
     .lang-switch {
       display: inline-flex;
@@ -121,7 +103,7 @@
       cursor: pointer;
     }
 
-    /* 3-Dot Action Menu */
+    /* 3-Dot Menu */
     .dots-menu {
       position: absolute;
       top: 48px;
@@ -145,71 +127,38 @@
       color: var(--text);
       font-size: 0.92rem;
       cursor: pointer;
-      display: flex;
-      align-items: center;
-      justify-content: space-between;
     }
     .dots-menu a:hover, .dots-menu button:hover { background: var(--surface-2); }
 
     /* Drawer */
     .drawer-backdrop {
-      position: fixed;
-      inset: 0;
-      z-index: 80;
-      background: rgba(0, 0, 0, 0.65);
-      display: none;
+      position: fixed; inset: 0; z-index: 80;
+      background: rgba(0, 0, 0, 0.65); display: none;
     }
     .drawer-backdrop.open { display: block; }
     .drawer {
-      position: fixed;
-      top: 0;
-      right: 0;
-      bottom: 0;
-      width: min(320px, 85vw);
-      z-index: 90;
-      background: var(--surface);
-      border-left: 1px solid var(--border);
-      padding: 20px;
-      display: flex;
-      flex-direction: column;
-      gap: 10px;
-      transform: translateX(100%);
-      transition: transform 0.22s ease;
+      position: fixed; top: 0; right: 0; bottom: 0; width: min(320px, 85vw); z-index: 90;
+      background: var(--surface); border-left: 1px solid var(--border); padding: 20px;
+      display: flex; flex-direction: column; gap: 10px;
+      transform: translateX(100%); transition: transform 0.2s ease;
     }
     .drawer.open { transform: translateX(0); }
-    .drawer a {
-      color: var(--text);
-      text-decoration: none;
-      padding: 10px 12px;
-      border-radius: 10px;
-      background: var(--surface-2);
-    }
+    .drawer a { color: var(--text); text-decoration: none; padding: 10px 12px; border-radius: 10px; background: var(--surface-2); }
 
-    /* Full-bleed Hero */
-    .hero-frame {
-      width: 100%;
-      aspect-ratio: 16 / 9;
-      max-height: 68vh;
-    }
+    /* Edge-to-edge Hero */
+    .hero-frame { width: 100%; aspect-ratio: 16 / 9; max-height: 70vh; }
     .wrap { max-width: 1140px; margin: 0 auto; padding: 0 16px; }
 
-    .hero-copy { padding: 26px 0 20px; border-bottom: 1px solid var(--border); }
+    .hero-copy { padding: 24px 0 20px; border-bottom: 1px solid var(--border); }
     .hero-copy h1 { margin: 0 0 8px; font-size: clamp(1.9rem, 5vw, 3rem); line-height: 1.1; }
     .tagline { color: var(--accent); font-weight: 700; font-size: 1.1rem; margin: 0 0 8px; }
     .badge-line { color: var(--muted); font-weight: 600; margin: 0 0 12px; }
     .mission { margin: 0 0 18px; color: #dbe6f5; max-width: 72ch; }
     .cta-row { display: flex; flex-wrap: wrap; gap: 10px; margin-bottom: 18px; }
     .btn {
-      display: inline-flex;
-      align-items: center;
-      justify-content: center;
-      gap: 8px;
-      padding: 12px 18px;
-      border-radius: 12px;
-      font-weight: 700;
-      text-decoration: none;
-      border: 1px solid var(--border);
-      cursor: pointer;
+      display: inline-flex; align-items: center; justify-content: center; gap: 8px;
+      padding: 12px 18px; border-radius: 12px; font-weight: 700; text-decoration: none;
+      border: 1px solid var(--border); cursor: pointer;
     }
     .btn-primary { background: var(--accent); color: #09111d; border-color: transparent; }
     .btn-secondary { background: var(--surface); color: var(--text); }
@@ -218,12 +167,8 @@
     .stat-box { background: var(--surface); border: 1px solid var(--border); border-radius: 12px; padding: 10px 14px; }
     .stat-num { font-weight: 800; font-size: 1.1rem; }
     .status-pill {
-      padding: 8px 14px;
-      border-radius: 999px;
-      font-weight: 700;
-      font-size: 0.9rem;
-      background: var(--closed);
-      color: #fff;
+      padding: 8px 14px; border-radius: 999px; font-weight: 700; font-size: 0.9rem;
+      background: var(--closed); color: #fff;
     }
     .status-pill.is-open { background: var(--open); }
 
@@ -232,32 +177,20 @@
 
     .filters { display: flex; flex-wrap: wrap; gap: 8px; margin-bottom: 18px; }
     .chip {
-      border: 1px solid var(--border);
-      background: var(--surface);
-      color: var(--text);
-      padding: 8px 14px;
-      border-radius: 999px;
-      font-weight: 600;
-      cursor: pointer;
+      border: 1px solid var(--border); background: var(--surface); color: var(--text);
+      padding: 8px 14px; border-radius: 999px; font-weight: 600; cursor: pointer;
     }
     .chip.active { background: var(--accent-2); border-color: transparent; color: #fff; }
 
     .cars-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(310px, 1fr)); gap: 18px; }
     .car-card {
-      background: var(--surface);
-      border: 1px solid var(--border);
-      border-radius: var(--radius);
-      overflow: hidden;
-      display: flex;
-      flex-direction: column;
+      background: var(--surface); border: 1px solid var(--border); border-radius: var(--radius);
+      overflow: hidden; display: flex; flex-direction: column;
     }
     .carousel { position: relative; }
     .slides {
-      display: flex;
-      overflow-x: auto;
-      scroll-snap-type: x mandatory;
-      scroll-behavior: smooth;
-      scrollbar-width: none;
+      display: flex; overflow-x: auto; scroll-snap-type: x mandatory;
+      scroll-behavior: smooth; scrollbar-width: none;
     }
     .slides::-webkit-scrollbar { display: none; }
     .slide { flex: 0 0 100%; width: 100%; aspect-ratio: 16 / 10; scroll-snap-align: start; }
@@ -290,10 +223,13 @@
     .price-main { font-weight: 800; font-size: 1.1rem; margin-top: auto; }
     .inquire-btn {
       display: block; width: 100%; text-align: center; text-decoration: none;
-      background: var(--accent); color: #09111d; font-weight: 800;
-      padding: 12px; border-radius: 12px;
+      background: var(--accent); color: #09111d; font-weight: 800; padding: 12px; border-radius: 12px;
     }
 
+    .why-banner {
+      width: 100%; aspect-ratio: 16 / 9; max-height: 420px;
+      border-radius: var(--radius); border: 1px solid var(--border); margin-bottom: 16px;
+    }
     .grid-3 { display: grid; grid-template-columns: repeat(auto-fit, minmax(250px, 1fr)); gap: 14px; }
     .card { background: var(--surface); border: 1px solid var(--border); border-radius: var(--radius); padding: 18px; }
     .card h3 { margin: 0 0 6px; font-size: 1.08rem; }
@@ -328,7 +264,7 @@
 <body>
   <header class="topbar">
     <a class="brand" href="#top">
-      <span class="media-frame logo-frame" id="logoFrame"><img id="brandLogo" alt="Auto Link" /></span>
+      <span class="media-frame logo-frame"><img id="brandLogo" alt="Auto Link" decoding="async" fetchpriority="high" /></span>
       <span id="brandName">Auto Link</span>
     </a>
     <div class="nav-controls">
@@ -338,7 +274,6 @@
       </div>
       <button id="dotsBtn" class="icon-btn" type="button" aria-label="More options" aria-expanded="false">⋮</button>
       <button id="menuOpen" class="icon-btn" type="button" aria-label="Menu">☰</button>
-
       <div id="dotsMenu" class="dots-menu" role="menu">
         <a id="dotCall" href="tel:+8801700000000">Call Showroom</a>
         <a id="dotWa" target="_blank" rel="noopener">WhatsApp Chat</a>
@@ -364,14 +299,14 @@
   </aside>
 
   <div id="top" class="media-frame hero-frame">
-    <img id="heroBanner" alt="Auto Link Showroom Banner" />
+    <img id="heroBanner" alt="Auto Link Showroom Banner" decoding="async" fetchpriority="high" />
   </div>
 
   <main class="wrap">
     <section class="hero-copy">
       <h1 id="heroTitle">Auto Link</h1>
       <p id="heroTagline" class="tagline">Drive your great deal.</p>
-      <p id="safeBadge" class="badge-line">Automotive Wholesaler · 98% Recommend (49 reviews)</p>
+      <p id="safeBadge" class="badge-line"></p>
       <p id="missionText" class="mission"></p>
       <div class="cta-row">
         <a id="ctaStock" class="btn btn-primary" href="#inventory">View ready stock</a>
@@ -395,6 +330,9 @@
 
     <section id="why-autolink" class="block">
       <h2 id="whyTitle" class="section-title">Why Auto Link</h2>
+      <div class="media-frame why-banner">
+        <img id="whyBanner" alt="Auto Link Showroom Showcase" decoding="async" />
+      </div>
       <div id="whyGrid" class="grid-3"></div>
     </section>
 
@@ -445,6 +383,7 @@
     const SHEET_ID = "1A1tTOHZyNXezi2MXFpVQd2Ddn68p4BcNZVC2tDzDLd0";
     const RAW_BASE = "https://raw.githubusercontent.com/JESUN08/autolink/main/";
     const FALLBACK_LOGO = RAW_BASE + "FB_IMG_1797340819577.jpg";
+    const CACHE_KEY = "autolink_gviz_cache_v3";
 
     const I18N = {
       en: {
@@ -495,26 +434,20 @@
       return /^https?:\/\//i.test(f) ? f : RAW_BASE + encodeURIComponent(f);
     };
 
-    function bindSafeImage(frameEl, imgEl, primaryUrl, fallbackUrl = "", hideOnFail = false) {
+    function bindFastImage(imgEl, primaryUrl, fallbackUrl = "", hideOnFail = false) {
       if (!imgEl || !primaryUrl) return;
       let retried = false;
-      const done = () => frameEl.classList.add("loaded");
-      const onErr = () => {
+      imgEl.onerror = () => {
         if (!retried) {
           retried = true;
           imgEl.src = primaryUrl + (primaryUrl.includes("?") ? "&" : "?") + "t=" + Date.now();
         } else if (fallbackUrl && imgEl.src !== fallbackUrl) {
           imgEl.src = fallbackUrl;
         } else if (hideOnFail) {
-          frameEl.style.display = "none";
-        } else {
-          done();
+          imgEl.parentElement.style.display = "none";
         }
       };
-      imgEl.addEventListener("load", done, { once: true });
-      imgEl.addEventListener("error", onErr);
       imgEl.src = primaryUrl;
-      if (imgEl.complete && imgEl.naturalWidth > 0) done();
     }
 
     function showToast(msg) {
@@ -589,8 +522,9 @@
       const dict = I18N[state.lang];
       document.documentElement.lang = state.lang;
 
-      bindSafeImage(document.getElementById("logoFrame"), document.getElementById("brandLogo"), assetUrl(s.logo || s.brand_logo || "FB_IMG_1797340819577.jpg"), FALLBACK_LOGO);
-      bindSafeImage(document.querySelector(".hero-frame"), document.getElementById("heroBanner"), assetUrl(s.hero_banner || s.hero_image || "Screenshot_20261215_192014_Facebook.jpg"), "", true);
+      bindFastImage(document.getElementById("brandLogo"), assetUrl(s.logo || s.brand_logo || "FB_IMG_1797340819577.jpg"), FALLBACK_LOGO);
+      bindFastImage(document.getElementById("heroBanner"), assetUrl(s.hero_banner || "image_503110.jpg"), "", true);
+      bindFastImage(document.getElementById("whyBanner"), assetUrl("Screenshot_20261215_192014_Facebook.jpg"), "", true);
 
       const brandName = s.brand_name || "Auto Link";
       document.getElementById("brandName").textContent = brandName;
@@ -635,10 +569,7 @@
       document.getElementById("dotCopyAddr").textContent = dict.dots.copy;
       document.getElementById("dotShare").textContent = dict.dots.share;
 
-      document.querySelectorAll("[data-nav]").forEach((el) => {
-        el.textContent = dict.nav[el.dataset.nav] || el.textContent;
-      });
-
+      document.querySelectorAll("[data-nav]").forEach((el) => { el.textContent = dict.nav[el.dataset.nav] || el.textContent; });
       document.getElementById("footerAbout").textContent = t("footer_about_en", "footer_about_bn", "Importer & wholesale seller of Japanese reconditioned vehicles.");
       document.getElementById("footerContact").textContent = [addr, phone, s.email].filter(Boolean).join(" · ");
       renderHoursAndStatus();
@@ -654,8 +585,7 @@
       `).join("");
       el.querySelectorAll(".chip").forEach((btn) => btn.addEventListener("click", () => {
         state.activeFilter = btn.dataset.cat;
-        renderFilters();
-        renderCars();
+        renderFilters(); renderCars();
       }));
     }
 
@@ -695,8 +625,12 @@
         const images = [...new Set([primary, ...extra].filter(Boolean))];
         if (!images.length) images.push("FB_IMG_1797340819577.jpg");
 
-        const title = state.lang === "bn" ? (car.title_bn || car.title || car.name) : (car.title || car.name || car.title_bn);
-        const desc = state.lang === "bn" ? (car.desc_bn || car.description || "") : (car.description || car.desc_bn || "");
+        const title = state.lang === "bn"
+          ? (car.title_bn || car.title || car.title_en || car.name)
+          : (car.title_en || car.title || car.name || car.title_bn);
+        const desc = state.lang === "bn"
+          ? (car.desc_bn || car.desc_en || car.description || "")
+          : (car.desc_en || car.description || car.desc_bn || "");
         const badges = [car.grade, car.mileage, car.package || car.pkg, car.location].map((x) => String(x || "").trim()).filter(Boolean);
         const price = car.price ? `৳ ${car.price}` : I18N[state.lang].askPrice;
 
@@ -711,7 +645,7 @@
             <div class="slides">
               ${images.map((fname, i) => `
                 <div class="slide media-frame" data-file="${fname}">
-                  <img alt="${title} ${i + 1}" loading="lazy" />
+                  <img alt="${title} ${i + 1}" decoding="async" ${i === 0 ? 'fetchpriority="high"' : 'loading="lazy"'} />
                 </div>
               `).join("")}
             </div>
@@ -727,7 +661,7 @@
         `;
 
         card.querySelectorAll(".slide").forEach((frame) => {
-          bindSafeImage(frame, frame.querySelector("img"), assetUrl(frame.dataset.file), FALLBACK_LOGO);
+          bindFastImage(frame.querySelector("img"), assetUrl(frame.dataset.file), FALLBACK_LOGO);
         });
         attachCarousel(card, images.length);
         grid.appendChild(card);
@@ -737,7 +671,7 @@
     function renderServices() {
       const grid = document.getElementById("servicesGrid");
       grid.innerHTML = state.services.map((srv) => {
-        const title = state.lang === "bn" ? (srv.title_bn || srv.title_en || srv.title || srv.service || "") : (srv.title_en || srv.title || srv.title_bn || srv.service || "");
+        const title = state.lang === "bn" ? (srv.title_bn || srv.title_en || srv.title || "") : (srv.title_en || srv.title || srv.title_bn || "");
         const desc = state.lang === "bn" ? (srv.desc_bn || srv.desc_en || srv.description || "") : (srv.desc_en || srv.description || srv.desc_bn || "");
         return `<div class="card"><h3>${title}</h3>${desc ? `<p>${desc}</p>` : ""}</div>`;
       }).join("");
@@ -748,12 +682,16 @@
       const files = state.gallery.map((r) => String(r.image || Object.values(r)[0] || "").trim()).filter(Boolean).slice(0, 5);
       grid.innerHTML = files.map((fname, i) => `
         <div class="gallery-item media-frame" data-file="${fname}">
-          <img alt="Showroom ${i + 1}" loading="lazy" />
+          <img alt="Showroom ${i + 1}" decoding="async" loading="lazy" />
         </div>
       `).join("");
       grid.querySelectorAll(".gallery-item").forEach((frame) => {
-        bindSafeImage(frame, frame.querySelector("img"), assetUrl(frame.dataset.file), "", true);
+        bindFastImage(frame.querySelector("img"), assetUrl(frame.dataset.file), "", true);
       });
+    }
+
+    function renderAll() {
+      renderSettings(); renderFilters(); renderCars(); renderServices(); renderGallery();
     }
 
     function setupMenus() {
@@ -796,20 +734,32 @@
       document.getElementById("btnBn").addEventListener("click", () => setLang("bn"));
     }
 
+    function applyDataset(data) {
+      state.settings = Object.fromEntries((data.settingsRows || []).map((r) => [String(r.key || "").trim(), String(r.value ?? "").trim()]));
+      state.cars = (data.cars || []).filter((c) => c.title || c.title_en || c.name || c.id || c.image);
+      state.services = (data.services || []).filter((s) => s.title_en || s.title_bn || s.title || s.service || s.name);
+      state.gallery = (data.gallery || []).filter((g) => g.image || Object.values(g)[0]);
+    }
+
     (async function init() {
       setupMenus();
+      try {
+        const cached = JSON.parse(localStorage.getItem(CACHE_KEY) || "null");
+        if (cached) { applyDataset(cached); renderAll(); }
+      } catch (_) {}
+
       try {
         const [settingsRows, cars, services, gallery] = await Promise.all([
           gvizTab("Settings"), gvizTab("Cars"), gvizTab("Services"), gvizTab("Gallery")
         ]);
-        state.settings = Object.fromEntries(settingsRows.map((r) => [String(r.key || "").trim(), String(r.value ?? "").trim()]));
-        state.cars = cars.filter((c) => c.title || c.name || c.id || c.image);
-        state.services = services.filter((s) => s.title_en || s.title_bn || s.title || s.service || s.name);
-        state.gallery = gallery.filter((g) => g.image || Object.values(g)[0]);
+        const fresh = { settingsRows, cars, services, gallery };
+        applyDataset(fresh);
+        try { localStorage.setItem(CACHE_KEY, JSON.stringify(fresh)); } catch (_) {}
+        renderAll();
       } catch (err) {
         console.error(err);
+        renderAll();
       }
-      renderSettings(); renderFilters(); renderCars(); renderServices(); renderGallery();
       setInterval(renderHoursAndStatus, 60000);
     })();
   </script>
