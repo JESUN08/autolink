@@ -289,15 +289,15 @@
       border-radius: 14px;
       overflow: hidden;
       border: 1px solid var(--border);
-      height: 270px;
+      height: 290px;
       background: #e2e8f0;
     }
     .map-box iframe {
       width: 100%;
-      height: calc(100% + 56px);
+      height: calc(100% + 28px);
       border: 0;
       display: block;
-      transform: translateY(-28px);
+      transform: translateY(0);
     }
     .map-box::after {
       content: "";
@@ -597,7 +597,7 @@
     const DEFAULT_MAP_QUERY = "AUTOLINK, Progati Sarani Rd, Kalachandpur, Dhaka 1229";
     const DEFAULT_MAPS = "https://maps.app.goo.gl/hEeaEoADF9otFkxR9?g_st=ac";
     const DEFAULT_EMAIL = "autolink.showroom@gmail.com";
-    const CACHE_KEY = "autolink_gviz_cache_v9";
+    const CACHE_KEY = "autolink_gviz_cache_v10";
 
     const DEFAULT_SERVICES = [
       { title_en: "Genuine Auction Sheet & Mileage Verification", title_bn: "জেনুইন অকশন শিট ও মাইলেজ যাচাই", desc_en: "Verified Japanese auction grading and authentic odometer records for every vehicle.", desc_bn: "প্রতিটি গাড়ির যাচাইকৃত জাপানিজ অকশন গ্রেডিং ও আসল মাইলেজ রিপোর্ট।" },
