@@ -13,7 +13,8 @@
       --ink: #0b192d;
       --muted: #64748b;
       --border: #e2e8f0;
-      --brand: #0b192d;
+      --navy: #0a192f;
+      --navy-2: #102440;
       --accent: #f59e0b;
       --accent-2: #0284c7;
       --wa: #22c55e;
@@ -32,7 +33,7 @@
       line-height: 1.55;
     }
 
-    /* Sticky Light Header (original look) */
+    /* Sticky Light Header (single right-side menu button) */
     .topbar {
       position: sticky;
       top: 0;
@@ -65,7 +66,7 @@
       flex: 0 0 40px;
     }
     .logo-box img { width: 100%; height: 100%; object-fit: cover; display: block; }
-    .nav-controls { display: flex; align-items: center; gap: 8px; position: relative; }
+    .nav-controls { display: flex; align-items: center; gap: 8px; }
     .lang-switch {
       display: inline-flex;
       border: 1px solid var(--border);
@@ -81,7 +82,7 @@
       font-weight: 700;
       cursor: pointer;
     }
-    .lang-switch button.active { background: var(--brand); color: #fff; }
+    .lang-switch button.active { background: var(--navy); color: #fff; }
     .icon-btn {
       width: 40px;
       height: 40px;
@@ -89,63 +90,52 @@
       border: 1px solid var(--border);
       background: #fff;
       color: var(--ink);
-      font-size: 1.2rem;
+      font-size: 1.25rem;
       cursor: pointer;
+      display: grid;
+      place-items: center;
     }
 
-    /* Expanded 3-Dot Menu */
-    .dots-menu {
-      position: absolute;
-      top: 48px;
-      right: 0;
-      width: 240px;
-      max-height: 75vh;
-      overflow-y: auto;
-      background: #fff;
-      border: 1px solid var(--border);
-      border-radius: 12px;
-      padding: 6px;
-      display: none;
-      flex-direction: column;
-      gap: 2px;
-      box-shadow: 0 14px 34px rgba(11, 25, 45, 0.14);
-      z-index: 80;
-    }
-    .dots-menu.open { display: flex; }
-    .dots-sep { height: 1px; background: var(--border); margin: 4px 6px; }
-    .dots-menu a, .dots-menu button {
-      all: unset;
-      padding: 9px 12px;
-      border-radius: 8px;
-      color: var(--ink);
-      font-size: 0.92rem;
-      font-weight: 500;
-      cursor: pointer;
-      display: flex;
-      align-items: center;
-      gap: 8px;
-    }
-    .dots-menu a:hover, .dots-menu button:hover { background: #f1f5f9; }
-
-    /* Drawer */
+    /* Unified Right Drawer (no duplicate menu) */
     .drawer-backdrop {
       position: fixed; inset: 0; z-index: 90;
       background: rgba(11, 25, 45, 0.45); display: none;
     }
     .drawer-backdrop.open { display: block; }
     .drawer {
-      position: fixed; top: 0; right: 0; bottom: 0; width: min(320px, 85vw); z-index: 100;
-      background: #fff; border-left: 1px solid var(--border); padding: 20px;
-      display: flex; flex-direction: column; gap: 10px;
+      position: fixed; top: 0; right: 0; bottom: 0; width: min(320px, 86vw); z-index: 100;
+      background: #fff; border-left: 1px solid var(--border); padding: 18px;
+      display: flex; flex-direction: column; gap: 8px; overflow-y: auto;
       transform: translateX(100%); transition: transform 0.2s ease;
     }
     .drawer.open { transform: translateX(0); }
-    .drawer a {
-      color: var(--ink); text-decoration: none; padding: 11px 14px;
-      border-radius: 10px; background: #f8fafc; border: 1px solid var(--border); font-weight: 600;
+    .drawer-head {
+      display: flex; justify-content: space-between; align-items: center;
+      padding-bottom: 10px; border-bottom: 1px solid var(--border); margin-bottom: 4px;
     }
+    .drawer-label {
+      font-size: 0.72rem; font-weight: 800; letter-spacing: 0.08em;
+      text-transform: uppercase; color: var(--muted); padding: 8px 4px 2px;
+    }
+    .drawer a, .drawer button.drawer-item {
+      all: unset;
+      box-sizing: border-box;
+      width: 100%;
+      color: var(--ink);
+      padding: 11px 14px;
+      border-radius: 10px;
+      background: #f8fafc;
+      border: 1px solid var(--border);
+      font-weight: 600;
+      font-size: 0.94rem;
+      cursor: pointer;
+      display: flex;
+      align-items: center;
+      gap: 8px;
+    }
+    .drawer a:hover, .drawer button.drawer-item:hover { background: #eef2f7; }
 
-    /* Full-bleed Hero with Overlay (original look) */
+    /* Full-bleed Hero with Overlay */
     .hero {
       position: relative;
       width: 100%;
@@ -153,38 +143,25 @@
       display: flex;
       align-items: flex-end;
       overflow: hidden;
-      background: #0b192d;
+      background: var(--navy);
       color: #fff;
     }
     .hero-bg {
-      position: absolute;
-      inset: 0;
-      width: 100%;
-      height: 100%;
-      object-fit: cover;
-      display: block;
+      position: absolute; inset: 0; width: 100%; height: 100%;
+      object-fit: cover; display: block;
     }
     .hero-scrim {
-      position: absolute;
-      inset: 0;
-      background: linear-gradient(180deg, rgba(11, 25, 45, 0.45) 0%, rgba(11, 25, 45, 0.88) 100%);
+      position: absolute; inset: 0;
+      background: linear-gradient(180deg, rgba(10, 25, 47, 0.42) 0%, rgba(10, 25, 47, 0.9) 100%);
     }
     .hero-inner {
-      position: relative;
-      z-index: 2;
-      width: 100%;
-      max-width: 1140px;
-      margin: 0 auto;
-      padding: 48px 16px 34px;
+      position: relative; z-index: 2; width: 100%; max-width: 1140px;
+      margin: 0 auto; padding: 48px 16px 34px;
     }
     .hero h1 { margin: 0 0 8px; font-size: clamp(2rem, 5.5vw, 3.2rem); line-height: 1.08; }
     .hero-tagline {
-      margin: 0 0 10px;
-      color: var(--accent);
-      font-weight: 800;
-      letter-spacing: 0.06em;
-      text-transform: uppercase;
-      font-size: 0.98rem;
+      margin: 0 0 10px; color: var(--accent); font-weight: 800;
+      letter-spacing: 0.06em; text-transform: uppercase; font-size: 0.98rem;
     }
     .hero-badge { margin: 0 0 12px; color: #e2e8f0; font-weight: 600; }
     .hero-mission { margin: 0 0 20px; max-width: 68ch; color: #f1f5f9; }
@@ -194,28 +171,24 @@
       padding: 12px 20px; border-radius: 12px; font-weight: 700; text-decoration: none;
       border: 1px solid rgba(255, 255, 255, 0.3); cursor: pointer;
     }
-    .btn-primary { background: var(--accent); color: #0b192d; border-color: transparent; }
+    .btn-primary { background: var(--accent); color: var(--navy); border-color: transparent; }
     .btn-ghost { background: rgba(255, 255, 255, 0.12); color: #fff; backdrop-filter: blur(6px); }
 
     .hero-meta {
-      display: flex;
-      flex-wrap: wrap;
-      align-items: center;
-      gap: 18px;
-      padding-top: 14px;
-      border-top: 1px solid rgba(255, 255, 255, 0.18);
+      display: flex; flex-wrap: wrap; align-items: center; gap: 18px;
+      padding-top: 14px; border-top: 1px solid rgba(255, 255, 255, 0.18);
     }
     .stat-num { font-size: 1.35rem; font-weight: 800; line-height: 1.1; }
     .stat-lbl { font-size: 0.85rem; color: #cbd5e1; }
     .status-pill {
       display: inline-flex; align-items: center; gap: 6px;
-      padding: 6px 12px; border-radius: 999px; font-weight: 700; font-size: 0.88rem;
+      padding: 6px 12px; border-radius: 999px; font-weight: 700; font-size: 0.86rem;
       background: var(--closed); color: #fff;
     }
     .status-pill.is-open { background: var(--open); }
     .addr-line { color: #e2e8f0; font-size: 0.92rem; }
 
-    /* Sections */
+    /* Light Content Sections */
     .wrap { max-width: 1140px; margin: 0 auto; padding: 0 16px; }
     section.block { padding: 38px 0; border-bottom: 1px solid var(--border); }
     .eyebrow {
@@ -224,15 +197,13 @@
     }
     .section-title { margin: 0 0 18px; font-size: clamp(1.45rem, 3.6vw, 2rem); line-height: 1.25; color: var(--ink); }
 
-    /* Filters */
     .filters { display: flex; flex-wrap: wrap; gap: 8px; margin-bottom: 20px; }
     .chip {
       border: 1px solid var(--border); background: #fff; color: var(--ink);
       padding: 8px 15px; border-radius: 999px; font-weight: 700; cursor: pointer;
     }
-    .chip.active { background: var(--brand); border-color: var(--brand); color: #fff; }
+    .chip.active { background: var(--navy); border-color: var(--navy); color: #fff; }
 
-    /* Car Cards (clean white) */
     .cars-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(310px, 1fr)); gap: 18px; }
     .car-card {
       background: var(--card); border: 1px solid var(--border); border-radius: var(--radius);
@@ -254,7 +225,7 @@
     }
     .counter-pill {
       position: absolute; top: 10px; right: 10px; z-index: 3;
-      background: rgba(11, 25, 45, 0.78); color: #fff; font-weight: 700; font-size: 0.78rem;
+      background: rgba(10, 25, 47, 0.78); color: #fff; font-weight: 700; font-size: 0.78rem;
       padding: 4px 10px; border-radius: 999px;
     }
     .nav-arrow {
@@ -267,7 +238,7 @@
     .nav-arrow.next { right: 10px; }
     .dots { display: flex; justify-content: center; gap: 6px; padding: 10px; background: #fff; }
     .dot { width: 8px; height: 8px; border-radius: 999px; background: #cbd5e1; border: 0; padding: 0; cursor: pointer; }
-    .dot.active { width: 22px; background: var(--brand); }
+    .dot.active { width: 22px; background: var(--navy); }
 
     .car-body { padding: 16px; display: flex; flex-direction: column; gap: 10px; flex: 1; }
     .car-title { margin: 0; font-size: 1.2rem; color: var(--ink); }
@@ -280,10 +251,9 @@
     .price-main { font-weight: 800; font-size: 1.15rem; margin-top: auto; color: var(--ink); }
     .inquire-btn {
       display: block; width: 100%; text-align: center; text-decoration: none;
-      background: var(--accent); color: #0b192d; font-weight: 800; padding: 12px; border-radius: 12px;
+      background: var(--accent); color: var(--navy); font-weight: 800; padding: 12px; border-radius: 12px;
     }
 
-    /* Why Autolink Showcase Banner */
     .why-banner {
       width: 100%; aspect-ratio: 16 / 9; max-height: 430px;
       border-radius: var(--radius); overflow: hidden; border: 1px solid var(--border);
@@ -291,7 +261,6 @@
     }
     .why-banner img { width: 100%; height: 100%; object-fit: cover; display: block; }
 
-    /* Cards Grid */
     .grid-3 { display: grid; grid-template-columns: repeat(auto-fit, minmax(250px, 1fr)); gap: 14px; }
     .info-card {
       background: var(--card); border: 1px solid var(--border); border-radius: var(--radius);
@@ -300,15 +269,15 @@
     .info-card h3 { margin: 0 0 6px; font-size: 1.06rem; color: var(--ink); }
     .info-card p { margin: 0; color: var(--muted); font-size: 0.94rem; }
 
-    /* Gallery (Strictly 5 images in sheet order) */
     .gallery-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(240px, 1fr)); gap: 14px; }
     .gallery-item {
       border-radius: 14px; overflow: hidden; border: 1px solid var(--border);
       aspect-ratio: 4 / 3; background: #e2e8f0;
     }
     .gallery-item img { width: 100%; height: 100%; object-fit: cover; display: block; }
+    .gallery-note { margin: 14px 0 0; color: var(--muted); font-size: 0.95rem; }
+    .gallery-note a { color: var(--ink); font-weight: 700; }
 
-    /* Contact & Maps */
     .contact-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(280px, 1fr)); gap: 16px; }
     .contact-links { display: flex; flex-direction: column; gap: 10px; margin-top: 12px; }
     .contact-links a {
@@ -318,24 +287,76 @@
     .map-box { border-radius: 14px; overflow: hidden; border: 1px solid var(--border); min-height: 270px; background: #e2e8f0; }
     .map-box iframe { width: 100%; height: 100%; min-height: 270px; border: 0; display: block; }
 
-    /* Hours */
     .hours-list { display: grid; grid-template-columns: repeat(auto-fit, minmax(210px, 1fr)); gap: 8px; }
     .hour-row {
       display: flex; justify-content: space-between; background: #fff;
       border: 1px solid var(--border); border-radius: 10px; padding: 10px 12px; font-size: 0.92rem;
     }
 
-    footer { padding: 28px 0 72px; color: var(--muted); font-size: 0.92rem; }
+    /* MTG-Style Dark Navy Custom Request Section */
+    .dark-section {
+      background: var(--navy);
+      color: #f8fafc;
+      padding: 46px 0;
+    }
+    .dark-section .eyebrow { color: #38bdf8; }
+    .dark-section .section-title { color: #ffffff; margin-bottom: 10px; }
+    .dark-lead { color: #cbd5e1; margin: 0 0 24px; max-width: 60ch; }
+    .req-form { display: grid; grid-template-columns: repeat(auto-fit, minmax(240px, 1fr)); gap: 16px; }
+    .req-field { display: flex; flex-direction: column; gap: 6px; }
+    .req-field.full { grid-column: 1 / -1; }
+    .req-field label { font-size: 0.9rem; font-weight: 700; color: #f1f5f9; }
+    .req-field input, .req-field select, .req-field textarea {
+      width: 100%; padding: 12px 14px; border-radius: 10px; border: 1px solid #cbd5e1;
+      background: #ffffff; color: #0b192d; font-family: inherit; font-size: 0.96rem;
+    }
+    .req-field textarea { min-height: 110px; resize: vertical; }
+    .req-actions { display: flex; flex-wrap: wrap; gap: 12px; margin-top: 6px; grid-column: 1 / -1; }
+    .btn-wa {
+      background: var(--wa); color: #ffffff; border: 0; padding: 13px 22px;
+      border-radius: 10px; font-weight: 800; font-size: 0.96rem; cursor: pointer;
+    }
+    .btn-email {
+      background: #1e293b; color: #ffffff; border: 1px solid #475569; padding: 13px 22px;
+      border-radius: 10px; font-weight: 700; font-size: 0.96rem; cursor: pointer;
+    }
+    .req-note { color: #94a3b8; font-size: 0.86rem; margin: 12px 0 0; }
+
+    /* MTG-Style Dark Navy Footer */
+    .site-footer {
+      background: #06101f;
+      color: #cbd5e1;
+      padding: 40px 0 88px;
+      border-top: 1px solid rgba(255, 255, 255, 0.08);
+    }
+    .footer-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(220px, 1fr)); gap: 28px; }
+    .footer-brand { display: flex; align-items: center; gap: 12px; margin-bottom: 12px; }
+    .footer-brand strong { color: #fff; font-size: 1.15rem; }
+    .footer-status {
+      display: inline-block; margin-top: 10px; padding: 5px 12px; border-radius: 999px;
+      font-size: 0.82rem; font-weight: 700; border: 1px solid rgba(34, 197, 94, 0.5); color: #4ade80;
+    }
+    .footer-status.is-closed { border-color: rgba(244, 63, 94, 0.55); color: #fb7185; }
+    .site-footer h3 { color: #fff; margin: 0 0 12px; font-size: 1.05rem; }
+    .site-footer p { margin: 0 0 8px; line-height: 1.55; font-size: 0.93rem; }
+    .footer-links { display: flex; flex-direction: column; gap: 8px; }
+    .footer-links a { color: #e2e8f0; text-decoration: none; font-size: 0.94rem; }
+    .footer-links a:hover { color: var(--accent); }
+    .footer-bottom {
+      margin-top: 30px; padding-top: 18px; border-top: 1px solid rgba(255, 255, 255, 0.1);
+      text-align: center; font-size: 0.88rem; color: #94a3b8;
+    }
+
     .toast {
       position: fixed; left: 50%; bottom: 86px; transform: translateX(-50%);
-      background: var(--brand); color: #fff; padding: 10px 16px; border-radius: 999px;
+      background: var(--navy); color: #fff; padding: 10px 16px; border-radius: 999px;
       font-size: 0.9rem; z-index: 120; display: none;
     }
     .fab-wa {
       position: fixed; right: 18px; bottom: 18px; z-index: 70;
       width: 56px; height: 56px; border-radius: 999px; background: var(--wa);
       color: #fff; display: grid; place-items: center; text-decoration: none;
-      font-size: 1.5rem; box-shadow: 0 10px 24px rgba(0, 0, 0, 0.28);
+      font-size: 1.5rem; box-shadow: 0 10px 24px rgba(0, 0, 0, 0.3);
     }
   </style>
 </head>
@@ -350,37 +371,31 @@
         <button id="btnEn" class="active" type="button">EN</button>
         <button id="btnBn" type="button">বাংলা</button>
       </div>
-      <button id="dotsBtn" class="icon-btn" type="button" aria-label="More options" aria-expanded="false">⋮</button>
       <button id="menuOpen" class="icon-btn" type="button" aria-label="Menu">☰</button>
-      <div id="dotsMenu" class="dots-menu" role="menu">
-        <a href="#inventory" data-dot-nav="inventory">Ready Stock</a>
-        <a href="#why-autolink" data-dot-nav="why">Why Autolink</a>
-        <a href="#services" data-dot-nav="services">Services</a>
-        <a href="#gallery" data-dot-nav="gallery">Gallery</a>
-        <a href="#hours" data-dot-nav="hours">Showroom Hours</a>
-        <a href="#contact" data-dot-nav="contact">Contact &amp; Maps</a>
-        <div class="dots-sep"></div>
-        <a id="dotCall" href="tel:+8801700000000">Call Showroom</a>
-        <a id="dotWa" target="_blank" rel="noopener">WhatsApp Chat</a>
-        <a id="dotMaps" target="_blank" rel="noopener">Google Maps</a>
-        <button id="dotCopyAddr" type="button">Copy Address</button>
-        <button id="dotShare" type="button">Share Page</button>
-      </div>
     </div>
   </header>
 
   <div id="drawerBackdrop" class="drawer-backdrop"></div>
   <aside id="drawer" class="drawer" aria-label="Navigation">
-    <div style="display:flex;justify-content:space-between;align-items:center;">
+    <div class="drawer-head">
       <strong id="drawerBrand">Autolink</strong>
       <button id="menuClose" class="icon-btn" type="button" aria-label="Close">✕</button>
     </div>
+    <div id="drawerSecLabel" class="drawer-label">Sections</div>
     <a href="#inventory" data-nav="inventory" data-close>Ready Stock</a>
-    <a href="#why-autolink" data-nav="why" data-close>Why Autolink</a>
     <a href="#services" data-nav="services" data-close>Services</a>
+    <a href="#why-autolink" data-nav="why" data-close>Why Autolink</a>
     <a href="#gallery" data-nav="gallery" data-close>Showroom &amp; Arrivals</a>
     <a href="#contact" data-nav="contact" data-close>Contact &amp; Maps</a>
     <a href="#hours" data-nav="hours" data-close>Showroom Hours</a>
+    <a href="#custom-request" data-nav="request" data-close>Custom Car Request</a>
+    <div id="drawerActLabel" class="drawer-label">Quick Actions</div>
+    <a id="navCall" href="tel:+8801711090345" data-close>Call Showroom</a>
+    <a id="navWa" target="_blank" rel="noopener" data-close>WhatsApp Chat</a>
+    <a id="navFb" target="_blank" rel="noopener" data-close>Facebook Page</a>
+    <a id="navMaps" target="_blank" rel="noopener" data-close>Open in Google Maps</a>
+    <button id="navCopyAddr" class="drawer-item" type="button">Copy Address</button>
+    <button id="navShare" class="drawer-item" type="button">Share Page</button>
   </aside>
 
   <section id="top" class="hero">
@@ -406,65 +421,141 @@
     </div>
   </section>
 
-  <main class="wrap">
-    <section id="inventory" class="block">
-      <p id="inventoryEyebrow" class="eyebrow">READY STOCK</p>
-      <h2 id="inventoryTitle" class="section-title">Choose your vehicle</h2>
-      <div id="filterChips" class="filters"></div>
-      <div id="carsGrid" class="cars-grid"></div>
-    </section>
+  <main>
+    <div class="wrap">
+      <section id="inventory" class="block">
+        <p id="inventoryEyebrow" class="eyebrow">READY STOCK</p>
+        <h2 id="inventoryTitle" class="section-title">Choose your vehicle</h2>
+        <div id="filterChips" class="filters"></div>
+        <div id="carsGrid" class="cars-grid"></div>
+      </section>
 
-    <section id="services" class="block">
-      <p id="servicesEyebrow" class="eyebrow">SERVICES</p>
-      <h2 id="servicesTitle" class="section-title">With genuine auction sheets, real grading, and wholesale pricing, we provide:</h2>
-      <div id="servicesGrid" class="grid-3"></div>
-    </section>
+      <section id="services" class="block">
+        <p id="servicesEyebrow" class="eyebrow">SERVICES</p>
+        <h2 id="servicesTitle" class="section-title">With genuine auction sheets, real grading, and wholesale pricing, we provide:</h2>
+        <div id="servicesGrid" class="grid-3"></div>
+      </section>
 
-    <section id="why-autolink" class="block">
-      <div class="why-banner">
-        <img id="whyBanner" alt="Autolink Showroom Showcase" decoding="async" />
-      </div>
-      <p id="whyEyebrow" class="eyebrow">WHY AUTOLINK</p>
-      <h2 id="whyTitle" class="section-title">Trusted JDM importer, transparent deals</h2>
-      <div id="whyGrid" class="grid-3"></div>
-    </section>
+      <section id="why-autolink" class="block">
+        <div class="why-banner">
+          <img id="whyBanner" alt="Autolink Showroom Showcase" decoding="async" />
+        </div>
+        <p id="whyEyebrow" class="eyebrow">WHY AUTOLINK</p>
+        <h2 id="whyTitle" class="section-title">Trusted JDM importer, transparent deals</h2>
+        <div id="whyGrid" class="grid-3"></div>
+      </section>
 
-    <section id="gallery" class="block">
-      <p id="galleryEyebrow" class="eyebrow">GALLERY</p>
-      <h2 id="galleryTitle" class="section-title">Showroom &amp; arrivals</h2>
-      <div id="galleryGrid" class="gallery-grid"></div>
-    </section>
+      <section id="gallery" class="block">
+        <p id="galleryEyebrow" class="eyebrow">GALLERY</p>
+        <h2 id="galleryTitle" class="section-title">Showroom &amp; arrivals</h2>
+        <div id="galleryGrid" class="gallery-grid"></div>
+        <p id="galleryNote" class="gallery-note"></p>
+      </section>
 
-    <section id="contact" class="block">
-      <p id="contactEyebrow" class="eyebrow">CONTACT</p>
-      <h2 id="contactTitle" class="section-title">Contact &amp; Location</h2>
-      <div class="contact-grid">
-        <div class="info-card">
-          <h3 id="contactHeading">Autolink Showroom</h3>
-          <p id="contactAddress">Nadda, Baridhara, Dhaka</p>
-          <div class="contact-links">
-            <a id="contactPhone" href="#">Call</a>
-            <a id="contactWa" target="_blank" rel="noopener">WhatsApp</a>
-            <a id="contactFb" target="_blank" rel="noopener">Facebook Page</a>
-            <a id="contactMapLink" target="_blank" rel="noopener">Open in Google Maps</a>
+      <section id="contact" class="block">
+        <p id="contactEyebrow" class="eyebrow">CONTACT</p>
+        <h2 id="contactTitle" class="section-title">Contact &amp; Location</h2>
+        <div class="contact-grid">
+          <div class="info-card">
+            <h3 id="contactHeading">Autolink Showroom</h3>
+            <p id="contactAddress">Nadda, Baridhara, Dhaka</p>
+            <div class="contact-links">
+              <a id="contactPhone" href="tel:+8801711090345">📞 +880 1711-090345</a>
+              <a id="contactWa" target="_blank" rel="noopener">💬 WhatsApp</a>
+              <a id="contactFb" target="_blank" rel="noopener">📘 Facebook Page</a>
+              <a id="contactMapLink" target="_blank" rel="noopener">📍 Open in Google Maps</a>
+            </div>
+          </div>
+          <div class="map-box">
+            <iframe id="mapFrame" loading="lazy" referrerpolicy="no-referrer-when-downgrade" title="Autolink Location Map"></iframe>
           </div>
         </div>
-        <div class="map-box">
-          <iframe id="mapFrame" loading="lazy" referrerpolicy="no-referrer-when-downgrade" title="Autolink Location Map"></iframe>
-        </div>
-      </div>
-    </section>
+      </section>
 
-    <section id="hours" class="block">
-      <p id="hoursEyebrow" class="eyebrow">HOURS</p>
-      <h2 id="hoursTitle" class="section-title">Showroom Hours (Asia/Dhaka)</h2>
-      <div id="hoursList" class="hours-list"></div>
+      <section id="hours" class="block" style="border-bottom:0;">
+        <p id="hoursEyebrow" class="eyebrow">HOURS</p>
+        <h2 id="hoursTitle" class="section-title">Showroom Hours (Asia/Dhaka)</h2>
+        <div id="hoursList" class="hours-list"></div>
+      </section>
+    </div>
+
+    <!-- MTG-Style Dark Navy Custom Car Request -->
+    <section id="custom-request" class="dark-section">
+      <div class="wrap">
+        <p id="reqEyebrow" class="eyebrow">CUSTOM IMPORT</p>
+        <h2 id="reqTitle" class="section-title">Looking for a specific JDM car?</h2>
+        <p id="reqLead" class="dark-lead">Tell us your preferred model, budget, and timeline and we will reply with genuine Japan auction options.</p>
+        <form id="reqForm" class="req-form">
+          <div class="req-field">
+            <label for="reqName" id="lblReqName">Your name</label>
+            <input id="reqName" type="text" required />
+          </div>
+          <div class="req-field">
+            <label for="reqPhone" id="lblReqPhone">Phone</label>
+            <input id="reqPhone" type="tel" required />
+          </div>
+          <div class="req-field">
+            <label for="reqType" id="lblReqType">Body type</label>
+            <select id="reqType">
+              <option value="Hybrid">Hybrid</option>
+              <option value="Sedan">Sedan</option>
+              <option value="SUV">SUV</option>
+              <option value="Crossover">Crossover</option>
+              <option value="Wagon">Wagon</option>
+            </select>
+          </div>
+          <div class="req-field">
+            <label for="reqModel" id="lblReqModel">Preferred model / year</label>
+            <input id="reqModel" type="text" placeholder="e.g. Toyota Premio 2021" />
+          </div>
+          <div class="req-field">
+            <label for="reqDate" id="lblReqDate">Preferred delivery date</label>
+            <input id="reqDate" type="date" />
+          </div>
+          <div class="req-field full">
+            <label for="reqNotes" id="lblReqNotes">Budget or other notes</label>
+            <textarea id="reqNotes"></textarea>
+          </div>
+          <div class="req-actions">
+            <button id="btnSendWa" type="button" class="btn-wa">Send on WhatsApp</button>
+            <button id="btnSendEmail" type="button" class="btn-email">Send by email</button>
+          </div>
+        </form>
+        <p id="reqNote" class="req-note">Sending this form opens WhatsApp or your email app with the details filled in. No payment is taken on this website.</p>
+      </div>
     </section>
   </main>
 
-  <footer class="wrap">
-    <p id="footerAbout"></p>
-    <p id="footerContact"></p>
+  <!-- MTG-Style Dark Navy Footer -->
+  <footer class="site-footer">
+    <div class="wrap">
+      <div class="footer-grid">
+        <div>
+          <div class="footer-brand">
+            <span class="logo-box"><img id="footerLogo" alt="Autolink" decoding="async" /></span>
+            <strong id="footerBrand">Autolink</strong>
+          </div>
+          <p id="footerAbout">Importer &amp; wholesale seller of Japanese reconditioned vehicles. Genuine auction sheets, real mileage &amp; real grading.</p>
+          <span id="footerStatus" class="footer-status is-closed">Closed now</span>
+        </div>
+        <div>
+          <h3 id="footerContactTitle">Contact</h3>
+          <p id="footerAddr">Nadda, Baridhara, Dhaka, Bangladesh</p>
+          <p id="footerPhone">WhatsApp / Phone: +880 1711-090345</p>
+          <p id="footerHoursNote">Daily: 9 AM – 5 PM (Asia/Dhaka)</p>
+        </div>
+        <div>
+          <h3 id="footerLinksTitle">Links</h3>
+          <div class="footer-links">
+            <a id="footerFb" target="_blank" rel="noopener">Facebook page</a>
+            <a id="footerMaps" target="_blank" rel="noopener">Open in Google Maps</a>
+            <a id="footerStock" href="#inventory">Ready stock</a>
+            <a id="footerReq" href="#custom-request">Custom car request</a>
+          </div>
+        </div>
+      </div>
+      <div class="footer-bottom" id="footerCopy">© 2026 Autolink</div>
+    </div>
   </footer>
 
   <div id="toast" class="toast"></div>
@@ -474,7 +565,10 @@
     const SHEET_ID = "1A1tTOHZyNXezi2MXFpVQd2Ddn68p4BcNZVC2tDzDLd0";
     const RAW_BASE = "https://raw.githubusercontent.com/JESUN08/autolink/main/";
     const FALLBACK_LOGO = RAW_BASE + "FB_IMG_1797340819577.jpg";
-    const CACHE_KEY = "autolink_gviz_cache_v5";
+    const DEFAULT_PHONE = "+880 1711-090345";
+    const DEFAULT_WA = "8801711090345";
+    const DEFAULT_FB = "https://www.facebook.com/share/19QX3SYVAH/";
+    const CACHE_KEY = "autolink_gviz_cache_v6";
 
     const DEFAULT_SERVICES = [
       { title_en: "Genuine Auction Sheet & Mileage Verification", title_bn: "জেনুইন অকশন শিট ও মাইলেজ যাচাই", desc_en: "Verified Japanese auction grading and authentic odometer records for every vehicle.", desc_bn: "প্রতিটি গাড়ির যাচাইকৃত জাপানিজ অকশন গ্রেডিং ও আসল মাইলেজ রিপোর্ট।" },
@@ -505,9 +599,11 @@
         followersNum: "60K",
         followers: "Followers",
         address: "Nadda, Baridhara, Dhaka",
-        eyebrow: { inventory: "READY STOCK", why: "WHY AUTOLINK", services: "SERVICES", gallery: "GALLERY", contact: "CONTACT", hours: "HOURS" },
-        nav: { inventory: "Ready Stock", why: "Why Autolink", services: "Services", gallery: "Showroom & Arrivals", contact: "Contact & Maps", hours: "Showroom Hours" },
-        dots: { call: "Call Showroom", wa: "WhatsApp Chat", maps: "Google Maps", copy: "Copy Address", share: "Share Page" },
+        eyebrow: { inventory: "READY STOCK", why: "WHY AUTOLINK", services: "SERVICES", gallery: "GALLERY", contact: "CONTACT", hours: "HOURS", request: "CUSTOM IMPORT" },
+        drawerSec: "Sections",
+        drawerAct: "Quick Actions",
+        nav: { inventory: "Ready Stock", services: "Services", why: "Why Autolink", gallery: "Showroom & Arrivals", contact: "Contact & Maps", hours: "Showroom Hours", request: "Custom Car Request" },
+        acts: { call: "Call Showroom", wa: "WhatsApp Chat", fb: "Facebook Page", maps: "Open in Google Maps", copy: "Copy Address", share: "Share Page" },
         whyTitle: "Trusted JDM importer, transparent deals",
         why: [
           ["Genuine Auction Sheets", "Verified Japanese auction grading and real odometer records—zero guesswork."],
@@ -517,19 +613,35 @@
         servicesTitle: "With genuine auction sheets, real grading, and wholesale pricing, we provide:",
         inventoryTitle: "Choose your vehicle",
         galleryTitle: "Showroom & arrivals",
+        galleryNoteBefore: "See full stock albums on our ",
+        galleryNoteLink: "Facebook page",
         contactTitle: "Contact & Location",
         contactHeading: "Autolink Showroom",
         hoursTitle: "Showroom Hours (Asia/Dhaka)",
-        footerAbout: "Importer & wholesale seller of Japanese reconditioned vehicles. Specializes in in-store pickup.",
-        openMaps: "Open in Google Maps",
-        fbPage: "Facebook Page",
+        hoursSummary: "Daily: 9 AM – 5 PM (Asia/Dhaka)",
+        reqTitle: "Looking for a specific JDM car?",
+        reqLead: "Tell us your preferred model, budget, and timeline and we will reply with genuine Japan auction options.",
+        reqName: "Your name",
+        reqPhone: "Phone",
+        reqType: "Body type",
+        reqModel: "Preferred model / year",
+        reqDate: "Preferred delivery date",
+        reqNotes: "Budget or other notes",
+        sendWa: "Send on WhatsApp",
+        sendEmail: "Send by email",
+        reqNote: "Sending this form opens WhatsApp or your email app with the details filled in. No payment is taken on this website.",
+        footerAbout: "Importer & wholesale seller of Japanese reconditioned vehicles. Genuine auction sheets, real mileage & real grading.",
+        footerContactTitle: "Contact",
+        footerLinksTitle: "Links",
+        footerWaPrefix: "WhatsApp / Phone: ",
         allStock: "All Stock",
         askPrice: "Ask for price",
         inquire: "Inquire",
         copied: "Address copied",
         shared: "Link copied",
         openNow: "Open now",
-        closedNow: "Closed now"
+        closedNow: "Closed now",
+        copyYear: "© 2026 Autolink"
       },
       bn: {
         brand: "অটোলিংক",
@@ -541,9 +653,11 @@
         followersNum: "৬০ হাজার",
         followers: "ফলোয়ার",
         address: "নদ্দা, বারিধারা, ঢাকা",
-        eyebrow: { inventory: "রেডি স্টক", why: "কেন অটোলিংক", services: "সার্ভিসসমূহ", gallery: "গ্যালারি", contact: "যোগাযোগ", hours: "সময়সূচি" },
-        nav: { inventory: "রেডি স্টক", why: "কেন অটোলিংক", services: "সার্ভিসসমূহ", gallery: "শোরুম ও নতুন আগমন", contact: "যোগাযোগ ও ম্যাপ", hours: "শোরুমের সময়সূচি" },
-        dots: { call: "কল করুন", wa: "হোয়াটসঅ্যাপ চ্যাট", maps: "গুগল ম্যাপ", copy: "ঠিকানা কপি করুন", share: "পেজ শেয়ার করুন" },
+        eyebrow: { inventory: "রেডি স্টক", why: "কেন অটোলিংক", services: "সার্ভিসসমূহ", gallery: "গ্যালারি", contact: "যোগাযোগ", hours: "সময়সূচি", request: "কাস্টম ইমপোর্ট" },
+        drawerSec: "বিভাগসমূহ",
+        drawerAct: "দ্রুত যোগাযোগ",
+        nav: { inventory: "রেডি স্টক", services: "সার্ভিসসমূহ", why: "কেন অটোলিংক", gallery: "শোরুম ও নতুন আগমন", contact: "যোগাযোগ ও ম্যাপ", hours: "শোরুমের সময়সূচি", request: "কাস্টম গাড়ির অনুরোধ" },
+        acts: { call: "কল করুন", wa: "হোয়াটসঅ্যাপ চ্যাট", fb: "ফেসবুক পেজ", maps: "গুগল ম্যাপে দেখুন", copy: "ঠিকানা কপি করুন", share: "পেজ শেয়ার করুন" },
         whyTitle: "বিশ্বস্ত জেডিএম ইমপোর্টার, স্বচ্ছ লেনদেন",
         why: [
           ["জেনুইন অকশন শিট", "যাচাইকৃত জাপানিজ অকশন গ্রেডিং ও আসল মাইলেজ রিপোর্ট।"],
@@ -553,19 +667,35 @@
         servicesTitle: "জেনুইন অকশন শিট, আসল গ্রেডিং ও হোলসেল মূল্যে আমরা দিচ্ছি:",
         inventoryTitle: "আপনার গাড়ি বেছে নিন",
         galleryTitle: "শোরুম ও নতুন আগমন",
+        galleryNoteBefore: "সম্পূর্ণ গাড়ির অ্যালবাম দেখুন আমাদের ",
+        galleryNoteLink: "ফেসবুক পেজে",
         contactTitle: "যোগাযোগ ও অবস্থান",
         contactHeading: "অটোলিংক শোরুম",
         hoursTitle: "শোরুমের সময়সূচি (ঢাকা সময়)",
-        footerAbout: "জাপানিজ রিকন্ডিশন গাড়ির ইমপোর্টার ও হোলসেলার। ইন-স্টোর পিকআপ বিশেষায়িত।",
-        openMaps: "গুগল ম্যাপে দেখুন",
-        fbPage: "ফেসবুক পেজ",
+        hoursSummary: "প্রতিদিন: সকাল ৯টা – বিকেল ৫টা (ঢাকা সময়)",
+        reqTitle: "নির্দিষ্ট কোনো জাপানিজ গাড়ি খুঁজছেন?",
+        reqLead: "আপনার পছন্দের মডেল, বাজেট ও সময় জানান—আমরা জেনুইন জাপান অকশন অপশনসহ উত্তর দেব।",
+        reqName: "আপনার নাম",
+        reqPhone: "ফোন নম্বর",
+        reqType: "গাড়ির ধরন",
+        reqModel: "পছন্দের মডেল / সাল",
+        reqDate: "পছন্দের ডেলিভারির তারিখ",
+        reqNotes: "বাজেট বা অন্যান্য তথ্য",
+        sendWa: "হোয়াটসঅ্যাপে পাঠান",
+        sendEmail: "ইমেইলে পাঠান",
+        reqNote: "এই ফর্ম পাঠালে তথ্যসহ হোয়াটসঅ্যাপ বা ইমেইল অ্যাপ খুলবে। এই ওয়েবসাইটে কোনো পেমেন্ট নেওয়া হয় না।",
+        footerAbout: "জাপানিজ রিকন্ডিশন গাড়ির ইমপোর্টার ও হোলসেলার। জেনুইন অকশন শিট, আসল মাইলেজ ও আসল গ্রেডিং।",
+        footerContactTitle: "যোগাযোগ",
+        footerLinksTitle: "লিংক",
+        footerWaPrefix: "হোয়াটসঅ্যাপ / ফোন: ",
         allStock: "সব গাড়ি",
         askPrice: "মূল্যের জন্য জিজ্ঞাসা করুন",
         inquire: "ইনকোয়ারি করুন",
         copied: "ঠিকানা কপি হয়েছে",
         shared: "লিংক কপি হয়েছে",
         openNow: "এখন খোলা",
-        closedNow: "এখন বন্ধ"
+        closedNow: "এখন বন্ধ",
+        copyYear: "© ২০২৬ অটোলিংক"
       }
     };
 
@@ -640,15 +770,25 @@
     const sText = (keyEn, keyBn, fallback) =>
       state.lang === "bn" ? (state.settings[keyBn] || fallback) : (state.settings[keyEn] || fallback);
 
-    const waLink = (text) =>
-      `https://wa.me/${String(state.settings.whatsapp || state.settings.phone || "8801700000000").replace(/\D/g, "")}?text=${encodeURIComponent(text)}`;
+    const waNumber = () => String(state.settings.whatsapp || DEFAULT_WA).replace(/\D/g, "") || DEFAULT_WA;
+    const phoneDisplay = () => state.settings.phone || state.settings.phone_display || DEFAULT_PHONE;
+    const fbUrl = () => state.settings.facebook || state.settings.facebook_url || DEFAULT_FB;
+    const waLink = (text) => `https://wa.me/${waNumber()}?text=${encodeURIComponent(text)}`;
 
     function renderHoursAndStatus() {
       const dict = I18N[state.lang];
       const days = [
-        ["sat", "Saturday", "শনিবার"], ["sun", "Sunday", "রবিবার"], ["mon", "Monday", "সোমবার"],
-        ["tue", "Tuesday", "মঙ্গলবার"], ["wed", "Wednesday", "বুধবার"], ["thu", "Thursday", "বৃহস্পতিবার"], ["fri", "Friday", "শুক্রবার"]
-      ].map(([code, en, bn]) => ({ code, en, bn, raw: String(state.settings[`hours_${code}`] || state.settings[code] || "10:00-20:00").trim() }));
+        ["mon", "hours_monday", "Monday", "সোমবার"],
+        ["tue", "hours_tuesday", "Tuesday", "মঙ্গলবার"],
+        ["wed", "hours_wednesday", "Wednesday", "বুধবার"],
+        ["thu", "hours_thursday", "Thursday", "বৃহস্পতিবার"],
+        ["fri", "hours_friday", "Friday", "শুক্রবার"],
+        ["sat", "hours_saturday", "Saturday", "শনিবার"],
+        ["sun", "hours_sunday", "Sunday", "রবিবার"]
+      ].map(([code, altKey, en, bn]) => ({
+        code, en, bn,
+        raw: String(state.settings[`hours_${code}`] || state.settings[altKey] || "09:00-17:00").trim()
+      }));
 
       const parts = new Intl.DateTimeFormat("en-US", {
         timeZone: "Asia/Dhaka", weekday: "short", hour: "2-digit", minute: "2-digit", hour12: false
@@ -657,22 +797,32 @@
       const nowMin = Number(map.hour || 0) * 60 + Number(map.minute || 0);
       const today = days.find((d) => d.code.startsWith((map.weekday || "").toLowerCase())) || days[0];
       const m = /^(\d{1,2}):(\d{2})\s*-\s*(\d{1,2}):(\d{2})$/.exec(today.raw);
-      const isOpen = m ? (nowMin >= Number(m[1]) * 60 + Number(m[2]) && nowMin <= Number(m[3]) * 60 + Number(m[4])) : false;
+      const isOpen = m ? (nowMin >= Number(m[1]) * 60 + Number(m[2]) && nowMin < Number(m[3]) * 60 + Number(m[4])) : false;
 
+      const label = isOpen ? dict.openNow : dict.closedNow;
       const pill = document.getElementById("openStatus");
-      pill.textContent = isOpen ? sText("open_label_en", "open_label_bn", dict.openNow) : sText("closed_label_en", "closed_label_bn", dict.closedNow);
+      pill.textContent = label;
       pill.classList.toggle("is-open", isOpen);
 
-      document.getElementById("hoursList").innerHTML = days.map((d) =>
-        `<div class="hour-row"><span>${state.lang === "bn" ? d.bn : d.en}</span><strong>${state.lang === "bn" ? toBnDigits(d.raw) : d.raw}</strong></div>`
-      ).join("");
+      const fPill = document.getElementById("footerStatus");
+      fPill.textContent = label;
+      fPill.classList.toggle("is-closed", !isOpen);
+
+      document.getElementById("hoursList").innerHTML = days.map((d) => {
+        const displayTime = d.raw === "09:00-17:00"
+          ? (state.lang === "bn" ? "সকাল ৯টা – বিকেল ৫টা" : "9 AM – 5 PM")
+          : (state.lang === "bn" ? toBnDigits(d.raw) : d.raw);
+        return `<div class="hour-row"><span>${state.lang === "bn" ? d.bn : d.en}</span><strong>${displayTime}</strong></div>`;
+      }).join("");
     }
 
     function renderSettings() {
       const s = state.settings, dict = I18N[state.lang];
       document.documentElement.lang = state.lang;
 
-      bindFastImage(document.getElementById("brandLogo"), assetUrl(s.logo || s.brand_logo || "FB_IMG_1797340819577.jpg"), FALLBACK_LOGO);
+      const logoSrc = assetUrl(s.logo || s.brand_logo || "FB_IMG_1797340819577.jpg");
+      bindFastImage(document.getElementById("brandLogo"), logoSrc, FALLBACK_LOGO);
+      bindFastImage(document.getElementById("footerLogo"), logoSrc, FALLBACK_LOGO);
       bindFastImage(document.getElementById("heroBanner"), assetUrl(s.hero_banner || "image_503110.jpg"));
       bindFastImage(document.getElementById("whyBanner"), assetUrl("Screenshot_20261215_192014_Facebook.jpg"), "", true);
 
@@ -692,43 +842,78 @@
       ["inventory", "why", "services", "gallery", "contact", "hours"].forEach((k) => {
         document.getElementById(k + "Eyebrow").textContent = dict.eyebrow[k];
       });
+      document.getElementById("reqEyebrow").textContent = dict.eyebrow.request;
       document.getElementById("inventoryTitle").textContent = sText("inventory_title_en", "inventory_title_bn", dict.inventoryTitle);
       document.getElementById("servicesTitle").textContent = sText("services_title_en", "services_title_bn", dict.servicesTitle);
       document.getElementById("whyTitle").textContent = dict.whyTitle;
       document.getElementById("whyGrid").innerHTML = dict.why.map(([h, p]) => `<div class="info-card"><h3>${h}</h3><p>${p}</p></div>`).join("");
       document.getElementById("galleryTitle").textContent = sText("gallery_title_en", "gallery_title_bn", dict.galleryTitle);
+      document.getElementById("galleryNote").innerHTML = `${dict.galleryNoteBefore}<a href="${fbUrl()}" target="_blank" rel="noopener">${dict.galleryNoteLink}</a>.`;
       document.getElementById("hoursTitle").textContent = dict.hoursTitle;
       document.getElementById("contactTitle").textContent = dict.contactTitle;
       document.getElementById("contactHeading").textContent = dict.contactHeading;
 
       const addr = state.lang === "bn" ? dict.address : (s.address || dict.address);
-      const phone = s.phone || "+8801700000000";
+      const phone = phoneDisplay();
+      const telHref = `tel:${phone.replace(/[^+\d]/g, "")}`;
       const mapsUrl = s.maps_url || s.google_maps || `https://www.google.com/maps/search/?api=1&query=${encodeURIComponent(s.address || "Nadda, Baridhara, Dhaka")}`;
+
       document.getElementById("addressText").textContent = addr;
       document.getElementById("contactAddress").textContent = addr;
-      document.getElementById("contactPhone").href = `tel:${phone.replace(/[^+\d]/g, "")}`;
+      document.getElementById("contactPhone").href = telHref;
       document.getElementById("contactPhone").textContent = `📞 ${state.lang === "bn" ? toBnDigits(phone) : phone}`;
       document.getElementById("contactWa").href = waLink("Assalamu Alaikum Autolink");
-      document.getElementById("contactWa").textContent = `💬 ${dict.dots.wa}`;
-      document.getElementById("contactFb").href = s.facebook || "https://facebook.com";
-      document.getElementById("contactFb").textContent = `📘 ${dict.fbPage}`;
+      document.getElementById("contactWa").textContent = `💬 ${dict.acts.wa}`;
+      document.getElementById("contactFb").href = fbUrl();
+      document.getElementById("contactFb").textContent = `📘 ${dict.acts.fb}`;
       document.getElementById("contactMapLink").href = mapsUrl;
-      document.getElementById("contactMapLink").textContent = `📍 ${dict.openMaps}`;
+      document.getElementById("contactMapLink").textContent = `📍 ${dict.acts.maps}`;
       document.getElementById("mapFrame").src = `https://www.google.com/maps?q=${encodeURIComponent(s.address || "Nadda, Baridhara, Dhaka")}&output=embed`;
 
-      document.getElementById("dotCall").textContent = dict.dots.call;
-      document.getElementById("dotCall").href = `tel:${phone.replace(/[^+\d]/g, "")}`;
-      document.getElementById("dotWa").textContent = dict.dots.wa;
-      document.getElementById("dotWa").href = waLink("Assalamu Alaikum Autolink");
-      document.getElementById("dotMaps").textContent = dict.dots.maps;
-      document.getElementById("dotMaps").href = mapsUrl;
-      document.getElementById("dotCopyAddr").textContent = dict.dots.copy;
-      document.getElementById("dotShare").textContent = dict.dots.share;
-
+      // Drawer unique links & actions
+      document.getElementById("drawerSecLabel").textContent = dict.drawerSec;
+      document.getElementById("drawerActLabel").textContent = dict.drawerAct;
       document.querySelectorAll("[data-nav]").forEach((el) => { el.textContent = dict.nav[el.dataset.nav] || el.textContent; });
-      document.querySelectorAll("[data-dot-nav]").forEach((el) => { el.textContent = dict.nav[el.dataset.dotNav] || el.textContent; });
-      document.getElementById("footerAbout").textContent = sText("footer_about_en", "footer_about_bn", dict.footerAbout);
-      document.getElementById("footerContact").textContent = [addr, state.lang === "bn" ? toBnDigits(phone) : phone, s.email].filter(Boolean).join(" · ");
+      document.getElementById("navCall").href = telHref;
+      document.getElementById("navCall").textContent = `📞 ${dict.acts.call}`;
+      document.getElementById("navWa").href = waLink("Assalamu Alaikum Autolink");
+      document.getElementById("navWa").textContent = `💬 ${dict.acts.wa}`;
+      document.getElementById("navFb").href = fbUrl();
+      document.getElementById("navFb").textContent = `📘 ${dict.acts.fb}`;
+      document.getElementById("navMaps").href = mapsUrl;
+      document.getElementById("navMaps").textContent = `📍 ${dict.acts.maps}`;
+      document.getElementById("navCopyAddr").textContent = `📋 ${dict.acts.copy}`;
+      document.getElementById("navShare").textContent = `🔗 ${dict.acts.share}`;
+
+      // Custom request section
+      document.getElementById("reqTitle").textContent = dict.reqTitle;
+      document.getElementById("reqLead").textContent = dict.reqLead;
+      document.getElementById("lblReqName").textContent = dict.reqName;
+      document.getElementById("lblReqPhone").textContent = dict.reqPhone;
+      document.getElementById("lblReqType").textContent = dict.reqType;
+      document.getElementById("lblReqModel").textContent = dict.reqModel;
+      document.getElementById("lblReqDate").textContent = dict.reqDate;
+      document.getElementById("lblReqNotes").textContent = dict.reqNotes;
+      document.getElementById("btnSendWa").textContent = dict.sendWa;
+      document.getElementById("btnSendEmail").textContent = dict.sendEmail;
+      document.getElementById("reqNote").textContent = dict.reqNote;
+
+      // Footer
+      document.getElementById("footerBrand").textContent = dict.brand;
+      document.getElementById("footerAbout").textContent = dict.footerAbout;
+      document.getElementById("footerContactTitle").textContent = dict.footerContactTitle;
+      document.getElementById("footerLinksTitle").textContent = dict.footerLinksTitle;
+      document.getElementById("footerAddr").textContent = addr;
+      document.getElementById("footerPhone").textContent = dict.footerWaPrefix + (state.lang === "bn" ? toBnDigits(phone) : phone);
+      document.getElementById("footerHoursNote").textContent = dict.hoursSummary;
+      document.getElementById("footerFb").href = fbUrl();
+      document.getElementById("footerFb").textContent = dict.acts.fb;
+      document.getElementById("footerMaps").href = mapsUrl;
+      document.getElementById("footerMaps").textContent = dict.acts.maps;
+      document.getElementById("footerStock").textContent = dict.nav.inventory;
+      document.getElementById("footerReq").textContent = dict.nav.request;
+      document.getElementById("footerCopy").textContent = dict.copyYear;
+
       renderHoursAndStatus();
     }
 
@@ -831,6 +1016,16 @@
 
     const renderAll = () => { renderSettings(); renderFilters(); renderCars(); renderServices(); renderGallery(); };
 
+    function buildRequestText() {
+      const name = document.getElementById("reqName").value.trim() || "-";
+      const phone = document.getElementById("reqPhone").value.trim() || "-";
+      const type = document.getElementById("reqType").value;
+      const model = document.getElementById("reqModel").value.trim() || "-";
+      const date = document.getElementById("reqDate").value || "-";
+      const notes = document.getElementById("reqNotes").value.trim() || "-";
+      return `Assalamu Alaikum Autolink,\nCustom Car Request:\nName: ${name}\nPhone: ${phone}\nBody Type: ${type}\nModel/Year: ${model}\nPreferred Date: ${date}\nNotes: ${notes}`;
+    }
+
     function setupMenus() {
       const drawer = document.getElementById("drawer"), backdrop = document.getElementById("drawerBackdrop");
       const closeDrawer = () => { drawer.classList.remove("open"); backdrop.classList.remove("open"); };
@@ -839,18 +1034,23 @@
       backdrop.addEventListener("click", closeDrawer);
       drawer.querySelectorAll("[data-close]").forEach((a) => a.addEventListener("click", closeDrawer));
 
-      const dotsBtn = document.getElementById("dotsBtn"), dotsMenu = document.getElementById("dotsMenu");
-      dotsBtn.addEventListener("click", (e) => { e.stopPropagation(); dotsBtn.setAttribute("aria-expanded", String(dotsMenu.classList.toggle("open"))); });
-      document.addEventListener("click", () => { dotsMenu.classList.remove("open"); dotsBtn.setAttribute("aria-expanded", "false"); });
-
-      document.getElementById("dotCopyAddr").addEventListener("click", async () => {
+      document.getElementById("navCopyAddr").addEventListener("click", async () => {
         try { await navigator.clipboard.writeText(state.settings.address || "Nadda, Baridhara, Dhaka"); } catch (_) {}
-        showToast(I18N[state.lang].copied);
+        closeDrawer(); showToast(I18N[state.lang].copied);
       });
-      document.getElementById("dotShare").addEventListener("click", async () => {
+      document.getElementById("navShare").addEventListener("click", async () => {
+        closeDrawer();
         if (navigator.share) { try { await navigator.share({ title: "Autolink", url: location.href }); return; } catch (_) {} }
         try { await navigator.clipboard.writeText(location.href); } catch (_) {}
         showToast(I18N[state.lang].shared);
+      });
+
+      document.getElementById("btnSendWa").addEventListener("click", () => {
+        window.open(waLink(buildRequestText()), "_blank", "noopener");
+      });
+      document.getElementById("btnSendEmail").addEventListener("click", () => {
+        const email = state.settings.email || "";
+        window.location.href = `mailto:${encodeURIComponent(email)}?subject=${encodeURIComponent("Custom Car Request - Autolink")}&body=${encodeURIComponent(buildRequestText())}`;
       });
 
       const setLang = (lang) => {
