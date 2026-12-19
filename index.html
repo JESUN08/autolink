@@ -284,8 +284,32 @@
       color: var(--ink); text-decoration: none; background: #f8fafc;
       padding: 12px 14px; border-radius: 10px; border: 1px solid var(--border); font-weight: 600;
     }
-    .map-box { border-radius: 14px; overflow: hidden; border: 1px solid var(--border); min-height: 270px; background: #e2e8f0; }
-    .map-box iframe { width: 100%; height: 100%; min-height: 270px; border: 0; display: block; }
+    .map-box {
+      position: relative;
+      border-radius: 14px;
+      overflow: hidden;
+      border: 1px solid var(--border);
+      min-height: 270px;
+      background: #e2e8f0;
+    }
+    .map-box iframe {
+      width: 100%;
+      height: calc(100% + 28px);
+      min-height: 298px;
+      border: 0;
+      display: block;
+      margin-bottom: -28px;
+    }
+    .map-box::after {
+      content: "";
+      position: absolute;
+      left: 0;
+      right: 0;
+      bottom: 0;
+      height: 26px;
+      background: #e2e8f0;
+      pointer-events: none;
+    }
 
     .hours-list { display: grid; grid-template-columns: repeat(auto-fit, minmax(210px, 1fr)); gap: 8px; }
     .hour-row {
@@ -416,7 +440,7 @@
           <div id="followersLabel" class="stat-lbl">Followers</div>
         </div>
         <span id="openStatus" class="status-pill">Closed now</span>
-        <span id="addressText" class="addr-line">Nadda, Baridhara, Dhaka</span>
+        <span id="addressText" class="addr-line">Nadda, Baridhara, Dhaka, Bangladesh, 1229</span>
       </div>
     </div>
   </section>
@@ -458,10 +482,11 @@
         <div class="contact-grid">
           <div class="info-card">
             <h3 id="contactHeading">Autolink Showroom</h3>
-            <p id="contactAddress">Nadda, Baridhara, Dhaka</p>
+            <p id="contactAddress">Nadda, Baridhara, Dhaka, Bangladesh, 1229</p>
             <div class="contact-links">
               <a id="contactPhone" href="tel:+8801711090345">📞 +880 1711-090345</a>
               <a id="contactWa" target="_blank" rel="noopener">💬 WhatsApp</a>
+              <a id="contactEmail" href="mailto:autolink.showroom@gmail.com">✉️ autolink.showroom@gmail.com</a>
               <a id="contactFb" target="_blank" rel="noopener">📘 Facebook Page</a>
               <a id="contactMapLink" target="_blank" rel="noopener">📍 Open in Google Maps</a>
             </div>
@@ -540,8 +565,9 @@
         </div>
         <div>
           <h3 id="footerContactTitle">Contact</h3>
-          <p id="footerAddr">Nadda, Baridhara, Dhaka, Bangladesh</p>
+          <p id="footerAddr">Nadda, Baridhara, Dhaka, Bangladesh, 1229</p>
           <p id="footerPhone">WhatsApp / Phone: +880 1711-090345</p>
+          <p id="footerEmail">Email: autolink.showroom@gmail.com</p>
           <p id="footerHoursNote">Daily: 9 AM – 5 PM (Asia/Dhaka)</p>
         </div>
         <div>
@@ -568,7 +594,10 @@
     const DEFAULT_PHONE = "+880 1711-090345";
     const DEFAULT_WA = "8801711090345";
     const DEFAULT_FB = "https://www.facebook.com/share/19QX3SYVAH/";
-    const CACHE_KEY = "autolink_gviz_cache_v6";
+    const DEFAULT_ADDRESS = "Nadda, Baridhara, Dhaka, Bangladesh, 1229";
+    const DEFAULT_MAPS = "https://maps.app.goo.gl/xqfR1MizHiMgDYRu9?g_st=ac";
+    const DEFAULT_EMAIL = "autolink.showroom@gmail.com";
+    const CACHE_KEY = "autolink_gviz_cache_v7";
 
     const DEFAULT_SERVICES = [
       { title_en: "Genuine Auction Sheet & Mileage Verification", title_bn: "জেনুইন অকশন শিট ও মাইলেজ যাচাই", desc_en: "Verified Japanese auction grading and authentic odometer records for every vehicle.", desc_bn: "প্রতিটি গাড়ির যাচাইকৃত জাপানিজ অকশন গ্রেডিং ও আসল মাইলেজ রিপোর্ট।" },
@@ -598,7 +627,7 @@
         ctaChat: "Chat on WhatsApp",
         followersNum: "60K",
         followers: "Followers",
-        address: "Nadda, Baridhara, Dhaka",
+        address: DEFAULT_ADDRESS,
         eyebrow: { inventory: "READY STOCK", why: "WHY AUTOLINK", services: "SERVICES", gallery: "GALLERY", contact: "CONTACT", hours: "HOURS", request: "CUSTOM IMPORT" },
         drawerSec: "Sections",
         drawerAct: "Quick Actions",
@@ -634,6 +663,7 @@
         footerContactTitle: "Contact",
         footerLinksTitle: "Links",
         footerWaPrefix: "WhatsApp / Phone: ",
+        footerEmailPrefix: "Email: ",
         allStock: "All Stock",
         askPrice: "Ask for price",
         inquire: "Inquire",
@@ -652,7 +682,7 @@
         ctaChat: "হোয়াটসঅ্যাপে চ্যাট করুন",
         followersNum: "৬০ হাজার",
         followers: "ফলোয়ার",
-        address: "নদ্দা, বারিধারা, ঢাকা",
+        address: "নদ্দা, বারিধারা, ঢাকা, বাংলাদেশ, ১২২৯",
         eyebrow: { inventory: "রেডি স্টক", why: "কেন অটোলিংক", services: "সার্ভিসসমূহ", gallery: "গ্যালারি", contact: "যোগাযোগ", hours: "সময়সূচি", request: "কাস্টম ইমপোর্ট" },
         drawerSec: "বিভাগসমূহ",
         drawerAct: "দ্রুত যোগাযোগ",
@@ -688,6 +718,7 @@
         footerContactTitle: "যোগাযোগ",
         footerLinksTitle: "লিংক",
         footerWaPrefix: "হোয়াটসঅ্যাপ / ফোন: ",
+        footerEmailPrefix: "ইমেইল: ",
         allStock: "সব গাড়ি",
         askPrice: "মূল্যের জন্য জিজ্ঞাসা করুন",
         inquire: "ইনকোয়ারি করুন",
@@ -773,6 +804,9 @@
     const waNumber = () => String(state.settings.whatsapp || DEFAULT_WA).replace(/\D/g, "") || DEFAULT_WA;
     const phoneDisplay = () => state.settings.phone || state.settings.phone_display || DEFAULT_PHONE;
     const fbUrl = () => state.settings.facebook || state.settings.facebook_url || DEFAULT_FB;
+    const mapsLinkUrl = () => state.settings.maps_url || state.settings.google_maps || DEFAULT_MAPS;
+    const emailAddress = () => state.settings.email || DEFAULT_EMAIL;
+    const addressValue = () => state.settings.address || DEFAULT_ADDRESS;
     const waLink = (text) => `https://wa.me/${waNumber()}?text=${encodeURIComponent(text)}`;
 
     function renderHoursAndStatus() {
@@ -853,10 +887,11 @@
       document.getElementById("contactTitle").textContent = dict.contactTitle;
       document.getElementById("contactHeading").textContent = dict.contactHeading;
 
-      const addr = state.lang === "bn" ? dict.address : (s.address || dict.address);
+      const addr = state.lang === "bn" ? dict.address : addressValue();
       const phone = phoneDisplay();
+      const email = emailAddress();
       const telHref = `tel:${phone.replace(/[^+\d]/g, "")}`;
-      const mapsUrl = s.maps_url || s.google_maps || `https://www.google.com/maps/search/?api=1&query=${encodeURIComponent(s.address || "Nadda, Baridhara, Dhaka")}`;
+      const mapsUrl = mapsLinkUrl();
 
       document.getElementById("addressText").textContent = addr;
       document.getElementById("contactAddress").textContent = addr;
@@ -864,11 +899,13 @@
       document.getElementById("contactPhone").textContent = `📞 ${state.lang === "bn" ? toBnDigits(phone) : phone}`;
       document.getElementById("contactWa").href = waLink("Assalamu Alaikum Autolink");
       document.getElementById("contactWa").textContent = `💬 ${dict.acts.wa}`;
+      document.getElementById("contactEmail").href = `mailto:${email}`;
+      document.getElementById("contactEmail").textContent = `✉️ ${email}`;
       document.getElementById("contactFb").href = fbUrl();
       document.getElementById("contactFb").textContent = `📘 ${dict.acts.fb}`;
       document.getElementById("contactMapLink").href = mapsUrl;
       document.getElementById("contactMapLink").textContent = `📍 ${dict.acts.maps}`;
-      document.getElementById("mapFrame").src = `https://www.google.com/maps?q=${encodeURIComponent(s.address || "Nadda, Baridhara, Dhaka")}&output=embed`;
+      document.getElementById("mapFrame").src = `https://www.google.com/maps?q=${encodeURIComponent(DEFAULT_ADDRESS)}&output=embed`;
 
       // Drawer unique links & actions
       document.getElementById("drawerSecLabel").textContent = dict.drawerSec;
@@ -905,6 +942,7 @@
       document.getElementById("footerLinksTitle").textContent = dict.footerLinksTitle;
       document.getElementById("footerAddr").textContent = addr;
       document.getElementById("footerPhone").textContent = dict.footerWaPrefix + (state.lang === "bn" ? toBnDigits(phone) : phone);
+      document.getElementById("footerEmail").textContent = dict.footerEmailPrefix + email;
       document.getElementById("footerHoursNote").textContent = dict.hoursSummary;
       document.getElementById("footerFb").href = fbUrl();
       document.getElementById("footerFb").textContent = dict.acts.fb;
@@ -1035,7 +1073,7 @@
       drawer.querySelectorAll("[data-close]").forEach((a) => a.addEventListener("click", closeDrawer));
 
       document.getElementById("navCopyAddr").addEventListener("click", async () => {
-        try { await navigator.clipboard.writeText(state.settings.address || "Nadda, Baridhara, Dhaka"); } catch (_) {}
+        try { await navigator.clipboard.writeText(addressValue()); } catch (_) {}
         closeDrawer(); showToast(I18N[state.lang].copied);
       });
       document.getElementById("navShare").addEventListener("click", async () => {
@@ -1049,7 +1087,7 @@
         window.open(waLink(buildRequestText()), "_blank", "noopener");
       });
       document.getElementById("btnSendEmail").addEventListener("click", () => {
-        const email = state.settings.email || "";
+        const email = emailAddress();
         window.location.href = `mailto:${encodeURIComponent(email)}?subject=${encodeURIComponent("Custom Car Request - Autolink")}&body=${encodeURIComponent(buildRequestText())}`;
       });
 
